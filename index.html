@@ -3378,10 +3378,13 @@ details.tpdet{margin-bottom:3em!important}
       <div class="xm-dots"></div>
     </div>
     <div class="xm-car p" data-xcar>
-      <div class="xm-car-top"><b>📷 ② 내 사진으로 만든 예시</b><small>한 사람 사진으로 스타일만 바꿨어요</small></div>
+      <div class="xm-car-top"><b>📷 ② 내 사진으로 만든 예시</b><small>같은 사진으로 스타일·나이만 바꿨어요</small></div>
       <div class="xm-car-view">
         <button class="xm-arr prev" type="button" data-xarr="-1" aria-label="이전 카드">‹</button>
         <div class="xm-track">
+        <figure class="xm-sl"><img src="img/xm_me1.jpg" alt="파리 크리스마스 마켓의 수채화 캐릭터 카드" loading="lazy"><figcaption><b>수채화 · 🗼 파리 · 스무 살</b><button class="chip" type="button" data-xex="6">이 조합으로 해 보기</button></figcaption></figure>
+        <figure class="xm-sl"><img src="img/xm_me2.jpg" alt="회사 옥상 야경의 2D 치비 캐릭터 카드" loading="lazy"><figcaption><b>2D 치비 · 🌃 회사 옥상 · 고등학생</b><button class="chip" type="button" data-xex="7">이 조합으로 해 보기</button></figcaption></figure>
+        <figure class="xm-sl"><img src="img/xm_me3.jpg" alt="아늑한 방 안의 3D 애니메이션 캐릭터 카드" loading="lazy"><figcaption><b>3D 애니메이션 · 🏠 내 방 · 스무 살</b><button class="chip" type="button" data-xex="8">이 조합으로 해 보기</button></figcaption></figure>
         <figure class="xm-sl"><img src="img/xm_ph1.jpg" alt="스위스 산악 기차 창가의 3D 치비 캐릭터 카드" loading="lazy"><figcaption><b>3D 치비 · 🏔 스위스 기차</b><button class="chip" type="button" data-xex="3">이 조합으로 해 보기</button></figcaption></figure>
         <figure class="xm-sl"><img src="img/xm_ph2.jpg" alt="뉴욕 크리스마스 거리의 플랫 스티커 캐릭터 카드" loading="lazy"><figcaption><b>플랫 스티커 · 🎄 뉴욕 거리</b><button class="chip" type="button" data-xex="4">이 조합으로 해 보기</button></figcaption></figure>
         <figure class="xm-sl"><img src="img/xm_ph3.jpg" alt="공항에서 캐리어를 든 피규어 캐릭터 카드" loading="lazy"><figcaption><b>피규어 · ✈️ 해외 출장 공항</b><button class="chip" type="button" data-xex="5">이 조합으로 해 보기</button></figcaption></figure>
@@ -6726,6 +6729,9 @@ document.addEventListener("click", (e) => { const b = e.target.closest("#dansFil
     { mode: "photo", age: "adult", style: "chibi3d", like: "exact", scene: "swiss", outfit: "padding", santa: "yes", props: ["camera", "cocoa"], mood2: "snow", l2: 2 },
     { mode: "photo", age: "adult", style: "sticker", like: "exact", scene: "nyc", outfit: "coat", santa: "no", props: ["shop", "gift"], mood2: "sunset", l2: 4 },
     { mode: "photo", age: "adult", style: "figure", like: "exact", scene: "airport", outfit: "suit", santa: "yes", props: ["bag", "laptop"], mood2: "snow", l2: 3 },
+    { mode: "photo", age: "adult", style: "water", like: "exact", scene: "paris", outfit: "coat", santa: "no", props: ["camera", "shop"], mood2: "snow", l2: 2 },
+    { mode: "photo", age: "hs", style: "chibi2d", like: "exact", scene: "roof", outfit: "sweater", santa: "yes", props: ["laptop", "cocoa"], mood2: "snow", l2: 5 },
+    { mode: "photo", age: "adult", style: "anim3d", like: "exact", scene: "room", outfit: "sweater", santa: "no", props: ["gift", "cocoa"], mood2: "snow", l2: 4 },
   ];
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-xex]"); if (!b) return;
