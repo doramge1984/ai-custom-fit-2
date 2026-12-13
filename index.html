@@ -2313,7 +2313,7 @@ details.tpdet{margin-bottom:3em!important}
           <div class="inputs"><label class="field">회사 이름<input id="cAdCo" placeholder="예: ○○공사"></label><label class="field">공고 직무 <span class="note">없으면 모집 분야나 담당업무를 짧게</span><input id="cAdJob" placeholder="예: 객실 프런트 / 매장 음료 제조·고객 응대"></label></div>
           <label class="field">공고 내용<textarea id="cAdText" placeholder="하는 일, 지원 자격, 우대 사항, 전형 순서, 마감일"></textarea></label>
         </div>
-        <div class="pick" id="cMajorPick" data-wz4="2" hidden><h4><span class="pn">②</span> 가고 싶은 학과</h4><p class="note">1단계 ③의 '가고 싶은 학과' 칸에 적은 학과가 들어가요.</p></div>
+        <div class="pick" id="cMajorPick" data-wz4="2" hidden><h4><span class="pn">②</span> 가고 싶은 학과</h4><div class="inputs"><label class="field">가고 싶은 학과<input id="c4MajorIn" placeholder="예: 호텔경영학과, 무역학과, 식품영양학과"></label></div><p class="note">1단계에서 적은 학과가 있으면 미리 들어가 있어요. 바꿔 써도 돼요.</p></div>
       </div>
       <div class="right">
         <div class="wz-status" id="wz4Status"></div>
@@ -6316,6 +6316,7 @@ document.addEventListener('click',function(e){
   const pasteOk = () => !!(JA.v("cAdCo") && JA.v("cAdText"));
   const s2ok = () => st.adMode === "sample" ? f.s : st.adMode === "paste" ? pasteOk() : st.adMode === "major" ? !!JA.v("cMajor") : false;
   const wiz = () => {
+    const mi = $("c4MajorIn"); if (mi && document.activeElement !== mi) mi.value = JA.v("cMajor") || "";
     const m = f.m, s2 = m && s2ok();
     pk(2).forEach((x) => x.classList.toggle("wz-hide", !m));
     const modeBtn = card.querySelector("#cAdModes .cbtn[aria-pressed=true] h3");
@@ -6327,7 +6328,7 @@ document.addEventListener('click',function(e){
     const now = !m ? 1 : !s2 ? 2 : 0; if (now) pk(now).filter((x) => !x.hidden).forEach((x) => x.classList.add("wz-now"));
     const ws = $("wz4Status");
     if (!m) { ws.className = "wz-status wait"; ws.innerHTML = "⏳ 왼쪽 <b>①</b>에서 어떤 공고로 할지 골라요"; }
-    else if (!s2) { ws.className = "wz-status wait"; ws.innerHTML = st.adMode === "paste" ? "⏳ 왼쪽 <b>②</b>에 회사 이름과 공고 내용을 붙여 넣어요" : st.adMode === "major" ? "⏳ 1단계에서 가고 싶은 학과를 적어요" : "⏳ 왼쪽 <b>②</b>에서 예시 공고 하나를 골라요"; }
+    else if (!s2) { ws.className = "wz-status wait"; ws.innerHTML = st.adMode === "paste" ? "⏳ 왼쪽 <b>②</b>에 회사 이름과 공고 내용을 붙여 넣어요" : st.adMode === "major" ? "⏳ 왼쪽 <b>②</b>에 가고 싶은 학과를 적어요" : "⏳ 왼쪽 <b>②</b>에서 예시 공고 하나를 골라요"; }
     else { ws.className = "wz-status ready"; ws.innerHTML = "✅ 프롬프트 완성! <b>복사</b> → 2단계와 <b>같은 노트북 대화</b>에 붙여 넣기<small>표가 나오면 아래 ③ 팩트체크로 가요</small>"; }
     const s3 = $("wz4Step3"); s3.classList.toggle("locked", !(s2 && f.c1));
     $("wz4S3note").innerHTML = s2 && f.c1 ? "AI가 표를 다 보여 주면, 아래 프롬프트를 <b>같은 대화</b>에 이어서 붙여 넣어요." : "🔒 위 프롬프트를 먼저 복사해서 보내면 열려요.";
@@ -6340,7 +6341,10 @@ document.addEventListener('click',function(e){
     const mo = e.target.closest("[data-wzmore]"); if (mo) { const p = $(mo.dataset.wzmore); const o = p.classList.toggle("open"); mo.textContent = o ? "▲ 접기" : "▼ 프롬프트 전체 보기"; }
     setTimeout(wiz, 0);
   });
-  card.addEventListener("input", () => setTimeout(wiz, 0));
+  card.addEventListener("input", (e) => {
+    if (e.target.id === "c4MajorIn" && $("cMajor")) { $("cMajor").value = e.target.value; $("cMajor").dispatchEvent(new Event("input", { bubbles: true })); }
+    setTimeout(wiz, 0);
+  });
   document.addEventListener("click", (e) => { if (e.target.closest("[data-p2]")) { f.m = true; f.s = true; f.c1 = true; reopen.clear(); setTimeout(wiz, 0); } if (e.target.closest("#t2Reset")) { f.m = f.s = f.c1 = false; } });
   JA.promptHooks.push(wiz);
   wiz();
