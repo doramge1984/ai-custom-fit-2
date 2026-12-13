@@ -1217,6 +1217,7 @@ body.notesmode #notesApp{display:grid;grid-template-columns:minmax(300px,34%) 1f
 .jq-q.done .jq-why{display:block}
 .jq-t{margin:4px 0 0}
 @media (max-width:640px){.jq-opts{grid-template-columns:1fr}}
+.cbtn.pstar{border:2px solid #E0A100!important;background:#FFFBEB}
 </style>
 <style id="jqlive-css">
 .jq-nick{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between;padding:8px 16px;background:#FFF8E1;border-bottom:1px solid #f0e2b0;font-size:.9rem;font-weight:700;color:#5a4300}
@@ -4324,11 +4325,11 @@ const JA = window.JA;
 const { st, esc, $ } = JA;
 /* 2회차 사전 설문 응답 경향을 바탕으로 만든 가상 학생. 실제 학생 개인이 드러나지 않게 일반화함 */
 const PERSONAS = [
-  { id: "t1", name: "경영 · 아직 모름", why: "사전 설문에서 희망 분야 '아직 모름'이 있었음. 대회반 경험은 있음",
+  { id: "t1", name: "경영 · 아직 모름", why: "2회차: 희망 분야 '아직 모름' 1명(경영). 대회반 경험",
     sid: "gj", mode: "none", fields: [], exp: { 대회: "상업경진대회반" }, job: "",
     answers: [["좋아하는 것", "정리하는 거요. 친구들 수행평가 일정 정리해 주는 것도 좋아해요."], ["잘했던 경험", "대회반에서 문제 풀 때 틀린 거 다시 정리하는 건 잘했어요."], ["혼자/함께", "같이 하는 것도 괜찮은데 역할이 정해져 있으면 좋겠어요."], ["사람·물건·데이터", "데이터요. 엑셀로 표 만드는 게 재밌어요."], ["일하고 싶은 장소", "사무실이요. 집에서 너무 멀지 않았으면 좋겠어요."]],
     pick: ["사무행정", "중소·중견기업 사무실"] },
-  { id: "t2", name: "경영 · 공기업에 가고 싶음", why: "희망 분야에 '공기업·공공기관'이 가장 많았음",
+  { id: "t2", name: "경영 · 공기업에 가고 싶음", why: "2회차: 공기업·공공기관 희망 3명(경영 2·스마트IT 1). 교외 기자단 경험도 실제로 있었음",
     sid: "gj", mode: "field", fields: ["공기업·공공기관"], exp: { 동아리: "교외 기자단" }, job: "",
     answers: [["직무 중 끌리는 것", "사무행정이요. 근데 공기업은 어떤 일을 하는지 잘 몰라요."], ["걱정되는 점", "필기시험이 있다고 해서 걱정돼요."], ["고객 응대", "기자단 활동 때 인터뷰는 해 봤어요. 처음 보는 사람이랑 말하는 건 괜찮아요."]],
     pick: ["사무행정", "공기업·공공기관"] },
@@ -4336,14 +4337,14 @@ const PERSONAS = [
     sid: "gj", mode: "job", fields: [], exp: { 자격증: "전산회계 2급 준비 중" }, job: "회계·감사, 세무",
     answers: [["왜 이 직무?", "숫자 맞추는 게 재밌고, 딱 맞아떨어지면 기분이 좋아요."], ["더 궁금한 점", "회사 회계팀이랑 세무사 사무실은 하는 일이 다른지 궁금해요."]],
     pick: ["회계·감사", "중소·중견기업 회계팀"] },
-  { id: "t4", name: "경영 · 대기업 생산·기술직", why: "희망 분야에 '대기업 생산·기술직'도 많았음",
+  { id: "t4", star: 1, name: "경영 · 대기업 생산·기술직", why: "⭐ 2회차에서 제일 많은 조합: 경영 + 대기업 생산·기술직 3명. 아르바이트 경험 2명",
     sid: "gj", mode: "field", fields: ["대기업 생산·기술직"], exp: { 아르바이트: "편의점 주말 근무" }, job: "",
     answers: [["직무 중 끌리는 것", "경영과지만 큰 회사 생산직도 괜찮을 것 같아요. 품질관리가 뭔지 궁금해요."], ["꼼꼼한 편인지", "편의점에서 재고 정리할 때 유통기한 확인은 잘했어요."], ["교대 근무", "잘 모르겠어요. 교대 근무가 어떤 건지 궁금해요."]],
     pick: ["공정관리", "대기업 생산 공장"] },
-  { id: "t5", name: "스마트IT · 프로그램 만드는 일", why: "스마트IT과 학생이 있었음",
-    sid: "gjit", mode: "field", fields: ["IT·소프트웨어"], exp: { 실습: "코딩 수업 프로젝트" }, job: "",
+  { id: "t5", name: "스마트IT · 공기업에 가고 싶음", why: "2회차: 스마트IT과 1명, 공기업·공공기관 희망",
+    sid: "gjit", mode: "field", fields: ["공기업·공공기관"], exp: { 실습: "코딩 수업 프로젝트" }, job: "",
     answers: [["직무 중 끌리는 것", "웹페이지 만드는 거요. 수업 때 만든 게 제일 재밌었어요."], ["걱정되는 점", "코딩을 아주 잘하는 건 아니라서 걱정돼요."], ["공기업 IT", "공기업에도 IT 일이 있는지 궁금해요."]],
-    pick: ["응용SW엔지니어링", "IT 회사"] },
+    pick: ["IT시스템관리", "공기업·공공기관"] },
   { id: "t6", name: "학과와 상관없이 · 디자인이 궁금함", why: "희망 분야 '아직 모름'인 경우, 지금 학과 밖의 길을 열어 보는 경우",
     sid: "open", mode: "none", fields: ["문화·예술·디자인·방송"], exp: { 동아리: "방송반" }, job: "",
     answers: [["좋아하는 것", "영상 편집이나 카드뉴스 만드는 거요. 방송반에서 행사 영상 자막 넣었어요."], ["잘했던 경험", "학교 축제 홍보 포스터를 만들었는데 친구들이 잘 만들었다고 했어요."], ["혼자/함께", "혼자 집중해서 만드는 게 좋아요. 그래도 의견 듣는 건 괜찮아요."], ["사람·물건·데이터", "컴퓨터로 뭘 만드는 거요."], ["일하고 싶은 장소", "사무실이나 스튜디오요."]],
@@ -4352,11 +4353,11 @@ const PERSONAS = [
     sid: "sw", mode: "job", fields: [], exp: { 실습: "무역 서류 작성 실습" }, job: "수출입관리",
     answers: [["후보 3개를 본 뒤 (이어서 물어보기)", "수출입관리 말고 두 번째 후보는 하루 일과가 어떻게 달라?"]],
     pick: ["수출입관리", "무역회사"] },
-  { id: "t8", name: "국제통상 · 아직 모름 (경험도 잘 모르겠음)", why: "사전정보가 없는 1학년을 가정. 경험란을 비워 둔 경우",
+  { id: "t8", star: 1, name: "국제통상 · 아직 모름 (경험도 잘 모르겠음)", why: "⭐ 국제통상 시연용: 2회차 1학년 2명은 사전 정보가 없어서 '아직 모름'이 가장 가능성 높음",
     sid: "sw", mode: "none", fields: [], exp: {}, job: "",
     answers: [["좋아하는 것", "외국 영상 보는 거랑 영어 단어 외우는 거요."], ["잘했던 경험", "딱히 없는 것 같아요. 영어 발표는 떨렸지만 끝까지 했어요."], ["혼자/함께", "같이 하는 게 좋아요."], ["사람·물건·데이터", "사람이요. 외국 사람이랑 이야기해 보고 싶어요."], ["일하고 싶은 장소", "해외랑 연결된 회사요. 출장도 괜찮아요."]],
     pick: ["해외영업", "수출 제조기업"] },
-  { id: "t9", name: "보건·생명 · 진학을 고민 중", why: "진학을 희망하고 보건 계열을 생각하는 학생이 있었음",
+  { id: "t9", name: "보건·생명 · 진학을 고민 중", why: "2회차 우송고 2명: 보건계열·생명, 진학 희망",
     sid: "hb", mode: "none", fields: [], exp: { 실습: "생명과학 실험" }, job: "",
     answers: [["좋아하는 것", "사람 돕는 거요. 병원 쪽에 관심 있어요."], ["잘했던 경험", "실험 시간에 기구 준비를 맡았는데 빠뜨린 적이 없어요."], ["혼자/함께", "같이 하는 게 좋아요."], ["사람·물건·데이터", "사람이랑 기록이요."], ["일하고 싶은 장소", "병원이요. 아직 진학할지 취업할지 고민 중이에요."]],
     pick: ["병원행정", "병원"] },
@@ -4365,7 +4366,7 @@ const MODE_TAG = { none: "① 아직 모름", field: "② 가고 싶은 곳", jo
 let cur = "";
 function render() {
   const p = PERSONAS.find((x) => x.id === cur);
-  $("tPersonas").innerHTML = PERSONAS.map((x, i) => '<button class="cbtn" type="button" data-persona="' + x.id + '" aria-pressed="' + (x.id === cur) + '"><span class="pnum">' + (i + 1) + '번</span><span class="mtag m-' + x.mode + '">' + MODE_TAG[x.mode] + (x.mode === "job" ? (x.job.includes(",") ? " · 여러 개" : " · 1개") : "") + '</span><h3>' + esc(x.name) + '</h3><span class="meta">근거: ' + esc(x.why) + "</span></button>").join("");
+  $("tPersonas").innerHTML = PERSONAS.map((x, i) => '<button class="cbtn' + (x.star ? ' pstar' : '') + '" type="button" data-persona="' + x.id + '" aria-pressed="' + (x.id === cur) + '"><span class="pnum">' + (i + 1) + '번' + (x.star ? ' ⭐ 시연 추천' : '') + '</span><span class="mtag m-' + x.mode + '">' + MODE_TAG[x.mode] + (x.mode === "job" ? (x.job.includes(",") ? " · 여러 개" : " · 1개") : "") + '</span><h3>' + esc(x.name) + '</h3><span class="meta">근거: ' + esc(x.why) + "</span></button>").join("");
   $("tAnswers").innerHTML = p ? '<p class="note">작업대가 이 학생처럼 채워졌어요. 오른쪽 프롬프트를 복사해 AI에 넣고, AI가 묻는 질문에 아래처럼 답해 보세요.</p>' +
     p.answers.map(([q, a], i) => '<div class="tans"><span>' + esc(q) + '</span><pre id="ta' + i + '">' + esc(a) + '</pre><button class="copy" type="button" data-copy="ta' + i + '">복사</button></div>').join("") +
     '<p class="note">AI가 추천을 마치면 → 4단계 \'고른 직무\'에 <b>' + esc(p.pick[0]) + "</b>, 회사 종류에 <b>" + esc(p.pick[1]) + '</b>를 넣는다고 가정해요. <button class="chip" type="button" data-tpick="1">이 값으로 채우기</button></p>' : "";
