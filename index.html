@@ -2027,11 +2027,10 @@ details.tpdet{margin-bottom:3em!important}
       <h4>☁️ 먼저 해 봐요: 우리 반 자격증 워드클라우드</h4>
       <p>내가 <b>가지고 있거나 준비하고 있는 자격증</b>을 하나씩 적어서 붙여요. 우리 반 친구들 것이 <b>포스트잇</b>처럼 모이고, 선생님이 <b>워드클라우드</b>로 바꾸면 많이 나온 자격증일수록 글자가 커져요.</p>
       <div class="cw-form">
-        <label>🙋 닉네임 <input id="cwNick" maxlength="12" placeholder="퀴즈 때 쓴 별명"></label>
         <label class="cw-in">자격증 <input id="cwText" maxlength="30" placeholder="예: 컴퓨터활용능력 2급"></label>
         <button type="button" class="nextbtn" id="cwAdd">📌 붙이기</button>
       </div>
-      <p class="note">정식 이름으로 <b>하나씩</b> 적어요. 여러 개면 하나 붙이고 또 붙여요. 자격증이 없으면 <b>따 보고 싶은 자격증</b>을 적어도 돼요. <span id="cwMsg"></span></p>
+      <p class="note">이름 없이 붙어요. 정식 이름으로 <b>하나씩</b> 적어요. 여러 개면 하나 붙이고 또 붙여요. 자격증이 없으면 <b>따 보고 싶은 자격증</b>을 적어도 돼요. <span id="cwMsg"></span></p>
       <div class="cw-bar"><span id="cwCount">📌 0장</span><span class="cw-live" id="cwLive">⏳ 연결 중</span><span class="teacher-only"><button type="button" class="chip" id="cwMode">☁️ 워드클라우드로 바꾸기</button></span></div>
       <div class="cw-board" id="cwBoard"></div>
     </div>
@@ -5026,7 +5025,7 @@ window.TALK = [
 
 { sec: "PART 2", deck: "들어가며", kind: "act", title: "☁️ 우리 반 자격증 워드클라우드",
   where: "PART 2 탭 → 맨 위 '☁️ 먼저 해 봐요' 상자",
-  do: ["닉네임을 적고, 가지고 있거나 준비 중인 자격증을 **하나씩** 적어 **📌 붙이기**", "여러 개면 하나 붙이고 또 붙여요. 없으면 따 보고 싶은 자격증도 OK"],
+  do: ["가지고 있거나 준비 중인 자격증을 **하나씩** 적어 **📌 붙이기** (이름 없이 붙어요)", "여러 개면 하나 붙이고 또 붙여요. 없으면 따 보고 싶은 자격증도 OK"],
   say: "여러분 화면에 붙인 게 선생님 화면에 **포스트잇**으로 모여요. 1~2분 기다렸다가 **☁️ 워드클라우드로 바꾸기**를 눌러요.\n\"우와, 우리 반은 ○○ 자격증이 제일 크네요! 다들 여러 개를 준비하고 있어요.\"",
   tip: ["줄임말(컴활 2급, 정처기, 전회 2급 등)은 자동으로 정식 이름으로 바뀌어 모여요", "장난 글은 선생님 화면에서 포스트잇의 🙈를 누르면 가려져요", "포스트잇은 날짜별로 따로 모여요(12/14, 12/15 섞이지 않아요)"],
   next: "자격증은 많을수록 좋을까요? 아니면 방향이 중요할까요? PPT로 같이 볼게요." },
@@ -6198,11 +6197,10 @@ document.addEventListener('click',function(e){
   const board = document.getElementById("cwBoard"); if (!board) return;
   const DB = "https://ai-custom-fit-quiz-default-rtdb.asia-southeast1.firebasedatabase.app";
   const d = new Date(), room = "r" + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
-  const $ = (id) => document.getElementById(id), nick = $("cwNick"), text = $("cwText"), live = $("cwLive");
+  const $ = (id) => document.getElementById(id), text = $("cwText"), live = $("cwLive");
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const T = () => document.body.classList.contains("teacher");
-  let uid = ""; try { uid = localStorage.getItem("jaQuizUid2") || ""; if (!uid) { uid = Math.random().toString(36).slice(2, 10) + Date.now().toString(36); localStorage.setItem("jaQuizUid2", uid); } nick.value = localStorage.getItem("jaQuizNick2") || ""; } catch (e) { uid = Math.random().toString(36).slice(2, 14); }
-  nick.addEventListener("input", () => { nick.classList.remove("need"); try { localStorage.setItem("jaQuizNick2", nick.value.trim()); } catch (e) {} const q = document.getElementById("jqNick"); if (q) q.value = nick.value; });
+  let uid = ""; try { uid = localStorage.getItem("jaQuizUid2") || ""; if (!uid) { uid = Math.random().toString(36).slice(2, 10) + Date.now().toString(36); localStorage.setItem("jaQuizUid2", uid); } } catch (e) { uid = Math.random().toString(36).slice(2, 14); }
   let hidden = new Set(); try { hidden = new Set(JSON.parse(localStorage.getItem("jaCwHide2") || "[]")); } catch (e) {}
   /* 줄임말 → 정식 이름 */
   const NORM = [
@@ -6224,7 +6222,7 @@ document.addEventListener('click',function(e){
     board.classList.toggle("cloud", cloud);
     if (!vis.length) { board.innerHTML = '<p class="cw-empty">아직 붙은 포스트잇이 없어요. 첫 번째로 붙여 볼까요? 📌</p>'; return; }
     if (!cloud) {
-      board.innerHTML = vis.map((r) => { const hs = hash(r.id); return `<div class="cw-note" style="background:${COLORS[hs % COLORS.length]};transform:rotate(${(hs % 9) - 4}deg)">${esc(r.v)}<small>${esc(r.n || "")}</small>${T() ? `<button type="button" class="cw-x" data-hide="${esc(r.id)}" title="숨기기">🙈</button>` : ""}</div>`; }).join("");
+      board.innerHTML = vis.map((r) => { const hs = hash(r.id); return `<div class="cw-note" style="background:${COLORS[hs % COLORS.length]};transform:rotate(${(hs % 9) - 4}deg)">${esc(r.v)}${T() ? `<button type="button" class="cw-x" data-hide="${esc(r.id)}" title="숨기기">🙈</button>` : ""}</div>`; }).join("");
     } else {
       const cnt = {}; vis.forEach((r) => { cnt[r.v] = (cnt[r.v] || 0) + 1; });
       const ws = Object.entries(cnt).sort((a, b) => b[1] - a[1]), max = ws[0][1];
@@ -6236,8 +6234,7 @@ document.addEventListener('click',function(e){
   const poll = () => fetch(`${DB}/quiz/${room}/certs.json`, { cache: "no-store" }).then((r) => { if (!r.ok) throw 0; return r.json(); })
     .then((o) => { rows = Object.entries(o || {}).map(([id, x]) => ({ id, ...x })).sort((a, b) => a.t - b.t); setLive(true); draw(); }).catch(() => { setLive(false); draw(); });
   const add = () => {
-    const n = nick.value.trim().slice(0, 12), v = norm(text.value);
-    if (!n) { nick.classList.add("need"); nick.focus(); return; }
+    const n = "", v = norm(text.value);
     if (!v) { text.classList.add("need"); text.focus(); return; }
     text.classList.remove("need");
     $("cwAdd").disabled = true;
