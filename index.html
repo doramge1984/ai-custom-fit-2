@@ -1030,20 +1030,33 @@ body:not(.teacher) .sgbtn{display:none}
 .sg-dev{margin:-8px 0 14px;padding:12px 18px;border-radius:14px;background:#FFF4E5;font-size:clamp(17px,2vw,24px);color:#5a3d00}
 </style>
 <style id="bm-css">
-/* 책갈피 · 목차 · 번호로 가기 */
+/* 책갈피 · 목차 · 번호로 가기 · ✍️ 프롬프트 책갈피 */
 .stepcard[data-code]{position:relative}
-.bm-tab{position:absolute;left:-80px;top:16px;width:66px;padding:8px 0 8px 10px;border:0;cursor:pointer;font-family:inherit;color:#fff;background:#0B3D2E;clip-path:polygon(16% 0,100% 0,100% 100%,16% 100%,0 50%);display:flex;flex-direction:column;align-items:center;line-height:1.05;box-shadow:none;transition:transform .12s,background .12s}
-.bm-tab:hover{transform:translateX(-3px);background:#145c43}
-.bm-tab small{font-size:.62rem;font-weight:700;opacity:.85}
-.bm-tab b{font-size:1.35rem;font-weight:900;color:#C9F06B;margin:2px 0}
+.bm-tabs{position:absolute;left:-80px;top:8px;display:flex;flex-direction:column;gap:6px;z-index:2}
+.bm-tab,.bm-ptab{width:66px;padding:6px 0 6px 10px;border:0;cursor:pointer;font-family:inherit;color:#fff;background:#0B3D2E;clip-path:polygon(16% 0,100% 0,100% 100%,16% 100%,0 50%);display:flex;flex-direction:column;align-items:center;line-height:1.05;transition:transform .12s,background .12s}
+.bm-tab:hover,.bm-ptab:hover{transform:translateX(-3px)}
+.bm-tab:hover{background:#145c43}
+.bm-tab small,.bm-ptab small{font-size:.62rem;font-weight:700;opacity:.9}
+.bm-tab b{font-size:1.25rem;font-weight:900;color:#C9F06B;margin:1px 0}
+.bm-ptab{background:#F07C1B}
+.bm-ptab:hover{background:#d9660a}
+.bm-ptab{flex-direction:row;justify-content:center;gap:2px;padding:9px 0 9px 10px}
+.bm-ptab b{font-size:.95rem}
+.bm-ptab small{font-size:.74rem;font-weight:800;opacity:1}
 .stepcard.done .bm-tab b::after{content:" ✓";font-size:.8rem;color:#fff}
+.bm-pbox{position:relative;outline:3px solid #F7A35C;outline-offset:3px;border-radius:14px;scroll-margin-top:150px}
+.bm-plabel{position:absolute;left:12px;top:-13px;z-index:2;background:#F07C1B;color:#fff;font-size:.74rem;font-weight:800;padding:3px 10px;border-radius:999px;white-space:nowrap;pointer-events:none}
+.bm-pbox:has(> .bm-plabel){margin-top:22px}
+.bm-flash{animation:bmflash 1.6s ease-out 2}
+@keyframes bmflash{0%{box-shadow:0 0 0 0 rgba(240,124,27,.75)}100%{box-shadow:0 0 0 18px rgba(240,124,27,0)}}
 @media (max-width:1250px){
- .bm-tab{left:50px;top:-15px;width:auto;flex-direction:row;gap:5px;padding:4px 12px;border-radius:999px;clip-path:none;align-items:baseline}
- .bm-tab:hover{transform:translateY(-2px)}
- .bm-tab b{font-size:.95rem;margin:0}
+ .bm-tabs{left:50px;top:-15px;flex-direction:row;gap:6px}
+ .bm-tab,.bm-ptab{width:auto;flex-direction:row;gap:5px;padding:4px 12px;border-radius:999px;clip-path:none;align-items:baseline}
+ .bm-tab:hover,.bm-ptab:hover{transform:translateY(-2px)}
+ .bm-tab b,.bm-ptab b{font-size:.95rem;margin:0}
  .stepcard[data-code]{margin-top:24px}
 }
-#bm-pop{position:fixed;z-index:90;width:min(360px,calc(100vw - 20px));max-height:70vh;overflow:auto;background:#fff;border-radius:16px;box-shadow:0 12px 40px rgba(11,61,46,.25);padding:12px;display:none}
+#bm-pop{position:fixed;z-index:90;width:min(380px,calc(100vw - 20px));max-height:72vh;overflow:auto;background:#fff;border-radius:16px;box-shadow:0 12px 40px rgba(11,61,46,.25);padding:12px;display:none}
 #bm-pop.open{display:block}
 #bm-pop .bm-h{font-size:.78rem;font-weight:800;color:#5b6b63;margin:2px 6px 8px}
 .bm-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:none;padding:8px 8px;border-radius:10px;cursor:pointer;font-family:inherit;font-size:.92rem;font-weight:700;color:#1d2b25}
@@ -1052,12 +1065,15 @@ body:not(.teacher) .sgbtn{display:none}
 .bm-item .bm-c{flex:none;min-width:46px;text-align:center;padding:5px 6px;border-radius:9px;background:#0B3D2E;color:#C9F06B;font-weight:900;font-size:.85rem}
 .bm-item .bm-t{flex:1;min-width:0}
 .bm-item .bm-ok{flex:none;color:#1F7A3A;font-weight:900}
+.bm-item.bm-pi{padding:5px 8px 5px 22px;font-size:.84rem;color:#9a4a05}
+.bm-item.bm-pi:hover{background:#FFF0E2}
+.bm-item.bm-pi .bm-c{background:#F07C1B;color:#fff;min-width:46px;font-size:.78rem}
 #bm-toc-btn{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:80;border:0;cursor:pointer;font-family:inherit;background:#0B3D2E;color:#fff;font-weight:800;font-size:.9rem;line-height:1.25;padding:12px 9px;border-radius:0 14px 14px 0;writing-mode:vertical-rl;letter-spacing:.1em;box-shadow:0 4px 14px rgba(0,0,0,.18)}
 #bm-toc-btn:hover{background:#145c43}
 body.talkmode #bm-toc-btn,body.ws-lock #bm-toc-btn{display:none}
 #bm-dim{position:fixed;inset:0;z-index:95;background:rgba(11,30,22,.35);display:none}
 #bm-dim.open{display:block}
-#bm-toc{position:fixed;left:0;top:0;bottom:0;z-index:96;width:min(380px,92vw);background:#fff;box-shadow:6px 0 30px rgba(0,0,0,.2);transform:translateX(-105%);transition:transform .2s;display:flex;flex-direction:column}
+#bm-toc{position:fixed;left:0;top:0;bottom:0;z-index:96;width:min(390px,92vw);background:#fff;box-shadow:6px 0 30px rgba(0,0,0,.2);transform:translateX(-105%);transition:transform .2s;display:flex;flex-direction:column}
 #bm-toc.open{transform:none}
 #bm-toc .bm-top{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:#0B3D2E;color:#fff;font-weight:800}
 #bm-toc .bm-top button{border:0;background:none;color:#fff;font-size:1.5rem;cursor:pointer;line-height:1}
@@ -1068,6 +1084,7 @@ body.talkmode #bm-toc-btn,body.ws-lock #bm-toc-btn{display:none}
 .bm-jump input{flex:1;min-width:0;font-family:inherit;font-size:1.2rem;font-weight:800;padding:8px 10px;border:2px solid #e2c56a;border-radius:10px;text-align:center}
 .bm-jump button{border:0;border-radius:10px;background:#0B3D2E;color:#fff;font-weight:800;padding:0 14px;cursor:pointer;font-family:inherit}
 .bm-jump .msg{font-size:.8rem;color:#b3261e;min-height:1em;margin-top:5px}
+.bm-jump .hint{font-size:.76rem;color:#7a5a00;margin-top:4px}
 .bm-quick{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
 .bm-quick a{font-size:.82rem;font-weight:700;padding:6px 10px;border-radius:999px;background:#F1F5F2;color:#0B3D2E;text-decoration:none}
 #bm-toc details{border-top:1px solid #e6ece8;padding:6px 0}
@@ -1075,7 +1092,7 @@ body.talkmode #bm-toc-btn,body.ws-lock #bm-toc-btn{display:none}
 #bm-toc summary::before{content:"▸ ";color:#86BC25}
 #bm-toc details[open] summary::before{content:"▾ "}
 #bm-toc summary .here{font-size:.72rem;background:#86BC25;color:#fff;border-radius:999px;padding:2px 8px;margin-left:6px}
-@media print{.bm-tab,#bm-toc-btn,#bm-pop,#bm-toc,#bm-dim{display:none!important}}
+@media print{.bm-tabs,#bm-toc-btn,#bm-pop,#bm-toc,#bm-dim,.bm-plabel{display:none!important}}
 </style>
 </head>
 <body>
@@ -5494,36 +5511,71 @@ document.addEventListener('click',function(e){
 
 </script>
 <script id="bm-js">
-/* 책갈피(단계 탭) + 📑 목차 + 번호로 바로 가기 — 선생님이 "3-2번" 하면 그 번호로 */
+/* 책갈피(단계 탭) + ✍️ 프롬프트 책갈피 + 📑 목차 + 번호로 바로 가기 */
 (() => {
   const PARTS = [
-    { view: "jikmu", pre: "1", tag: "PART 1", name: "PART 1 · 직무 찾기", go: "#jikmu" },
-    { view: "cert", pre: "2", tag: "PART 2", name: "PART 2 · 자격증·취업정보", go: "#cert1" },
-    { view: "essay2", pre: "3", tag: "PART 3", name: "PART 3 · 자기소개서", go: "#essay2" },
-    { view: "prompt", pre: "P", tag: "프롬프트", name: "🧠 프롬프트 (더 해 보기)", go: "#prompt" },
+    { view: "jikmu", pre: "1", tag: "PART 1", name: "PART 1 · 직무 찾기", go: "#jikmu", prompts: true },
+    { view: "cert", pre: "2", tag: "PART 2", name: "PART 2 · 자격증·취업정보", go: "#cert1", prompts: true },
+    { view: "essay2", pre: "3", tag: "PART 3", name: "PART 3 · 자기소개서", go: "#essay2", prompts: true },
+    { view: "prompt", pre: "P", tag: "프롬프트", name: "🧠 프롬프트 (더 해 보기)", go: "#prompt", prompts: false },
   ];
-  const isT = () => document.body.classList.contains("teacher");
+  const B = document.body;
+  const isT = () => B.classList.contains("teacher");
   const cardsOf = (P) => [...document.querySelectorAll(`.view[data-view="${P.view}"] .stepcard`)].filter((c) => c.dataset.code && (isT() || !c.closest(".teacher-only")));
   const title = (c) => { const h = c.querySelector(".head h3"); return h ? h.textContent.trim() : ""; };
-  /* 번호 붙이기 */
+  const pname = (box) => { const hd = box.querySelector(".prompt-head").cloneNode(true); hd.querySelectorAll("button,a,span.note").forEach((x) => x.remove()); return hd.textContent.replace(/\s+/g, " ").trim(); };
+  /* 학생에게 보이는 프롬프트만 (강사 전용·다른 모드용 제외) */
+  const promptsOf = (c) => {
+    const cert = !!c.closest('.view[data-view="cert"]');
+    return [...c.querySelectorAll(".bm-pbox")].filter((b) => (isT() || !b.closest(".teacher-only")) && (!cert || !b.closest(".docs-only")));
+  };
+  /* 번호·책갈피 붙이기 */
   PARTS.forEach((P) => {
     const cs = [...document.querySelectorAll(`.view[data-view="${P.view}"] .stepcard`)].filter((c) => c.querySelector(".head .num"));
     cs.forEach((c) => {
       const n = c.querySelector(".head .num").textContent.trim();
-      c.dataset.code = `${P.pre}-${n}`; c.dataset.part = P.pre;
+      c.dataset.code = `${P.pre}-${n}`;
+      const wrap = document.createElement("div"); wrap.className = "bm-tabs";
       const b = document.createElement("button");
       b.type = "button"; b.className = "bm-tab"; b.title = "이 PART의 단계 목록";
       b.innerHTML = `<small>${P.tag}</small><b>${P.pre}-${n}</b><small>/ ${cs.length}</small>`;
       b.addEventListener("click", (e) => { e.stopPropagation(); openPop(P, c, b); });
-      c.prepend(b);
+      wrap.appendChild(b);
+      if (P.prompts) {
+        c.querySelectorAll(".prompt-head").forEach((hd) => {
+          const box = hd.parentElement; if (box.classList.contains("bm-pbox")) return;
+          if (!hd.querySelector("button.copy")) return;
+          box.classList.add("bm-pbox");
+          const lab = document.createElement("span"); lab.className = "bm-plabel"; lab.textContent = `✍️ ${P.pre}-${n} 여기서 복사`;
+          box.prepend(lab);
+        });
+        if (c.querySelector(".bm-pbox")) {
+          const o = document.createElement("button");
+          o.type = "button"; o.className = "bm-ptab"; o.title = "프롬프트 복사하는 곳으로";
+          o.innerHTML = `<b>✍️</b><small>복사</small>`;
+          o.addEventListener("click", (e) => { e.stopPropagation(); const ps = promptsOf(c); if (ps.length > 1) openPop(P, c, o, true); else if (ps.length) goP(c, ps[0]); });
+          wrap.appendChild(o);
+        }
+      }
+      c.prepend(wrap);
     });
   });
-  const go = (c) => {
+  const go = (c, after) => {
     closeAll();
-    if (c.closest('.view[data-view="cert"]')) document.body.classList.add("nbmode");
-    if (location.hash === "#" + c.id) { c.closest(".view").hidden = false; c.classList.remove("collapsed"); c.scrollIntoView({ block: "start" }); }
+    if (c.closest('.view[data-view="cert"]')) B.classList.add("nbmode");
+    if (location.hash === "#" + c.id) { c.closest(".view").hidden = false; c.classList.remove("collapsed"); if (!after) c.scrollIntoView({ block: "start" }); }
     else location.hash = c.id;
+    if (after) setTimeout(after, 150);
   };
+  const goP = (c, box) => go(c, () => {
+    for (let d = box.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+    const tb = document.querySelector(".topbar"), mb = c.closest(".view").querySelector(".modbar");
+    const off = (tb && getComputedStyle(tb).position === "sticky" ? tb.offsetHeight : 0) + (mb ? mb.offsetHeight : 0) + 30;
+    const fix = () => { const d = box.getBoundingClientRect().top - off; if (Math.abs(d) > 30) scrollTo({ top: scrollY + d }); };
+    fix(); setTimeout(fix, 350); setTimeout(fix, 900);
+    box.classList.remove("bm-flash"); void box.offsetWidth; box.classList.add("bm-flash");
+    setTimeout(() => box.classList.remove("bm-flash"), 3400);
+  });
   const current = () => {
     const v = document.querySelector(".view:not([hidden])"); if (!v) return null;
     const cs = [...v.querySelectorAll(".stepcard[data-code]")].filter((c) => c.getClientRects().length);
@@ -5536,12 +5588,19 @@ document.addEventListener('click',function(e){
     b.querySelector(".bm-c").textContent = c.dataset.code; b.querySelector(".bm-t").textContent = title(c);
     b.addEventListener("click", () => go(c)); return b;
   };
+  const pitem = (c, box) => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "bm-item bm-pi";
+    b.innerHTML = `<span class="bm-c">✍️ 복사</span><span class="bm-t"></span>`;
+    b.querySelector(".bm-t").textContent = pname(box);
+    b.addEventListener("click", () => goP(c, box)); return b;
+  };
+  const addWith = (el, c, on, onlyP) => { if (!onlyP) el.appendChild(item(c, on)); promptsOf(c).forEach((x) => el.appendChild(pitem(c, x))); };
   /* 책갈피 팝업 */
   let popY = 0;
   const pop = document.createElement("div"); pop.id = "bm-pop"; document.body.appendChild(pop);
-  const openPop = (P, card, tab) => {
-    pop.innerHTML = `<div class="bm-h">${P.name} — 눌러서 이동</div>`;
-    cardsOf(P).forEach((c) => pop.appendChild(item(c, c === card)));
+  const openPop = (P, card, tab, onlyP) => {
+    pop.innerHTML = onlyP ? `<div class="bm-h">✍️ ${card.dataset.code} 프롬프트 — 눌러서 이동</div>` : `<div class="bm-h">${P.name} — 눌러서 이동 · <span style="color:#F07C1B">주황 = 프롬프트 복사하는 곳</span></div>`;
+    if (onlyP) addWith(pop, card, false, true); else cardsOf(P).forEach((c) => addWith(pop, c, c === card));
     pop.classList.add("open"); popY = scrollY;
     const r = tab.getBoundingClientRect(), w = pop.offsetWidth, hh = pop.offsetHeight;
     let x = r.right + 8; if (x + w > innerWidth - 10) x = Math.max(10, r.left);
@@ -5560,7 +5619,7 @@ document.addEventListener('click',function(e){
   const findCode = (s) => { const k = norm(s); return [...document.querySelectorAll(".stepcard[data-code]")].find((c) => c.dataset.code.toUpperCase() === k && (isT() || !c.closest(".teacher-only"))); };
   const build = () => {
     const cur = current(), v = document.querySelector(".view:not([hidden])"), vv = v ? v.dataset.view : "";
-    body.innerHTML = `<div class="bm-jump"><label for="bm-in">🔢 선생님이 말한 번호 넣기 (예: 3-2)</label><div class="row"><input id="bm-in" inputmode="text" autocomplete="off" placeholder="3-2"><button type="button">가기</button></div><div class="msg"></div></div>
+    body.innerHTML = `<div class="bm-jump"><label for="bm-in">🔢 선생님이 말한 번호 넣기 (예: 3-2)</label><div class="row"><input id="bm-in" inputmode="text" autocomplete="off" placeholder="3-2"><button type="button">가기</button></div><div class="msg"></div><div class="hint">✍️ 주황색 = 프롬프트 복사하는 곳으로 바로 가요</div></div>
       <div class="bm-quick"><a href="#home">🏠 홈</a><a href="#setup">🛠 사전 세팅</a><a href="#gift">🎁 선물</a></div>`;
     const inp = body.querySelector("#bm-in"), msg = body.querySelector(".msg");
     const jump = () => { const c = findCode(inp.value); if (c) go(c); else msg.textContent = "그 번호가 없어요. 예: 1-3, 2-1, 3-1+"; };
@@ -5570,7 +5629,7 @@ document.addEventListener('click',function(e){
     PARTS.forEach((P) => {
       const d = document.createElement("details"); if (P.view === vv) d.open = true;
       d.innerHTML = `<summary>${P.name}${P.view === vv ? '<span class="here">지금 여기</span>' : ""}</summary>`;
-      cardsOf(P).forEach((c) => d.appendChild(item(c, c === cur)));
+      cardsOf(P).forEach((c) => addWith(d, c, c === cur));
       body.appendChild(d);
     });
   };
@@ -5578,7 +5637,7 @@ document.addEventListener('click',function(e){
   btn.addEventListener("click", () => { build(); toc.classList.add("open"); dim.classList.add("open"); });
   dim.addEventListener("click", closeAll);
   toc.querySelector(".bm-top button").addEventListener("click", closeAll);
-  document.addEventListener("click", (e) => { if (pop.classList.contains("open") && !pop.contains(e.target) && !e.target.closest(".bm-tab")) pop.classList.remove("open"); });
+  document.addEventListener("click", (e) => { if (pop.classList.contains("open") && !pop.contains(e.target) && !e.target.closest(".bm-tabs")) pop.classList.remove("open"); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAll(); });
   addEventListener("hashchange", () => pop.classList.remove("open"));
   addEventListener("scroll", () => { if (pop.classList.contains("open") && Math.abs(scrollY - popY) > 120) pop.classList.remove("open"); }, { passive: true });
