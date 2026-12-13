@@ -1218,6 +1218,9 @@ body.notesmode #notesApp{display:grid;grid-template-columns:minmax(300px,34%) 1f
 .jq-t{margin:4px 0 0}
 @media (max-width:640px){.jq-opts{grid-template-columns:1fr}}
 .cbtn.pstar{border:2px solid #E0A100!important;background:#FFFBEB}
+.j2-guide .ws-nav{display:none}
+.j2-sep{display:flex;align-items:center;gap:12px;margin:34px 0 18px;color:#1F7A3A;font-weight:800}
+.j2-sep::before,.j2-sep::after{content:"";flex:1;height:2px;background:repeating-linear-gradient(90deg,#86BC25 0 8px,transparent 8px 14px)}
 </style>
 <style id="jqlive-css">
 .jq-nick{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between;padding:8px 16px;background:#FFF8E1;border-bottom:1px solid #f0e2b0;font-size:.9rem;font-weight:700;color:#5a4300}
@@ -1642,10 +1645,9 @@ body.notesmode #notesApp{display:grid;grid-template-columns:minmax(300px,34%) 1f
         <p class="jq-why">멈춘 <b>장비를 고치고 다시 돌아가게</b> 하는 게 핵심이라 설비 유지·보수예요. 불량 기준을 정하면 품질관리, 생산 계획을 짜면 생산관리, 새 공정을 만들면 공정 개발이에요.</p>
       </div>
         </section>
-        <section class="ws-slide jq-slide"><div class="jq-end"><div class="jq-big">🎯</div><h3>내 점수는 <span class="jq-score2">0 / 3</span></h3><p>직무는 <b>'무엇을 책임지는가'</b>로 갈라져요.<br>손님에게 상품 권하기 → 영업 · 계약 뒤 서류 챙기기 → 무역 사무 · 멈춘 장비 고치기 → 설비 유지·보수</p><p class="teacher-only jq-t"><button type="button" class="chip" id="jqAll">👩‍🏫 정답 모두 보기</button> <button type="button" class="chip" id="jqReset">↺ 처음부터</button></p></div></section>
+        <section class="ws-slide jq-slide"><div class="jq-end"><div class="jq-big">🎯</div><h3>내 점수는 <span class="jq-score2">0 / 3</span></h3><p>직무는 <b>'무엇을 책임지는가'</b>로 갈라져요.<br>틀린 문제는 ◀ 눌러서 해설을 다시 읽어 봐요.</p><p class="teacher-only jq-t"><button type="button" class="chip" id="jqAll">👩‍🏫 정답 모두 보기</button> <button type="button" class="chip" id="jqReset">↺ 처음부터</button></p></div></section>
       </div>
       <div class="ws-nav"><button type="button" class="ws-btn" data-wsnav="-1" aria-label="이전">◀</button><div class="ws-dots"></div><button type="button" class="ws-btn" data-wsnav="1" aria-label="다음">▶</button></div>
-      <p class="jq-how">보기를 눌러요. 줌에서는 <b>채팅에 번호(1~4)만</b> 쳐도 돼요.</p>
     </div>
   </div>
 </article>
@@ -1653,10 +1655,23 @@ body.notesmode #notesApp{display:grid;grid-template-columns:minmax(300px,34%) 1f
 <article class="stepcard" id="j2">
   <div class="head" role="button" tabindex="0"><span class="num">2</span><h3>우리 학과 직무 지도 살펴보기</h3><span class="teacher-only skiptag">⏩ 짧게</span><span class="badge must">꼭 해요</span><button class="donebtn" type="button">완료</button><span class="chev">▼</span></div>
   <div class="m-body">
-    <div class="j2-steps"><span>① 내 학교 버튼 누르기</span><b>→</b><span>② 끌리는 직무 📌 담기</span><b>→</b><span>③ 3단계 작업대에서 버튼으로 넣어요</span></div>
-    <details class="j2-img gapafter"><summary>🖼 그림으로 보기</summary><div class="introimg"><img src="img/step2_guide.jpg" alt="우리 학과 직무 지도 탐색 가이드. 1. 학과 분야 탐색: 내 학교 버튼 또는 NCS 토글로 세부 분야를 구경합니다. 2. 관심 직무 핀 담기: 세부 직무를 선택해 📌로 담아 두고 3단계에서 활용합니다. 3. 직무 역할 이해: 한 사람이 한 직무 또는 여러 직무를 함께 맡을 수 있습니다." loading="lazy"></div></details>
-    <div class="tip" style="margin-bottom:3.2em"><b>👀 여기는 말 그대로 '살펴보기'만 해요.</b> 여기서 누르는 학교·분야는 <b>프롬프트에 들어가지 않아요.</b> 바로 아래 <b>3단계 작업대</b>에서 똑같이 학교·분야를 한 번 더 고르는데, <b>그때 고른 것이 프롬프트에 들어가요.</b></div>
-    <p>분야를 누르면 그 안에 어떤 <b>세부 직무</b>가 있는지 보여요. 마음에 드는 직무가 확실하면 <b>📌</b>를 눌러 담아 두세요. 3단계에서 버튼으로 바로 넣을 수 있어요.</p>
+    <div class="wslides j2-guide" data-wslides>
+      <div class="ws-top"><span>🗺 직무 지도 사용법</span><span class="ws-count"></span></div>
+      <div class="ws-stage">
+        <section class="ws-slide on">
+          <h3 class="ws-title"><span class="ws-no">01</span><span>직무 지도, <em>이렇게 써요</em></span></h3>
+          <div class="ws-three">
+            <div class="ws-card"><div class="ws-ic">🏫</div><div class="ws-big">① 내 학교 누르기</div><p>분야를 누르면 그 안의<br><b>세부 직무</b>가 보여요</p></div>
+            <div class="ws-card"><div class="ws-ic">📌</div><div class="ws-big">② 끌리는 직무 담기</div><p>마음에 드는 직무가 확실하면<br><b>📌</b>를 눌러 담아요</p></div>
+            <div class="ws-card"><div class="ws-ic">🛠</div><div class="ws-big">③ 3단계에서 넣기</div><p>담아 둔 직무가 3단계 작업대에<br><b>버튼</b>으로 나와요</p></div>
+          </div>
+          <p class="ws-take">👀 여기는 <b>'살펴보기'만</b> 해요. 여기서 누른 학교·분야는 프롬프트에 안 들어가요. <b>3단계 작업대</b>에서 한 번 더 골라요</p>
+          <p class="note" style="text-align:center;margin:.5rem 0 0"><a href="img/step2_guide.jpg" target="_blank" rel="noopener">🖼 그림으로 크게 보기 ↗</a></p>
+        </section>
+      </div>
+      <div class="ws-nav"><button type="button" class="ws-btn" data-wsnav="-1" aria-label="이전">◀</button><div class="ws-dots"></div><button type="button" class="ws-btn" data-wsnav="1" aria-label="다음">▶</button></div>
+    </div>
+    <div class="j2-sep"><span>👇 여기서부터 직접 눌러 봐요</span></div>
     <div class="bench look">
       <div class="left">
         <div class="pick"><h4>우리 학과 분야</h4><div class="tabs" id="lookSchools"></div><div class="cogrid small" id="lookOwn"></div><p class="note">👀 여기서 누르는 학교·분야는 살펴보기용이에요. 프롬프트에는 들어가지 않아요. 프롬프트는 3단계 작업대에서 골라요.</p></div>
@@ -5862,7 +5877,7 @@ document.addEventListener('click',function(e){
   const ch = ("BroadcastChannel" in window) ? new BroadcastChannel("ja-notes-2") : null;
   /* 대본 장면 ↔ 교안 위치 연결 */
   const DECK = {
-    "▶ 시작 전에 · 꿈 대신 점을 잇다": ["jikmu", 0], "1단계 · ▶ 직무가 뭐예요? (PPT)": ["jikmu", 1], "1단계 · 🧩 직무 더 알아보기": ["jikmu", 2], "3단계 · 🛠 작업대 사용법": ["jikmu", 4],
+    "▶ 시작 전에 · 꿈 대신 점을 잇다": ["jikmu", 0], "1단계 · ▶ 직무가 뭐예요? (PPT)": ["jikmu", 1], "1단계 · 🧩 직무 더 알아보기": ["jikmu", 2], "3단계 · 🛠 작업대 사용법": ["jikmu", 5],
     "▶ 시작 전에 · 자격증은 방향": ["cert", 0], "📚 자격증 기초 · 종류와 사다리": ["cert", 1], "1단계 · 📌 왜 AI 표와 달랐을까요?": ["cert", 2],
     "▶ 시작 전에 · 사소한 경험이 무기": ["essay2", 0], "1단계 · 📐 X-Y-Z 공식": ["essay2", 1], "1+ · 🤔 왜 쓰나요?": ["essay2", 2], "2단계 · 📑 실제 회사 양식": ["essay2", 3],
     "4단계 · 🎤 AI 인터뷰 흐름": ["essay2", 4], "6단계 · 🎤 면접 들어가기 전에": ["essay2", 6], "🎓 오늘의 마무리": ["essay2", 7], "🎬 오늘을 마치며": ["essay2", 8],
