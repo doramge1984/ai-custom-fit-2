@@ -2962,7 +2962,7 @@ details.tpdet{margin-bottom:3em!important}
 <article class="stepcard" id="f3">
   <div class="head" role="button" tabindex="0"><span class="num">3</span><h3>작업대: 회사 고르고 AI로 알아보기</h3><span class="badge practice">✍️ 실습</span><button class="donebtn" type="button">완료</button><span class="chev">▼</span></div>
   <div class="m-body">
-    <details class="teacher-only tpanel tpdet"><summary>🧪 선생님 테스트: 가상 학생 고르기 <span class="note">(눌러서 열기)</span></summary><div class="tpin"><p class="note" style="margin:0">PART 1·2와 같은 번호예요. 누르면 학과와 PART 1·2 값이 채워지고, 아래 학교 탭이 그 학교로 바뀌어요</p>
+    <details class="teacher-only tpanel tpdet"><summary>🧪 선생님 테스트: 가상 학생 고르기 <span class="note">(눌러서 열기)</span></summary><div class="tpin"><p class="note" style="margin:0">PART 1·2와 같은 번호예요. 누르면 학과와 PART 1·2 값이 채워지고, 아래 학교 탭과 <b>회사·문항까지 자동으로 골라져요</b> (4번 ⭐ → CJ제일제당, 8번 ⭐ → aT)</p>
       <div class="cogrid small" id="t4Personas"></div>
     </div></details>
     <div class="fhow wslides">
@@ -4416,6 +4416,7 @@ JA.promptHooks.push(renderPrompts);
 const fslGo = (box, d, abs) => { const sl = box.querySelectorAll(".fsl"), dots = box.querySelectorAll(".fsl-dots i"); let i = +box.dataset.i || 0; i = abs != null ? abs : (i + d + sl.length) % sl.length; box.dataset.i = i; sl.forEach((x, k) => x.classList.toggle("on", k === i)); dots.forEach((x, k) => x.classList.toggle("on", k === i)); };
 document.addEventListener("click", (e) => { const pm = e.target.closest("[data-pmore]"); if (pm) { const pre = $(pm.dataset.pmore); const open = pre.classList.toggle("open"); pm.textContent = open ? "▲ 짧게 접기" : "▼ 프롬프트 전체 보기"; return; } const fj = e.target.closest("[data-fjob]"); if (fj) { const el = $("fLineJob"); if (el) { el.value = fj.dataset.fjob; el.dispatchEvent(new Event("input", { bubbles: true })); el.focus(); } return; } const fx = e.target.closest("[data-fex]"); if (fx) { const el = fx.closest("#fxLineBox") ? $("fxLineIn") : $("fLine"); if (el) { el.value = fx.dataset.fex; el.dispatchEvent(new Event("input", { bubbles: true })); el.focus(); el.setSelectionRange(el.value.length, el.value.length); } return; } const fb = e.target.closest(".fslider"); if (fb) { if (e.target.closest(".fsl-prev")) return fslGo(fb, -1); if (e.target.closest(".fsl-next")) return fslGo(fb, 1); if (e.target.matches(".fsl-dots i")) return fslGo(fb, 0, [...e.target.parentNode.children].indexOf(e.target)); } });
 document.addEventListener("keydown", (e) => { if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return; if (/INPUT|TEXTAREA/.test(document.activeElement.tagName)) return; const fb = [...document.querySelectorAll(".fslider")].find((x) => x.offsetParent && x.getBoundingClientRect().top < innerHeight && x.getBoundingClientRect().bottom > 0); if (fb) { e.preventDefault(); fslGo(fb, e.key === "ArrowLeft" ? -1 : 1); } });
+JA.pickCoByName = (sid, name) => { const sch = COS.find((x) => x.id === SIDMAP[sid]); if (!sch) return false; const k = sch.companies.findIndex((x) => x.name === name); if (k < 0) return false; st.fSch = sch.id; st.fCoSch = sch.id; st.fCoIdx = k; ["fMy2", "fLineJob"].forEach((id) => { const el = $(id); if (el) delete el.dataset.touched; }); return true; };
 document.addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return;
   if (b.dataset.fvbtn) { b.parentElement.querySelector(".fa").hidden = false; b.hidden = true; }
@@ -4632,6 +4633,7 @@ document.addEventListener("click", (e) => {
     JA.applyP2(p.id);
     const ex = E3[p.id] || ["", ""];
     st.eExp = ex[0]; setVal("eExpLine", ex[1]); setVal("eJob", p.job); setVal("fJob", p.job);
+    if (JA.pickCoByName && JA.ad) { const a = JA.ad(); if (a && a.company) JA.pickCoByName(p.sid, a.company); }
     JA.rerender(); render3();
   } else if (b.id === "t3Reset") {
     try { localStorage.removeItem("jaJikmu2"); } catch (err) {}
