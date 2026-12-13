@@ -1329,6 +1329,15 @@ details.tpdet{margin-bottom:3em!important}
 .xm-chips .chip[aria-pressed=true]{background:#c0392b;border-color:#c0392b;color:#fff}
 .xm-g input{width:100%;box-sizing:border-box;margin-top:6px;padding:9px 12px;border:1.5px solid #dfe9dc;border-radius:10px;font:inherit}
 .xm-flash{animation:xmfl 1.6s ease}@keyframes xmfl{0%,100%{background:transparent}20%,60%{background:rgba(255,209,102,.35)}}
+.xm-cars{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:0 0 24px}
+.xm-car{background:#fff;border:1.5px solid #e6ece4;border-radius:20px;padding:14px 14px 12px;box-shadow:0 6px 18px rgba(11,61,46,.07)}.xm-car.p{border-color:#f3c9c0}
+.xm-car-top{display:flex;flex-direction:column;gap:2px;margin:0 0 10px}.xm-car-top b{font-size:1.05rem;color:#0B3D2E}.xm-car.p .xm-car-top b{color:#c0392b}.xm-car-top small{color:#6b7280}
+.xm-car-view{position:relative}.xm-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;border-radius:14px}.xm-track::-webkit-scrollbar{display:none}
+.xm-sl{flex:0 0 100%;scroll-snap-align:start;margin:0}.xm-sl img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px}
+.xm-sl figcaption{padding:10px 2px 0;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:.95rem}
+.xm-arr{position:absolute;top:40%;z-index:2;width:42px;height:42px;border-radius:50%;border:none;background:rgba(255,255,255,.95);box-shadow:0 3px 10px rgba(0,0,0,.22);font-size:28px;line-height:1;cursor:pointer;color:#0B3D2E}.xm-arr.prev{left:8px}.xm-arr.next{right:8px}
+.xm-dots{display:flex;justify-content:center;gap:6px;margin-top:10px}.xm-dots button{width:9px;height:9px;border-radius:50%;border:none;background:#cfd8cc;padding:0;cursor:pointer}.xm-dots button.on{background:#c0392b;width:22px;border-radius:6px}
+@media (max-width:760px){.xm-cars{grid-template-columns:1fr}}
 .xm-gal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 14px}.xm-gal figure{margin:0;background:#fff;border:1.5px solid #e6ece4;border-radius:16px;overflow:hidden}.xm-gal img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}.xm-gal figcaption{padding:10px 12px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;font-size:.92rem}
 @media (max-width:760px){.xm-gal{grid-template-columns:1fr 1fr}}
 .xm-how{margin:1rem 0 0;padding-left:1.3rem;line-height:1.9}
@@ -3354,18 +3363,34 @@ details.tpdet{margin-bottom:3em!important}
 
 <section class="block"><div class="wrap">
   <span class="eyebrow">🛠 HANDS-ON</span><h2 class="sec">버튼으로 카드 조립하기</h2>
-  <div class="xm-gal">
-    <figure><img src="img/xm_ex1.jpg" alt="공항에서 캐리어를 끄는 2D 치비 캐릭터 카드" loading="lazy"><figcaption><b>2D 치비 · ✈️ 해외 출장 공항</b><button class="chip" type="button" data-xex="0">이 조합으로 해 보기</button></figcaption></figure>
-    <figure><img src="img/xm_ex2.jpg" alt="파리 크리스마스 마켓의 피규어 캐릭터 카드" loading="lazy"><figcaption><b>피규어 · 🗼 첫 연차 여행 파리</b><button class="chip" type="button" data-xex="1">이 조합으로 해 보기</button></figcaption></figure>
-    <figure><img src="img/xm_ex3.jpg" alt="회사 옥상 야경 앞 3D 애니메이션 캐릭터 카드" loading="lazy"><figcaption><b>3D 애니메이션 · 🌃 회사 옥상 야경</b><button class="chip" type="button" data-xex="2">이 조합으로 해 보기</button></figcaption></figure>
+  <div class="xm-cars">
+    <div class="xm-car n" data-xcar>
+      <div class="xm-car-top"><b>🎨 ① 사진 없이 만든 예시</b><small>버튼으로 생김새를 골랐어요</small></div>
+      <div class="xm-car-view">
+        <button class="xm-arr prev" type="button" data-xarr="-1" aria-label="이전 카드">‹</button>
+        <div class="xm-track">
+        <figure class="xm-sl"><img src="img/xm_ex1.jpg" alt="공항에서 캐리어를 끄는 2D 치비 캐릭터 카드" loading="lazy"><figcaption><b>2D 치비 · ✈️ 해외 출장 공항</b><button class="chip" type="button" data-xex="0">이 조합으로 해 보기</button></figcaption></figure>
+        <figure class="xm-sl"><img src="img/xm_ex2.jpg" alt="파리 크리스마스 마켓의 피규어 캐릭터 카드" loading="lazy"><figcaption><b>피규어 · 🗼 첫 연차 여행 파리</b><button class="chip" type="button" data-xex="1">이 조합으로 해 보기</button></figcaption></figure>
+        <figure class="xm-sl"><img src="img/xm_ex3.jpg" alt="회사 옥상 야경 앞 3D 애니메이션 캐릭터 카드" loading="lazy"><figcaption><b>3D 애니메이션 · 🌃 회사 옥상 야경</b><button class="chip" type="button" data-xex="2">이 조합으로 해 보기</button></figcaption></figure>
+        </div>
+        <button class="xm-arr next" type="button" data-xarr="1" aria-label="다음 카드">›</button>
+      </div>
+      <div class="xm-dots"></div>
+    </div>
+    <div class="xm-car p" data-xcar>
+      <div class="xm-car-top"><b>📷 ② 내 사진으로 만든 예시</b><small>한 사람 사진으로 스타일만 바꿨어요</small></div>
+      <div class="xm-car-view">
+        <button class="xm-arr prev" type="button" data-xarr="-1" aria-label="이전 카드">‹</button>
+        <div class="xm-track">
+        <figure class="xm-sl"><img src="img/xm_ph1.jpg" alt="스위스 산악 기차 창가의 3D 치비 캐릭터 카드" loading="lazy"><figcaption><b>3D 치비 · 🏔 스위스 기차</b><button class="chip" type="button" data-xex="3">이 조합으로 해 보기</button></figcaption></figure>
+        <figure class="xm-sl"><img src="img/xm_ph2.jpg" alt="뉴욕 크리스마스 거리의 플랫 스티커 캐릭터 카드" loading="lazy"><figcaption><b>플랫 스티커 · 🎄 뉴욕 거리</b><button class="chip" type="button" data-xex="4">이 조합으로 해 보기</button></figcaption></figure>
+        <figure class="xm-sl"><img src="img/xm_ph3.jpg" alt="공항에서 캐리어를 든 피규어 캐릭터 카드" loading="lazy"><figcaption><b>피규어 · ✈️ 해외 출장 공항</b><button class="chip" type="button" data-xex="5">이 조합으로 해 보기</button></figcaption></figure>
+        </div>
+        <button class="xm-arr next" type="button" data-xarr="1" aria-label="다음 카드">›</button>
+      </div>
+      <div class="xm-dots"></div>
+    </div>
   </div>
-  <p class="note" style="margin:-.4rem 0 1.2rem">🎨 <b>① 사진 없이</b> 만든 예시예요. 버튼만 다르게 골라도 이만큼 달라져요.</p>
-  <div class="xm-gal" id="xmGalPhoto">
-    <figure><img src="img/xm_ph1.jpg" alt="스위스 산악 기차 창가의 3D 치비 캐릭터 카드" loading="lazy"><figcaption><b>3D 치비 · 🏔 스위스 기차</b><button class="chip" type="button" data-xex="3">이 조합으로 해 보기</button></figcaption></figure>
-    <figure><img src="img/xm_ph2.jpg" alt="뉴욕 크리스마스 거리의 플랫 스티커 캐릭터 카드" loading="lazy"><figcaption><b>플랫 스티커 · 🎄 뉴욕 거리</b><button class="chip" type="button" data-xex="4">이 조합으로 해 보기</button></figcaption></figure>
-    <figure><img src="img/xm_ph3.jpg" alt="공항에서 캐리어를 든 피규어 캐릭터 카드" loading="lazy"><figcaption><b>피규어 · ✈️ 해외 출장 공항</b><button class="chip" type="button" data-xex="5">이 조합으로 해 보기</button></figcaption></figure>
-  </div>
-  <p class="note" style="margin:-.4rem 0 1.4rem">📷 <b>② 내 사진으로</b> 만든 예시예요. 한 사람 사진으로 스타일만 바꿨어요. 사진 속 얼굴이 그대로 살아 있죠?</p>
   <div class="xm-modes" role="tablist">
     <button class="xm-mode on" type="button" data-xmode="nophoto" aria-pressed="true"><b>① 사진 없이 만들기</b><small>추천 · 누구나 · 생김새를 버튼으로 골라요</small></button>
     <button class="xm-mode" type="button" data-xmode="photo" aria-pressed="false"><b>② 내 사진으로 만들기</b><small>선택 · 내 사진 1장 첨부 · 임시 채팅에서</small></button>
@@ -6702,6 +6727,17 @@ document.addEventListener("click", (e) => { const b = e.target.closest("#dansFil
     document.querySelectorAll("[data-xmode]").forEach((m) => { const on = m.dataset.xmode === x.mode; m.classList.toggle("on", on); m.setAttribute("aria-pressed", on); });
     render(); document.querySelector(".xm-bench").scrollIntoView({ behavior: "smooth", block: "start" });
   });
+  const cars = [...document.querySelectorAll("[data-xcar]")];
+  const idx = (c) => { const t = c.querySelector(".xm-track"); return Math.round(t.scrollLeft / (t.clientWidth || 1)); };
+  const dotsOf = (c) => { const n = c.querySelectorAll(".xm-sl").length, i = idx(c); c.querySelector(".xm-dots").innerHTML = Array.from({ length: n }, (_, k) => '<button type="button" aria-label="' + (k + 1) + '번째 카드" class="' + (k === i ? "on" : "") + '" data-xdot="' + k + '"></button>').join(""); };
+  const goto = (c, i) => { const t = c.querySelector(".xm-track"), n = c.querySelectorAll(".xm-sl").length; i = (i + n) % n; t.scrollTo({ left: i * t.clientWidth, behavior: "smooth" }); };
+  cars.forEach((c) => { const t = c.querySelector(".xm-track"); t.addEventListener("scroll", () => { clearTimeout(t._t); t._t = setTimeout(() => dotsOf(c), 80); }); dotsOf(c); });
+  document.addEventListener("click", (e) => {
+    const c = e.target.closest("[data-xcar]"); if (!c) return;
+    const ar = e.target.closest("[data-xarr]"); if (ar) { goto(c, idx(c) + +ar.dataset.xarr); return; }
+    const d = e.target.closest("[data-xdot]"); if (d) goto(c, +d.dataset.xdot);
+  });
+  window.addEventListener("resize", () => cars.forEach(dotsOf));
   window.addEventListener("hashchange", () => { if (location.hash === "#xmas") { lastKey = null; render(); } });
   render(); setTimeout(render, 900);
 })();
