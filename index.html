@@ -3359,7 +3359,12 @@ details.tpdet{margin-bottom:3em!important}
     <figure><img src="img/xm_ex2.jpg" alt="파리 크리스마스 마켓의 피규어 캐릭터 카드" loading="lazy"><figcaption><b>피규어 · 🗼 첫 연차 여행 파리</b><button class="chip" type="button" data-xex="1">이 조합으로 해 보기</button></figcaption></figure>
     <figure><img src="img/xm_ex3.jpg" alt="회사 옥상 야경 앞 3D 애니메이션 캐릭터 카드" loading="lazy"><figcaption><b>3D 애니메이션 · 🌃 회사 옥상 야경</b><button class="chip" type="button" data-xex="2">이 조합으로 해 보기</button></figcaption></figure>
   </div>
-  <p class="note" style="margin:-.4rem 0 1.4rem">📸 ① 사진 없이 만든 예시예요. 버튼만 다르게 골라도 이만큼 달라져요.</p>
+  <p class="note" style="margin:-.4rem 0 1.2rem">🎨 <b>① 사진 없이</b> 만든 예시예요. 버튼만 다르게 골라도 이만큼 달라져요.</p>
+  <div class="xm-gal" id="xmGalPhoto">
+    <figure><img src="img/xm_ph1.jpg" alt="스위스 산악 기차 창가의 3D 치비 캐릭터 카드" loading="lazy"><figcaption><b>3D 치비 · 🏔 스위스 기차</b><button class="chip" type="button" data-xex="3">이 조합으로 해 보기</button></figcaption></figure>
+    <figure><img src="img/xm_ph2.jpg" alt="뉴욕 크리스마스 거리의 플랫 스티커 캐릭터 카드" loading="lazy"><figcaption><b>플랫 스티커 · 🎄 뉴욕 거리</b><button class="chip" type="button" data-xex="4">이 조합으로 해 보기</button></figcaption></figure>
+  </div>
+  <p class="note" style="margin:-.4rem 0 1.4rem">📷 <b>② 내 사진으로</b> 만든 예시예요. 한 사람 사진으로 스타일만 바꿨어요. 사진 속 얼굴이 그대로 살아 있죠?</p>
   <div class="xm-modes" role="tablist">
     <button class="xm-mode on" type="button" data-xmode="nophoto" aria-pressed="true"><b>① 사진 없이 만들기</b><small>추천 · 누구나 · 생김새를 버튼으로 골라요</small></button>
     <button class="xm-mode" type="button" data-xmode="photo" aria-pressed="false"><b>② 내 사진으로 만들기</b><small>선택 · 내 사진 1장 첨부 · 임시 채팅에서</small></button>
@@ -6685,12 +6690,15 @@ document.addEventListener("click", (e) => { const b = e.target.closest("#dansFil
     { mode: "nophoto", sex: "f", style: "chibi2d", hair: "tied", color: "brown", glass: "round", mood: "smile", scene: "airport", outfit: "suit", santa: "yes", props: ["bag", "passport"], mood2: "snow", l2: 3 },
     { mode: "nophoto", sex: "f", style: "figure", hair: "mid", color: "black", glass: "no", mood: "proud", scene: "paris", outfit: "coat", santa: "no", props: ["camera", "shop"], mood2: "snow", l2: 2 },
     { mode: "nophoto", sex: "m", style: "anim3d", hair: "short", color: "black", glass: "square", mood: "calm", scene: "roof", outfit: "sweater", santa: "yes", props: ["card", "cocoa"], mood2: "snow", l2: 0 },
+    { mode: "photo", style: "chibi3d", like: "exact", scene: "swiss", outfit: "padding", santa: "yes", props: ["camera", "cocoa"], mood2: "snow", l2: 2 },
+    { mode: "photo", style: "sticker", like: "exact", scene: "nyc", outfit: "coat", santa: "no", props: ["shop", "gift"], mood2: "sunset", l2: 4 },
+    { mode: "photo", style: "figure", like: "exact", scene: "airport", outfit: "suit", santa: "yes", props: ["bag", "laptop"], mood2: "snow", l2: 3 },
   ];
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-xex]"); if (!b) return;
     const x = EX[+b.dataset.xex]; Object.keys(x).forEach((k) => { if (k !== "l2") pick[k] = Array.isArray(x[k]) ? x[k].slice() : x[k]; });
     l2i = x.l2; line2Touched = false; lastKey = null;
-    document.querySelectorAll("[data-xmode]").forEach((m) => { const on = m.dataset.xmode === "nophoto"; m.classList.toggle("on", on); m.setAttribute("aria-pressed", on); });
+    document.querySelectorAll("[data-xmode]").forEach((m) => { const on = m.dataset.xmode === x.mode; m.classList.toggle("on", on); m.setAttribute("aria-pressed", on); });
     render(); document.querySelector(".xm-bench").scrollIntoView({ behavior: "smooth", block: "start" });
   });
   window.addEventListener("hashchange", () => { if (location.hash === "#xmas") { lastKey = null; render(); } });
