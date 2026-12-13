@@ -1101,6 +1101,11 @@ body.talkmode #bm-toc-btn,body.ws-lock #bm-toc-btn{display:none}
 #bm-toc details[open] summary::before{content:"▾ "}
 #bm-toc summary .here{font-size:.72rem;background:#86BC25;color:#fff;border-radius:999px;padding:2px 8px;margin-left:6px}
 @media print{.bm-tabs,#bm-toc-btn,#bm-pop,#bm-toc,#bm-dim,.bm-lt{display:none!important}}
+.j2-steps{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0 10px;font-weight:800;font-size:1.02rem}
+.j2-steps span{background:#EEF7E6;color:#0B3D2E;border-radius:999px;padding:7px 14px}
+.j2-steps b{color:#86BC25}
+.j2-img summary{cursor:pointer;font-size:.88rem;font-weight:700;color:#5b6b63;margin-bottom:8px}
+.j2-img .introimg{margin-top:8px}
 </style>
 <style id="nt-css">
 /* 📝 발표자 노트 창 (듀얼 모니터) */
@@ -1527,7 +1532,8 @@ body.notesmode #notesApp{display:grid;grid-template-columns:minmax(300px,34%) 1f
 <article class="stepcard" id="j2">
   <div class="head" role="button" tabindex="0"><span class="num">2</span><h3>우리 학과 직무 지도 살펴보기</h3><span class="teacher-only skiptag">⏩ 짧게</span><span class="badge must">꼭 해요</span><button class="donebtn" type="button">완료</button><span class="chev">▼</span></div>
   <div class="m-body">
-    <div class="introimg gapafter gapt3"><img src="img/step2_guide.jpg" alt="우리 학과 직무 지도 탐색 가이드. 1. 학과 분야 탐색: 내 학교 버튼 또는 NCS 토글로 세부 분야를 구경합니다. 2. 관심 직무 핀 담기: 세부 직무를 선택해 📌로 담아 두고 3단계에서 활용합니다. 3. 직무 역할 이해: 한 사람이 한 직무 또는 여러 직무를 함께 맡을 수 있습니다." loading="lazy"></div>
+    <div class="j2-steps"><span>① 내 학교 버튼 누르기</span><b>→</b><span>② 끌리는 직무 📌 담기</span><b>→</b><span>③ 3단계 작업대에서 버튼으로 넣어요</span></div>
+    <details class="j2-img gapafter"><summary>🖼 그림으로 보기</summary><div class="introimg"><img src="img/step2_guide.jpg" alt="우리 학과 직무 지도 탐색 가이드. 1. 학과 분야 탐색: 내 학교 버튼 또는 NCS 토글로 세부 분야를 구경합니다. 2. 관심 직무 핀 담기: 세부 직무를 선택해 📌로 담아 두고 3단계에서 활용합니다. 3. 직무 역할 이해: 한 사람이 한 직무 또는 여러 직무를 함께 맡을 수 있습니다." loading="lazy"></div></details>
     <div class="tip" style="margin-bottom:3.2em"><b>👀 여기는 말 그대로 '살펴보기'만 해요.</b> 여기서 누르는 학교·분야는 <b>프롬프트에 들어가지 않아요.</b> 바로 아래 <b>3단계 작업대</b>에서 똑같이 학교·분야를 한 번 더 고르는데, <b>그때 고른 것이 프롬프트에 들어가요.</b></div>
     <p>분야를 누르면 그 안에 어떤 <b>세부 직무</b>가 있는지 보여요. 마음에 드는 직무가 확실하면 <b>📌</b>를 눌러 담아 두세요. 3단계에서 버튼으로 바로 넣을 수 있어요.</p>
     <div class="bench look">
