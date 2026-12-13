@@ -3345,8 +3345,8 @@ details.tpdet{margin-bottom:3em!important}
 <main class="view" data-view="xmas" id="v-xmas" hidden>
 <section class="hero xm-hero"><div class="wrap">
   <span class="stamp">🎄 BONUS · MY FUTURE CARD</span>
-  <h1>미래의 나, <span class="hl">직무 캐릭터 크리스마스 카드</span></h1>
-  <p class="sub">오늘 찾은 <b>내 직무</b>와 자기소개서에 쓴 <b>포부 한 줄</b>로, 입사한 미래의 나를 캐릭터로 그려요. 버튼만 고르면 프롬프트가 완성돼요.</p>
+  <h1>2027년 겨울의 나, <span class="hl">크리스마스 카드</span></h1>
+  <p class="sub">취업하고 1년 뒤, 첫 월급으로 떠난 여행일까요? 해외 출장 가는 공항일까요? <b>멋지게 살고 있는 미래의 나</b>를 캐릭터로 그려요. 버튼만 고르면 프롬프트가 완성돼요.</p>
   <div class="pills"><span class="pill">도구 · <b>Gemini 이미지 만들기</b></span><span class="pill">시간 · <b>10~15분</b></span><span class="pill">결과물 · <b>크리스마스 카드 이미지 1장</b></span></div>
 </div></section>
 
@@ -6546,13 +6546,13 @@ document.addEventListener("click", (e) => { const b = e.target.closest("#dansFil
     { id: "water", t: "수채화", v: "맑은 수채화 일러스트. 물감이 부드럽게 번지고 종이 위에 옅게 겹쳐진 느낌, 윤곽은 가느다란 선" },
   ];
   const SCENE = [
-    { id: "food", t: "식품 공장 검사대", k: /품질|생산|공정|식품|검사|QC|제조|설비/, v: "깨끗한 식품 공장 생산 라인. 스테인리스 검사대 위에 제품이 줄지어 있고, 뒤로 컨베이어 벨트가 보임", w: "흰 위생복과 위생모, 마스크는 턱 아래로 내린 차림" },
-    { id: "office", t: "사무실 책상", k: /사무|행정|회계|총무|인사|경영|세무|감사/, v: "밝은 사무실 책상. 모니터와 서류철, 작은 화분이 놓여 있음", w: "단정한 사무직 정장 셔츠와 카디건" },
-    { id: "port", t: "무역 항구", k: /무역|수출|해외|영업|물류|운송|원산지|통상/, v: "알록달록한 컨테이너가 쌓인 항구. 뒤로 커다란 화물선과 크레인이 보임", w: "깔끔한 비즈니스 캐주얼 위에 형광 안전 조끼" },
-    { id: "it", t: "IT 모니터 앞", k: /IT|SW|소프트|개발|전산|시스템|프로그램|네트워크|정보/, v: "모니터 여러 대에 코드와 그래프가 떠 있는 IT 사무실 책상", w: "편한 후드티와 목에 건 사원증(글자 없는 빈 카드)" },
-    { id: "bank", t: "은행 창구", k: /은행|창구|금융/, v: "밝고 깔끔한 은행 창구. 상담 책상과 번호표 화면이 보임", w: "단정한 유니폼 블라우스(셔츠)와 조끼" },
-    { id: "hosp", t: "병원 원무과", k: /병원|의료|보건|의약|바이오/, v: "깨끗한 병원 원무과 접수대. 뒤로 안내 표지판과 대기 의자가 보임", w: "흰 가운 또는 단정한 병원 사무 유니폼" },
-    { id: "custom", t: "✏️ 직접 쓰기", custom: true, ph: "예) 반도체 공장 클린룸, 방진복을 입고 장비를 점검하는 모습" },
+    { id: "airport", t: "✈️ 해외 출장 가는 공항", v: "해외 출장을 떠나는 공항 탑승구 앞. 한 손으로 캐리어를 끌고, 통유리창 밖으로 비행기와 함박눈이 보임. 천장에는 크리스마스 장식" },
+    { id: "paris", t: "🗼 첫 연차 여행 · 파리", v: "첫 연차 휴가로 온 파리의 크리스마스 마켓. 반짝이는 조명 사이로 멀리 에펠탑이 보이는 저녁" },
+    { id: "swiss", t: "🏔 눈 덮인 스위스 기차", v: "눈 덮인 알프스 산을 달리는 빨간 산악 기차 창가 자리. 창밖으로 하얀 설산과 작은 마을이 보임" },
+    { id: "nyc", t: "🎄 뉴욕 크리스마스 거리", v: "커다란 크리스마스트리와 스케이트장이 있는 뉴욕의 겨울 거리. 높은 빌딩에 불빛이 반짝임" },
+    { id: "roof", t: "🌃 회사 옥상 연말 야경", v: "연말 퇴근길, 회사 건물 옥상에서 내려다보는 반짝이는 도시 야경. 난간에 꼬마전구 장식" },
+    { id: "room", t: "🏠 첫 월급으로 꾸민 내 방", v: "첫 월급으로 꾸민 아늑한 자취방. 작은 크리스마스트리, 따뜻한 조명, 창밖에는 눈" },
+    { id: "custom", t: "✏️ 직접 쓰기", custom: true, ph: "예) 도쿄 출장 끝나고 눈 오는 시부야 거리" },
   ];
   const MODES = {
     nophoto: [
@@ -6571,31 +6571,36 @@ document.addEventListener("click", (e) => { const b = e.target.closest("#dansFil
         { id: "cari", t: "특징을 살짝 과장", v: "인물에게서 가장 눈에 띄는 부분(눈매, 입매, 헤어라인, 안경 등)을 살짝 과장해서 누구인지 더 잘 알아보게 그릴 것" } ] },
     ],
     common: [
-      { key: "scene", label: "내 직무 장면", note: "1개 · 내 직무에 맞게 골라져 있어요", opts: SCENE },
-      { key: "outfit", label: "의상", note: "1개", opts: [
-        { id: "job", t: "직무 작업복", v: "" }, { id: "santa", t: "작업복 + 산타 모자", v: "" }, { id: "sweater", t: "크리스마스 스웨터", v: "눈송이 무늬 빨간 크리스마스 스웨터" },
-        { id: "custom", t: "✏️ 직접 쓰기", custom: true, ph: "예) 초록색 작업복 조끼에 빨간 목도리" } ] },
+      { key: "scene", label: "2027년 겨울, 나의 한 장면", note: "1개 · 일하며 떠나고, 누리는 나", opts: SCENE },
+      { key: "outfit", label: "옷차림", note: "1개", opts: [
+        { id: "coat", t: "롱코트 + 목도리", v: "단정한 겨울 롱코트에 포근한 목도리" },
+        { id: "suit", t: "출장룩 정장", v: "깔끔한 정장 위에 트렌치코트, 멋진 출장 차림" },
+        { id: "padding", t: "패딩 + 비니", v: "편안한 숏패딩에 니트 비니, 꾸안꾸 겨울 여행룩" },
+        { id: "sweater", t: "크리스마스 스웨터", v: "눈송이 무늬 빨간 크리스마스 스웨터" },
+        { id: "custom", t: "✏️ 직접 쓰기", custom: true, ph: "예) 베이지 코트에 체크 목도리, 흰 운동화" } ] },
+      { key: "santa", label: "산타 모자", note: "1개", opts: [ { id: "yes", t: "쓴다 🎅", v: "머리에는 빨간 산타 모자" }, { id: "no", t: "안 쓴다", v: "" } ] },
       { key: "props", label: "소품", note: "2개까지", multi: true, max: 2, opts: [
-        { id: "clip", t: "클립보드", v: "한 손에 든 체크리스트 클립보드" }, { id: "laptop", t: "노트북", v: "팔에 낀 노트북" }, { id: "loupe", t: "돋보기", v: "한 손에 든 작은 돋보기" },
-        { id: "helmet", t: "안전모", v: "머리에 쓴 흰 안전모" }, { id: "gift", t: "선물 상자", v: "리본이 달린 빨간 선물 상자" }, { id: "scarf", t: "목도리", v: "목에 두른 포근한 빨간 목도리" }, { id: "cocoa", t: "코코아 컵", v: "김이 나는 코코아 머그컵" } ] },
-      { key: "mood2", label: "배경 분위기", note: "1개", opts: [
-        { id: "snow", t: "눈 오는 크리스마스", v: "창밖으로 함박눈이 내리고, 한쪽에 작은 크리스마스트리와 반짝이는 전구 장식" },
-        { id: "first", t: "첫 출근 날 아침", v: "첫 출근 날 아침의 설레는 분위기, 창으로 따뜻한 햇살. 한쪽에 작은 크리스마스 리스 장식" },
-        { id: "party", t: "연말 파티", v: "동료들과 연말 파티 중인 따뜻한 분위기. 뒤에 전구 장식과 크리스마스트리, 얼굴이 흐릿하게 보이는 동료 두세 명" } ] },
+        { id: "bag", t: "캐리어", v: "옆에 세워 둔 캐리어(로고 없음)" }, { id: "passport", t: "여권 + 비행기 표", v: "한 손에 든 여권과 비행기 표" }, { id: "camera", t: "카메라", v: "목에 건 작은 필름 카메라" },
+        { id: "laptop", t: "노트북", v: "팔에 낀 노트북" }, { id: "card", t: "사원증 목걸이", v: "목에 건 사원증(글자 없는 빈 카드)" },
+        { id: "gift", t: "선물 상자", v: "리본이 달린 빨간 선물 상자" }, { id: "cocoa", t: "코코아 컵", v: "김이 나는 코코아 머그컵" }, { id: "shop", t: "쇼핑백", v: "한 손에 든 선물 쇼핑백 두어 개(로고 없음)" } ] },
+      { key: "mood2", label: "시간·날씨", note: "1개", opts: [
+        { id: "snow", t: "함박눈 오는 밤", v: "함박눈이 내리는 밤, 따뜻한 불빛" },
+        { id: "sunset", t: "노을 지는 저녁", v: "분홍빛 노을이 지는 겨울 저녁" },
+        { id: "morning", t: "맑은 겨울 아침", v: "하늘이 파랗고 맑은 겨울 아침 햇살" } ] },
       { key: "place", label: "카드 문구 위치", note: "1개", opts: [
         { id: "bottom", t: "카드 아래 여백", v: "이미지 아래쪽 넓은 흰 카드 여백" }, { id: "banner", t: "뒤에 걸린 현수막", v: "캐릭터 뒤에 걸린 천 현수막" }, { id: "sign", t: "손에 든 손팻말", v: "캐릭터가 두 손으로 든 손팻말" } ] },
     ],
   };
-  const pick = { mode: "nophoto", style: "chibi2d", hair: "short", color: "black", glass: "no", mood: "smile", like: "exact", scene: "food", outfit: "santa", props: ["clip", "scarf"], mood2: "snow", place: "bottom" };
+  const pick = { mode: "nophoto", style: "chibi2d", hair: "short", color: "black", glass: "no", mood: "smile", like: "exact", scene: "airport", outfit: "coat", santa: "yes", props: ["bag", "passport"], mood2: "snow", place: "bottom" };
   const txt = { scene: "", outfit: "" };
   let line1 = "Merry Christmas", line2 = "";
   let lastKey = null, autoScene = true, line2Touched = false, l2i = 0;
   const sj = () => { const j = job(); return j ? j.replace(/\([^)]*\)/g, "").split(/[·,\/]/)[0].trim() : "[내 직무]"; };
   const L2 = [
     (s) => "2027년, " + s + " 신입사원이 된 나",
-    (s) => "새해 첫 출근, 꿈꾸던 " + s + " 일터로!",
-    (s) => "Hello 2027! " + s + " 새내기의 첫 겨울",
-    (s) => "내년 이맘때는 " + s + " 현장에서 만나요",
+    (s) => "일도 여행도 멋지게, " + s + " 2027",
+    () => "첫 월급으로 떠나는 겨울 여행",
+    () => "내년엔 해외 출장 가는 나!",
     () => "Happy New Year! 내년의 나, 파이팅",
     () => "꿈을 향해 한 걸음씩, 2027",
     () => "",
@@ -6605,23 +6610,18 @@ document.addEventListener("click", (e) => { const b = e.target.closest("#dansFil
   const opt = (g, id) => g.opts.find((o) => o.id === id) || g.opts[0];
   const G = (k) => groups().find((g) => g.key === k);
   const sceneO = () => opt(G("scene"), pick.scene);
-  function guessScene() { const j = job(); if (!j || !autoScene) return; const s = SCENE.find((o) => o.k && o.k.test(j)); if (s) pick.scene = s.id; }
   function outfitText() {
-    const so = sceneO(), base = so.custom ? "그 장면에 어울리는 작업복" : so.w;
-    if (pick.outfit === "job") return base;
-    if (pick.outfit === "santa") return base + ", 머리에는 빨간 산타 모자";
-    if (pick.outfit === "custom") return txt.outfit || "[의상 직접 쓰기]";
+    if (pick.outfit === "custom") return txt.outfit || "[옷차림 직접 쓰기]";
     return opt(G("outfit"), pick.outfit).v;
   }
   function render() {
-    guessScene();
     const j = job();
     if (!line2Touched) line2 = L2[l2i](sj());
     root.innerHTML = groups().map((g) => {
       const chips = g.opts.map((o) => { const on = g.multi ? pick[g.key].includes(o.id) : pick[g.key] === o.id; return '<button class="chip" type="button" data-xg="' + g.key + '" data-xo="' + o.id + '" aria-pressed="' + on + '">' + esc(o.t) + "</button>"; }).join("");
       const cur = g.multi ? null : opt(g, pick[g.key]);
       const inp = cur && cur.custom ? '<input data-xt="' + g.key + '" placeholder="' + esc(cur.ph) + '" value="' + esc(txt[g.key] || "") + '">' : "";
-      const auto = g.key === "scene" && j ? ' <small>(내 직무: ' + esc(j) + ")</small>" : "";
+      const auto = "";
       return '<div class="xm-g"><h4>' + esc(g.label) + "<small>" + esc(g.note) + "</small>" + auto + '</h4><div class="xm-chips">' + chips + "</div>" + inp + "</div>";
     }).join("") +
       '<div class="xm-g"><h4>카드 문구<small>내 말로 바꿔도 돼요</small></h4><input data-xl="1" value="' + esc(line1) + '" placeholder="큰 글씨: Merry Christmas"><div class="xm-chips" style="margin-top:6px">' + L2.map((f, i) => '<button class="chip" type="button" data-xl2="' + i + '" aria-pressed="' + (!line2Touched && i === l2i) + '">' + esc(f(sj()) || "작은 글씨 없이") + "</button>").join("") + '</div><input data-xl="2" value="' + esc(line2) + '" placeholder="작은 글씨: 2027년, ○○ 신입사원이 된 나"><p class="note" style="margin:.4rem 0 0">💡 버튼으로 고르거나, 자기소개서에 쓴 <b>포부 한 줄</b>을 짧게 써도 좋아요. 예: "기준을 지키는 품질관리 사원이 될게요"</p></div>';
@@ -6640,8 +6640,9 @@ document.addEventListener("click", (e) => { const b = e.target.closest("#dansFil
       L.push(["hair", "[생김새] 한국인 고등학생~사회 초년생 나이의 캐릭터, " + opt(G("hair"), pick.hair).v + ", 머리색은 " + opt(G("color"), pick.color).v + ", " + opt(G("glass"), pick.glass).v + ", " + opt(G("mood"), pick.mood).v]);
     }
     L.push(["style", "[스타일] " + st.v]);
-    L.push(["scene", "[장면] 입사한 미래의 내가 일하는 곳: " + (so.custom ? (txt.scene || "[장면 직접 쓰기]") : so.v)]);
-    L.push(["outfit", "[의상] " + outfitText()]);
+    L.push(["scene", "[장면] 2027년 겨울, 취업해서 일도 하고 세상도 누비는 미래의 나: " + (so.custom ? (txt.scene || "[장면 직접 쓰기]") : so.v) + ". 실제로 그곳에 간 것 같은 생생한 배경으로."]);
+    const sa = opt(G("santa"), pick.santa).v;
+    L.push(["outfit", "[옷차림] " + outfitText() + (sa ? ", " + sa : "")]);
     const pr = pick.props.map((id) => opt(G("props"), id).v);
     L.push(["props", "[소품] " + (pr.length ? pr.join(", ") : "없음")]);
     L.push(["mood2", "[분위기] " + opt(G("mood2"), pick.mood2).v]);
@@ -6653,7 +6654,7 @@ document.addEventListener("click", (e) => { const b = e.target.closest("#dansFil
     $("xmAtt").innerHTML = pick.mode === "photo" ? "📎 <b>내 사진 1장</b>을 첨부하고 보내요. 얼굴이 크고 밝게 나온 정면 사진일수록 잘 닮아요." : "📎 첨부할 사진은 없어요. 복사해서 붙여 넣기만 하면 돼요.";
     $("xmSafe").hidden = pick.mode !== "photo"; $("xmHowPhoto").hidden = pick.mode !== "photo";
   }
-  const KEYMAP = { color: "hair", glass: "hair", mood: "hair" };
+  const KEYMAP = { color: "hair", glass: "hair", mood: "hair", santa: "outfit" };
   document.addEventListener("click", (e) => {
     const m = e.target.closest("[data-xmode]");
     if (m) { pick.mode = m.dataset.xmode; document.querySelectorAll("[data-xmode]").forEach((b) => { const on = b === m; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); }); lastKey = null; render(); return; }
