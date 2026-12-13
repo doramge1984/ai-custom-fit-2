@@ -3356,7 +3356,7 @@ details.tpdet{margin-bottom:3em!important}
 <main class="view" data-view="xmas" id="v-xmas" hidden>
 <section class="hero xm-hero"><div class="wrap">
   <span class="stamp">🎄 BONUS · MY FUTURE CARD</span>
-  <h1>2027년 겨울의 나, <span class="hl">크리스마스 카드</span></h1>
+  <h1>미래의 나, <span class="hl">크리스마스 카드</span></h1>
   <p class="sub">취업하고 1년 뒤, 첫 월급으로 떠난 여행일까요? 해외 출장 가는 공항일까요? <b>멋지게 살고 있는 미래의 나</b>를 캐릭터로 그려요. 버튼만 고르면 프롬프트가 완성돼요.</p>
   <div class="pills"><span class="pill">도구 · <b>Gemini 이미지 만들기</b></span><span class="pill">시간 · <b>10~15분</b></span><span class="pill">결과물 · <b>크리스마스 카드 이미지 1장</b></span></div>
 </div></section>
@@ -6597,6 +6597,9 @@ document.addEventListener("click", (e) => { const b = e.target.closest("#dansFil
   const MODES = {
     nophoto: [
       { key: "style", label: "스타일", note: "1개", opts: STYLE },
+      { key: "age", label: "나이", note: "1개 · 몇 살의 나를 그릴까요?", opts: [
+        { id: "hs", t: "고등학생 (18세)", v: "18세 고등학생" },
+        { id: "adult", t: "스무 살 사회 초년생", v: "고등학교를 막 졸업한 스무 살(20세) 사회 초년생" } ] },
       { key: "sex", label: "성별", note: "1개", opts: [ { id: "f", t: "여자", v: "여성" }, { id: "m", t: "남자", v: "남성" } ] },
       { key: "hair", label: "머리 모양", note: "1개", opts: [
         { id: "short", t: "짧은 머리", v: "짧고 단정한 머리" }, { id: "mid", t: "단발", v: "턱선 길이의 단발머리" }, { id: "long", t: "긴 머리", v: "어깨 아래로 내려오는 긴 생머리" }, { id: "tied", t: "묶은 머리", v: "뒤로 하나로 묶은 머리" }, { id: "perm", t: "곱슬·펌", v: "자연스러운 곱슬 펌 머리" } ] },
@@ -6606,13 +6609,16 @@ document.addEventListener("click", (e) => { const b = e.target.closest("#dansFil
     ],
     photo: [
       { key: "style", label: "스타일", note: "1개", opts: STYLE },
+      { key: "age", label: "나이", note: "1개 · 몇 살의 나를 그릴까요?", opts: [
+        { id: "hs", t: "고등학생 (18세)", v: "18세 고등학생" },
+        { id: "adult", t: "스무 살 사회 초년생", v: "고등학교를 막 졸업한 스무 살(20세) 사회 초년생" } ] },
       { key: "like", label: "닮음 처리", note: "1개", opts: [
         { id: "exact", t: "사진 그대로", v: "사진 속 이목구비를 과장 없이 그대로 옮길 것" },
         { id: "expr", t: "표정까지 그대로", v: "사진 속 이목구비와 표정을 그대로 유지할 것. 웃는 표정으로 바꾸거나 과장하지 말 것" },
         { id: "cari", t: "특징을 살짝 과장", v: "인물에게서 가장 눈에 띄는 부분(눈매, 입매, 헤어라인, 안경 등)을 살짝 과장해서 누구인지 더 잘 알아보게 그릴 것" } ] },
     ],
     common: [
-      { key: "scene", label: "2027년 겨울, 나의 한 장면", note: "1개 · 일하며 떠나고, 누리는 나", opts: SCENE },
+      { key: "scene", label: "미래의 나, 한 장면", note: "1개 · 일하며 떠나고, 누리는 나", opts: SCENE },
       { key: "outfit", label: "옷차림", note: "1개", opts: [
         { id: "coat", t: "롱코트 + 목도리", v: "단정한 겨울 롱코트에 포근한 목도리" },
         { id: "suit", t: "출장룩 정장", v: "깔끔한 정장 위에 트렌치코트, 멋진 출장 차림" },
@@ -6632,18 +6638,18 @@ document.addEventListener("click", (e) => { const b = e.target.closest("#dansFil
         { id: "bottom", t: "카드 아래 여백", v: "이미지 아래쪽 넓은 흰 카드 여백" }, { id: "banner", t: "뒤에 걸린 현수막", v: "캐릭터 뒤에 걸린 천 현수막" }, { id: "sign", t: "손에 든 손팻말", v: "캐릭터가 두 손으로 든 손팻말" } ] },
     ],
   };
-  const pick = { mode: "nophoto", sex: "f", style: "chibi2d", hair: "short", color: "black", glass: "no", mood: "smile", like: "exact", scene: "airport", outfit: "coat", santa: "yes", props: ["bag", "passport"], mood2: "snow", place: "bottom" };
+  const pick = { mode: "nophoto", age: "adult", sex: "f", style: "chibi2d", hair: "short", color: "black", glass: "no", mood: "smile", like: "exact", scene: "airport", outfit: "coat", santa: "yes", props: ["bag", "passport"], mood2: "snow", place: "bottom" };
   const txt = { scene: "", outfit: "" };
   let line1 = "Merry Christmas", line2 = "";
   let lastKey = null, autoScene = true, line2Touched = false, l2i = 0;
   const sj = () => { const j = job(); return j ? j.replace(/\([^)]*\)/g, "").split(/[·,\/]/)[0].trim() : "[내 직무]"; };
   const L2 = [
-    (s) => "2027년, " + s + " 신입사원이 된 나",
-    (s) => "일도 여행도 멋지게, " + s + " 2027",
+    (s) => s + " 신입사원이 된 나",
+    (s) => "일도 여행도 멋지게, " + s,
     () => "첫 월급으로 떠나는 겨울 여행",
     () => "내년엔 해외 출장 가는 나!",
     () => "Happy New Year! 내년의 나, 파이팅",
-    () => "꿈을 향해 한 걸음씩, 2027",
+    () => "꿈을 향해 한 걸음씩",
     () => "",
   ];
   const job = () => (window.JA && JA.pickJob ? JA.pickJob() : "") || (document.getElementById("iPick") || {}).value || "";
@@ -6665,7 +6671,7 @@ document.addEventListener("click", (e) => { const b = e.target.closest("#dansFil
       const auto = "";
       return '<div class="xm-g"><h4>' + esc(g.label) + "<small>" + esc(g.note) + "</small>" + auto + '</h4><div class="xm-chips">' + chips + "</div>" + inp + "</div>";
     }).join("") +
-      '<div class="xm-g"><h4>카드 문구<small>내 말로 바꿔도 돼요</small></h4><input data-xl="1" value="' + esc(line1) + '" placeholder="큰 글씨: Merry Christmas"><div class="xm-chips" style="margin-top:6px">' + L2.map((f, i) => '<button class="chip" type="button" data-xl2="' + i + '" aria-pressed="' + (!line2Touched && i === l2i) + '">' + esc(f(sj()) || "작은 글씨 없이") + "</button>").join("") + '</div><input data-xl="2" value="' + esc(line2) + '" placeholder="작은 글씨: 2027년, ○○ 신입사원이 된 나"><p class="note" style="margin:.4rem 0 0">💡 버튼으로 고르거나, 자기소개서에 쓴 <b>포부 한 줄</b>을 짧게 써도 좋아요. 예: "기준을 지키는 품질관리 사원이 될게요"</p></div>';
+      '<div class="xm-g"><h4>카드 문구<small>내 말로 바꿔도 돼요</small></h4><input data-xl="1" value="' + esc(line1) + '" placeholder="큰 글씨: Merry Christmas"><div class="xm-chips" style="margin-top:6px">' + L2.map((f, i) => '<button class="chip" type="button" data-xl2="' + i + '" aria-pressed="' + (!line2Touched && i === l2i) + '">' + esc(f(sj()) || "작은 글씨 없이") + "</button>").join("") + '</div><input data-xl="2" value="' + esc(line2) + '" placeholder="작은 글씨: ○○ 신입사원이 된 나"><p class="note" style="margin:.4rem 0 0">💡 버튼으로 고르거나, 자기소개서에 쓴 <b>포부 한 줄</b>을 짧게 써도 좋아요. 예: "기준을 지키는 품질관리 사원이 될게요"</p></div>';
     out();
   }
   function out() {
@@ -6673,15 +6679,16 @@ document.addEventListener("click", (e) => { const b = e.target.closest("#dansFil
     const so = sceneO();
     const st = opt(G("style"), pick.style);
     if (pick.mode === "photo") {
-      L.push(["intro", "첨부한 내 사진 속 인물을 캐릭터로 만들어 크리스마스 카드 한 장을 그려 줘. 아래 [얼굴] 규칙이 다른 모든 지시보다 우선해."]);
-      L.push(["face", "[얼굴 — 고정] 얼굴 형태와 이목구비 배치, 눈·코·입 사이 간격 비율, 피부색, 헤어스타일·머리색, 안경 유무와 테 모양은 사진 그대로. 사진에 안경이 없으면 안경을 씌우지 마. 눈을 크게 키우거나 턱을 깎는 등 '예쁘게' 바꾸지 말고, 사진에 없는 주름이나 잡티도 더하지 마. 닮은 것이 가장 중요해."]);
+      L.push(["intro", "첨부한 사진 속 인물을 미래의 나 캐릭터로 만들어 크리스마스 카드 한 장을 그려 줘."]);
+      L.push(["age", "[나이 — 가장 먼저] " + opt(G("age"), pick.age).v + "의 모습으로. 볼살이 살짝 있고 피부는 매끈하고 생기 있게, 표정은 밝고 풋풋하게."]);
+      L.push(["face", "[닮게 — 그다음] 눈매·눈썹·코·입 모양, 얼굴형, 헤어스타일·머리색, 안경 유무는 사진 그대로. 사진에 안경이 없으면 씌우지 마. '예쁘게' 바꾸지 말고 이 사람이라고 알아볼 수 있게."]);
       L.push(["like", "[닮음 처리] " + opt(G("like"), pick.like).v]);
     } else {
       L.push(["intro", "새로운 캐릭터 한 명을 만들어 크리스마스 카드 한 장을 그려 줘. 실제 사람 얼굴을 따라 그리지 말고 아래 생김새로만 만들어 줘."]);
-      L.push(["hair", "[생김새] 20대 초반 사회 초년생 한국인 " + opt(G("sex"), pick.sex).v + " 캐릭터, " + opt(G("hair"), pick.hair).v + ", 머리색은 " + opt(G("color"), pick.color).v + ", " + opt(G("glass"), pick.glass).v + ", " + opt(G("mood"), pick.mood).v]);
+      L.push(["hair", "[생김새] " + opt(G("age"), pick.age).v + " 한국인 " + opt(G("sex"), pick.sex).v + " 캐릭터, " + opt(G("hair"), pick.hair).v + ", 머리색은 " + opt(G("color"), pick.color).v + ", " + opt(G("glass"), pick.glass).v + ", " + opt(G("mood"), pick.mood).v]);
     }
     L.push(["style", "[스타일] " + st.v]);
-    L.push(["scene", "[장면] 2027년 겨울, 취업해서 일도 하고 세상도 누비는 미래의 나: " + (so.custom ? (txt.scene || "[장면 직접 쓰기]") : so.v) + ". 실제로 그곳에 간 것 같은 생생한 배경으로."]);
+    L.push(["scene", "[장면] 꿈을 이뤄 일도 하고 세상도 누비는 미래의 나: " + (so.custom ? (txt.scene || "[장면 직접 쓰기]") : so.v) + ". 실제로 그곳에 간 것 같은 생생한 배경으로."]);
     const sa = opt(G("santa"), pick.santa).v;
     L.push(["outfit", "[옷차림] " + outfitText() + (sa ? ", " + sa : "")]);
     const pr = pick.props.map((id) => opt(G("props"), id).v);
@@ -6695,7 +6702,7 @@ document.addEventListener("click", (e) => { const b = e.target.closest("#dansFil
     $("xmAtt").innerHTML = pick.mode === "photo" ? "📎 <b>내 사진 1장</b>을 첨부하고 보내요. 얼굴이 크고 밝게 나온 정면 사진일수록 잘 닮아요." : "📎 첨부할 사진은 없어요. 복사해서 붙여 넣기만 하면 돼요.";
     $("xmSafe").hidden = pick.mode !== "photo"; $("xmHowPhoto").hidden = pick.mode !== "photo";
   }
-  const KEYMAP = { sex: "hair", color: "hair", glass: "hair", mood: "hair", santa: "outfit" };
+  const KEYMAP = { age: "hair", sex: "hair", color: "hair", glass: "hair", mood: "hair", santa: "outfit" };
   document.addEventListener("click", (e) => {
     const m = e.target.closest("[data-xmode]");
     if (m) { pick.mode = m.dataset.xmode; document.querySelectorAll("[data-xmode]").forEach((b) => { const on = b === m; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); }); lastKey = null; render(); return; }
@@ -6713,12 +6720,12 @@ document.addEventListener("click", (e) => { const b = e.target.closest("#dansFil
     else if (e.target.dataset && e.target.dataset.xl) { if (e.target.dataset.xl === "1") line1 = e.target.value; else { line2 = e.target.value; line2Touched = true; } lastKey = "place"; out(); }
   });
   const EX = [
-    { mode: "nophoto", sex: "f", style: "chibi2d", hair: "tied", color: "brown", glass: "round", mood: "smile", scene: "airport", outfit: "suit", santa: "yes", props: ["bag", "passport"], mood2: "snow", l2: 3 },
-    { mode: "nophoto", sex: "f", style: "figure", hair: "mid", color: "black", glass: "no", mood: "proud", scene: "paris", outfit: "coat", santa: "no", props: ["camera", "shop"], mood2: "snow", l2: 2 },
-    { mode: "nophoto", sex: "m", style: "anim3d", hair: "short", color: "black", glass: "square", mood: "calm", scene: "roof", outfit: "sweater", santa: "yes", props: ["card", "cocoa"], mood2: "snow", l2: 0 },
-    { mode: "photo", style: "chibi3d", like: "exact", scene: "swiss", outfit: "padding", santa: "yes", props: ["camera", "cocoa"], mood2: "snow", l2: 2 },
-    { mode: "photo", style: "sticker", like: "exact", scene: "nyc", outfit: "coat", santa: "no", props: ["shop", "gift"], mood2: "sunset", l2: 4 },
-    { mode: "photo", style: "figure", like: "exact", scene: "airport", outfit: "suit", santa: "yes", props: ["bag", "laptop"], mood2: "snow", l2: 3 },
+    { mode: "nophoto", age: "adult", sex: "f", style: "chibi2d", hair: "tied", color: "brown", glass: "round", mood: "smile", scene: "airport", outfit: "suit", santa: "yes", props: ["bag", "passport"], mood2: "snow", l2: 3 },
+    { mode: "nophoto", age: "adult", sex: "f", style: "figure", hair: "mid", color: "black", glass: "no", mood: "proud", scene: "paris", outfit: "coat", santa: "no", props: ["camera", "shop"], mood2: "snow", l2: 2 },
+    { mode: "nophoto", age: "adult", sex: "m", style: "anim3d", hair: "short", color: "black", glass: "square", mood: "calm", scene: "roof", outfit: "sweater", santa: "yes", props: ["card", "cocoa"], mood2: "snow", l2: 0 },
+    { mode: "photo", age: "adult", style: "chibi3d", like: "exact", scene: "swiss", outfit: "padding", santa: "yes", props: ["camera", "cocoa"], mood2: "snow", l2: 2 },
+    { mode: "photo", age: "adult", style: "sticker", like: "exact", scene: "nyc", outfit: "coat", santa: "no", props: ["shop", "gift"], mood2: "sunset", l2: 4 },
+    { mode: "photo", age: "adult", style: "figure", like: "exact", scene: "airport", outfit: "suit", santa: "yes", props: ["bag", "laptop"], mood2: "snow", l2: 3 },
   ];
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-xex]"); if (!b) return;
