@@ -6645,7 +6645,7 @@ document.addEventListener("click", (e) => { const b = e.target.closest("#dansFil
     const pr = pick.props.map((id) => opt(G("props"), id).v);
     L.push(["props", "[소품] " + (pr.length ? pr.join(", ") : "없음")]);
     L.push(["mood2", "[분위기] " + opt(G("mood2"), pick.mood2).v]);
-    L.push(["place", "[카드 문구] " + opt(G("place"), pick.place).v + "에 써 줘. 큰 글씨: \"" + line1 + "\" + (line2.trim() ? " / 작은 글씨: \"" + line2 + "\"" : " (작은 글씨 없이 한 줄만)") + ". 한글은 오타 없이 정확하게, 읽기 쉬운 굵은 글씨로."]);
+    L.push(["place", "[카드 문구] " + opt(G("place"), pick.place).v + "에 써 줘. 큰 글씨: \"" + line1 + "\"" + (line2.trim() ? " / 작은 글씨: \"" + line2 + "\"" : " (작은 글씨 없이 한 줄만)") + ". 한글은 오타 없이 정확하게, 읽기 쉬운 굵은 글씨로."]);
     L.push(["rule", "[지킬 것] 실제 회사 이름·로고·상표, 학교 이름, 실명은 넣지 마. 사원증이나 명찰에는 글자를 쓰지 마. 세로 4:5 카드 비율로 그려 줘."]);
     const pre = $("xmOut");
     pre.innerHTML = L.map(([k, s]) => '<span class="ln' + (k === lastKey || (lastKey === "hair" && ["hair"].includes(k)) ? " xm-flash" : "") + '" data-k="' + k + '">' + esc(s) + "</span>").join("");
