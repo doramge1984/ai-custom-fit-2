@@ -1156,6 +1156,33 @@ body.notesmode #notesApp{display:grid;grid-template-columns:minmax(300px,34%) 1f
 .nt-foot .nx{background:#0B3D2E;color:#fff}
 .nt-foot .up{flex:1;font-size:.9rem;color:#5b6b63;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
+<style id="ovflow-css">
+/* 한눈에 보기: 카드가 길을 따라 흘러가듯 */
+.ovgrid{display:flex;align-items:flex-start;gap:30px;position:relative;padding:14px 4px 34px;grid-template-columns:none}
+.ovgrid::before{content:"";position:absolute;left:30px;right:30px;top:58px;height:6px;border-radius:6px;background:repeating-linear-gradient(90deg,#86BC25 0 14px,transparent 14px 24px);opacity:.55;animation:ovflow 1.4s linear infinite;z-index:0}
+@keyframes ovflow{to{background-position:24px 0}}
+.ovgrid .ov{flex:1 1 0;min-width:0;position:relative;z-index:1;opacity:0;animation:ovin .5s ease-out forwards;transition:transform .15s,box-shadow .15s;border-top:4px solid #86BC25}
+.ovgrid .ov:nth-child(even){margin-top:26px}
+.ovgrid .ov:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(11,61,46,.16)}
+.ovgrid .ov:not(:last-child)::after{content:"➜";position:absolute;right:-27px;top:34px;font-size:1.25rem;color:#1F7A3A;font-weight:900;animation:ovnudge 1.2s ease-in-out infinite}
+.ovgrid .ov:nth-child(even):not(:last-child)::after{top:8px}
+@keyframes ovnudge{50%{transform:translateX(4px)}}
+@keyframes ovin{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+.ovgrid .ov:nth-child(1){animation-delay:.05s}.ovgrid .ov:nth-child(2){animation-delay:.2s}.ovgrid .ov:nth-child(3){animation-delay:.35s}.ovgrid .ov:nth-child(4){animation-delay:.5s}.ovgrid .ov:nth-child(5){animation-delay:.65s}.ovgrid .ov:nth-child(6){animation-delay:.8s}.ovgrid .ov:nth-child(7){animation-delay:.95s}.ovgrid .ov:nth-child(8){animation-delay:1.1s}
+.ovgrid .ov .n{width:30px;height:30px;font-size:.85rem;box-shadow:0 0 0 4px #EEF7E6}
+.ovgrid:has(> .ov:nth-child(6)){gap:24px}
+.ovgrid:has(> .ov:nth-child(6)) .ov{padding:14px 8px}
+.ovgrid:has(> .ov:nth-child(6)) .ov h4{font-size:.86rem}
+.ovgrid:has(> .ov:nth-child(6)) .ov p{font-size:.74rem}
+.ovgrid:has(> .ov:nth-child(6)) .ov:not(:last-child)::after{right:-22px;font-size:1.05rem}
+@media (max-width:760px){
+ .ovgrid{flex-direction:column;align-items:stretch;gap:26px;padding:6px 0 10px}
+ .ovgrid::before{left:50%;right:auto;top:20px;bottom:20px;width:6px;height:auto;background:repeating-linear-gradient(180deg,#86BC25 0 14px,transparent 14px 24px);animation:none}
+ .ovgrid .ov:nth-child(even){margin-top:0}
+ .ovgrid .ov:not(:last-child)::after,.ovgrid .ov:nth-child(even):not(:last-child)::after{content:"⬇";right:auto;left:50%;top:auto;bottom:-25px;transform:translateX(-50%);animation:none}
+}
+@media (prefers-reduced-motion:reduce){.ovgrid::before,.ovgrid .ov,.ovgrid .ov::after{animation:none!important;opacity:1}}
+</style>
 </head>
 <body>
 <script>
@@ -1423,7 +1450,7 @@ body.notesmode #notesApp{display:grid;grid-template-columns:minmax(300px,34%) 1f
 
 <section class="block"><div class="wrap">
   <span class="eyebrow">🗺 OVERVIEW</span><h2 class="sec">한눈에 보기</h2>
-  <p class="lead">직무가 뭔지 알고 → 작업대에서 버튼을 골라 AI 상담을 받고 → 그 대화를 직무 카드 웹페이지로 만들어 공유해요. 마지막으로 후보를 작게 해 보며 확인하는 방법을 알아봐요.</p>
+  <p class="lead">직무가 뭔지 알고 → 작업대에서 버튼을 골라 AI 상담을 받고 → 그 대화를 직무 카드 웹페이지로 만들어 공유해요. 마지막으로 오늘 대화를 내 취업 준비 노트북에 모아요.</p>
   <div class="ovgrid">
     <a class="ov" href="#j1"><span class="n">1</span><div class="ic">🧩</div><h4>직무란?</h4><p>회사·직업·직무 구분</p></a>
     <a class="ov" href="#j2"><span class="n">2</span><div class="ic">👀</div><h4>직무 지도 살펴보기</h4><p>세부 직무 알아보기</p></a>
