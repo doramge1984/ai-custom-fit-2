@@ -5609,13 +5609,6 @@ document.addEventListener('click',function(e){
           lt.addEventListener("click", (e) => { e.stopPropagation(); openPop(P, c, lt); });
           lt._box = box; c.appendChild(lt);
         });
-        if (c.querySelector(".bm-pbox")) {
-          const o = document.createElement("button");
-          o.type = "button"; o.className = "bm-ptab"; o.title = "프롬프트 복사하는 곳으로";
-          o.innerHTML = `<b>✍️</b><small>프롬프트</small>`;
-          o.addEventListener("click", (e) => { e.stopPropagation(); openPop(P, c, o); });
-          wrap.appendChild(o);
-        }
       }
       c.prepend(wrap);
     });
