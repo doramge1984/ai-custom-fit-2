@@ -6589,7 +6589,17 @@ document.addEventListener("click", (e) => { const b = e.target.closest("#dansFil
   const pick = { mode: "nophoto", style: "chibi2d", hair: "short", color: "black", glass: "no", mood: "smile", like: "exact", scene: "food", outfit: "santa", props: ["clip", "scarf"], mood2: "snow", place: "bottom" };
   const txt = { scene: "", outfit: "" };
   let line1 = "Merry Christmas", line2 = "";
-  let lastKey = null, autoScene = true, line2Touched = false;
+  let lastKey = null, autoScene = true, line2Touched = false, l2i = 0;
+  const sj = () => { const j = job(); return j ? j.replace(/\([^)]*\)/g, "").split(/[·,\/]/)[0].trim() : "[내 직무]"; };
+  const L2 = [
+    (s) => "2027년, " + s + " 신입사원이 된 나",
+    (s) => "새해 첫 출근, 꿈꾸던 " + s + " 일터로!",
+    (s) => "Hello 2027! " + s + " 새내기의 첫 겨울",
+    (s) => "내년 이맘때는 " + s + " 현장에서 만나요",
+    () => "Happy New Year! 내년의 나, 파이팅",
+    () => "꿈을 향해 한 걸음씩, 2027",
+    () => "",
+  ];
   const job = () => (window.JA && JA.pickJob ? JA.pickJob() : "") || (document.getElementById("iPick") || {}).value || "";
   const groups = () => [...MODES[pick.mode], ...MODES.common];
   const opt = (g, id) => g.opts.find((o) => o.id === id) || g.opts[0];
@@ -6606,7 +6616,7 @@ document.addEventListener("click", (e) => { const b = e.target.closest("#dansFil
   function render() {
     guessScene();
     const j = job();
-    if (!line2Touched) line2 = j ? "2027년의 나는 " + j + " 사원" : "2027년의 나는 [내 직무] 사원";
+    if (!line2Touched) line2 = L2[l2i](sj());
     root.innerHTML = groups().map((g) => {
       const chips = g.opts.map((o) => { const on = g.multi ? pick[g.key].includes(o.id) : pick[g.key] === o.id; return '<button class="chip" type="button" data-xg="' + g.key + '" data-xo="' + o.id + '" aria-pressed="' + on + '">' + esc(o.t) + "</button>"; }).join("");
       const cur = g.multi ? null : opt(g, pick[g.key]);
@@ -6614,7 +6624,7 @@ document.addEventListener("click", (e) => { const b = e.target.closest("#dansFil
       const auto = g.key === "scene" && j ? ' <small>(내 직무: ' + esc(j) + ")</small>" : "";
       return '<div class="xm-g"><h4>' + esc(g.label) + "<small>" + esc(g.note) + "</small>" + auto + '</h4><div class="xm-chips">' + chips + "</div>" + inp + "</div>";
     }).join("") +
-      '<div class="xm-g"><h4>카드 문구<small>내 말로 바꿔도 돼요</small></h4><input data-xl="1" value="' + esc(line1) + '" placeholder="큰 글씨: Merry Christmas"><input data-xl="2" value="' + esc(line2) + '" placeholder="작은 글씨: 2027년의 나는 ○○ 사원"><p class="note" style="margin:.4rem 0 0">💡 자기소개서에 쓴 <b>포부 한 줄</b>을 짧게 넣어도 좋아요. 예: "기준을 지키는 품질관리 사원"</p></div>';
+      '<div class="xm-g"><h4>카드 문구<small>내 말로 바꿔도 돼요</small></h4><input data-xl="1" value="' + esc(line1) + '" placeholder="큰 글씨: Merry Christmas"><div class="xm-chips" style="margin-top:6px">' + L2.map((f, i) => '<button class="chip" type="button" data-xl2="' + i + '" aria-pressed="' + (!line2Touched && i === l2i) + '">' + esc(f(sj()) || "작은 글씨 없이") + "</button>").join("") + '</div><input data-xl="2" value="' + esc(line2) + '" placeholder="작은 글씨: 2027년, ○○ 신입사원이 된 나"><p class="note" style="margin:.4rem 0 0">💡 버튼으로 고르거나, 자기소개서에 쓴 <b>포부 한 줄</b>을 짧게 써도 좋아요. 예: "기준을 지키는 품질관리 사원이 될게요"</p></div>';
     out();
   }
   function out() {
@@ -6635,7 +6645,7 @@ document.addEventListener("click", (e) => { const b = e.target.closest("#dansFil
     const pr = pick.props.map((id) => opt(G("props"), id).v);
     L.push(["props", "[소품] " + (pr.length ? pr.join(", ") : "없음")]);
     L.push(["mood2", "[분위기] " + opt(G("mood2"), pick.mood2).v]);
-    L.push(["place", "[카드 문구] " + opt(G("place"), pick.place).v + "에 두 줄로 써 줘. 큰 글씨: \"" + line1 + "\" / 작은 글씨: \"" + line2 + "\". 한글은 오타 없이 정확하게, 읽기 쉬운 굵은 글씨로."]);
+    L.push(["place", "[카드 문구] " + opt(G("place"), pick.place).v + "에 써 줘. 큰 글씨: \"" + line1 + "\" + (line2.trim() ? " / 작은 글씨: \"" + line2 + "\"" : " (작은 글씨 없이 한 줄만)") + ". 한글은 오타 없이 정확하게, 읽기 쉬운 굵은 글씨로."]);
     L.push(["rule", "[지킬 것] 실제 회사 이름·로고·상표, 학교 이름, 실명은 넣지 마. 사원증이나 명찰에는 글자를 쓰지 마. 세로 4:5 카드 비율로 그려 줘."]);
     const pre = $("xmOut");
     pre.innerHTML = L.map(([k, s]) => '<span class="ln' + (k === lastKey || (lastKey === "hair" && ["hair"].includes(k)) ? " xm-flash" : "") + '" data-k="' + k + '">' + esc(s) + "</span>").join("");
@@ -6647,6 +6657,8 @@ document.addEventListener("click", (e) => { const b = e.target.closest("#dansFil
   document.addEventListener("click", (e) => {
     const m = e.target.closest("[data-xmode]");
     if (m) { pick.mode = m.dataset.xmode; document.querySelectorAll("[data-xmode]").forEach((b) => { const on = b === m; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); }); lastKey = null; render(); return; }
+    const l2 = e.target.closest("[data-xl2]");
+    if (l2) { l2i = +l2.dataset.xl2; line2Touched = false; lastKey = "place"; render(); return; }
     const c = e.target.closest("[data-xg]"); if (!c) return;
     const k = c.dataset.xg, id = c.dataset.xo, g = G(k);
     if (g.multi) { const a = pick[k]; const i = a.indexOf(id); if (i >= 0) a.splice(i, 1); else { a.push(id); if (a.length > g.max) a.shift(); } }
