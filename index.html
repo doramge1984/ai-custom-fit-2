@@ -1032,21 +1032,25 @@ body:not(.teacher) .sgbtn{display:none}
 <style id="bm-css">
 /* 책갈피 · 목차 · 번호로 가기 · ✍️ 프롬프트 책갈피 */
 .stepcard[data-code]{position:relative}
-.bm-tabs{position:absolute;left:-80px;top:8px;display:flex;flex-direction:column;gap:6px;z-index:2}
-.bm-tab,.bm-ptab{width:66px;padding:6px 0 6px 10px;border:0;cursor:pointer;font-family:inherit;color:#fff;background:#0B3D2E;clip-path:polygon(16% 0,100% 0,100% 100%,16% 100%,0 50%);display:flex;flex-direction:column;align-items:center;line-height:1.05;transition:transform .12s,background .12s}
+.bm-tabs{position:absolute;left:-98px;top:10px;display:flex;flex-direction:column;gap:6px;z-index:2}
+.bm-tab,.bm-ptab{width:98px;padding:8px 0 8px 26px;border:0;cursor:pointer;font-family:inherit;color:#fff;background:#0B3D2E;clip-path:polygon(30% 0,100% 0,100% 100%,30% 100%,0 50%);display:flex;flex-direction:column;align-items:center;line-height:1.05;transition:transform .12s,background .12s}
 .bm-tab:hover,.bm-ptab:hover{transform:translateX(-3px)}
 .bm-tab:hover{background:#145c43}
 .bm-tab small,.bm-ptab small{font-size:.62rem;font-weight:700;opacity:.9}
-.bm-tab b{font-size:1.25rem;font-weight:900;color:#C9F06B;margin:1px 0}
+.bm-tab b{font-size:1.45rem;font-weight:900;color:#C9F06B;margin:2px 0}
 .bm-ptab{background:#F07C1B}
 .bm-ptab:hover{background:#d9660a}
-.bm-ptab{flex-direction:row;justify-content:center;gap:2px;padding:9px 0 9px 10px}
+.bm-ptab{flex-direction:row;justify-content:center;gap:3px;padding:10px 0 10px 26px}
 .bm-ptab b{font-size:.95rem}
 .bm-ptab small{font-size:.74rem;font-weight:800;opacity:1}
 .stepcard.done .bm-tab b::after{content:" ✓";font-size:.8rem;color:#fff}
 .bm-pbox{position:relative;outline:3px solid #F7A35C;outline-offset:3px;border-radius:14px;scroll-margin-top:150px}
-.bm-plabel{position:absolute;left:12px;top:-13px;z-index:2;background:#F07C1B;color:#fff;font-size:.74rem;font-weight:800;padding:3px 10px;border-radius:999px;white-space:nowrap;pointer-events:none}
-.bm-pbox:has(> .bm-plabel){margin-top:22px}
+.bm-lt{position:absolute;top:0;left:-98px;z-index:3;width:98px;padding:8px 0 8px 26px;border:0;cursor:pointer;font-family:inherit;color:#fff;background:#F07C1B;clip-path:polygon(30% 0,100% 0,100% 100%,30% 100%,0 50%);display:flex;flex-direction:column;align-items:center;line-height:1.05;transition:transform .12s,background .12s}
+.bm-lt:hover{transform:translateX(-3px);background:#d9660a}
+.bm-lt small{font-size:.62rem;font-weight:800}
+.bm-lt b{font-size:1.25rem;margin:2px 0}
+.bm-lt[hidden]{display:none}
+.bm-lt.ok{background:#1F7A3A}
 .bm-flash{animation:bmflash 1.6s ease-out 2}
 @keyframes bmflash{0%{box-shadow:0 0 0 0 rgba(240,124,27,.75)}100%{box-shadow:0 0 0 18px rgba(240,124,27,0)}}
 @media (max-width:1250px){
@@ -1055,6 +1059,10 @@ body:not(.teacher) .sgbtn{display:none}
  .bm-tab:hover,.bm-ptab:hover{transform:translateY(-2px)}
  .bm-tab b,.bm-ptab b{font-size:.95rem;margin:0}
  .stepcard[data-code]{margin-top:24px}
+ .bm-lt{width:auto;flex-direction:row;gap:4px;padding:3px 11px;border-radius:999px;clip-path:none;align-items:baseline}
+ .bm-lt:hover{transform:translateY(-2px)}
+ .bm-lt b{font-size:.85rem;margin:0}
+ .bm-pbox{margin-top:20px}
 }
 #bm-pop{position:fixed;z-index:90;width:min(380px,calc(100vw - 20px));max-height:72vh;overflow:auto;background:#fff;border-radius:16px;box-shadow:0 12px 40px rgba(11,61,46,.25);padding:12px;display:none}
 #bm-pop.open{display:block}
@@ -1092,7 +1100,7 @@ body.talkmode #bm-toc-btn,body.ws-lock #bm-toc-btn{display:none}
 #bm-toc summary::before{content:"▸ ";color:#86BC25}
 #bm-toc details[open] summary::before{content:"▾ "}
 #bm-toc summary .here{font-size:.72rem;background:#86BC25;color:#fff;border-radius:999px;padding:2px 8px;margin-left:6px}
-@media print{.bm-tabs,#bm-toc-btn,#bm-pop,#bm-toc,#bm-dim,.bm-plabel{display:none!important}}
+@media print{.bm-tabs,#bm-toc-btn,#bm-pop,#bm-toc,#bm-dim,.bm-lt{display:none!important}}
 </style>
 </head>
 <body>
@@ -5546,8 +5554,10 @@ document.addEventListener('click',function(e){
           const box = hd.parentElement; if (box.classList.contains("bm-pbox")) return;
           if (!hd.querySelector("button.copy")) return;
           box.classList.add("bm-pbox");
-          const lab = document.createElement("span"); lab.className = "bm-plabel"; lab.textContent = `✍️ ${P.pre}-${n} 여기서 복사`;
-          box.prepend(lab);
+          const lt = document.createElement("button"); lt.type = "button"; lt.className = "bm-lt"; lt.title = "누르면 이 프롬프트가 복사돼요";
+          lt.innerHTML = `<small>${P.pre}-${n}</small><b>✍️</b><small>프롬프트</small>`;
+          lt.addEventListener("click", (e) => { e.stopPropagation(); const cb = hd.querySelector("button.copy"); if (cb) cb.click(); lt.classList.add("ok"); lt.querySelector("small:last-child").textContent = "복사됨"; setTimeout(() => { lt.classList.remove("ok"); lt.querySelector("small:last-child").textContent = "프롬프트"; }, 1600); });
+          lt._box = box; c.appendChild(lt);
         });
         if (c.querySelector(".bm-pbox")) {
           const o = document.createElement("button");
@@ -5560,6 +5570,21 @@ document.addEventListener('click',function(e){
       c.prepend(wrap);
     });
   });
+  /* 왼쪽 주황 책갈피: 카드 바깥 왼쪽 여백에 맞추기 */
+  const place = () => {
+    const wide = innerWidth > 1250;
+    document.querySelectorAll(".view:not([hidden]) .bm-lt").forEach((t) => {
+      const box = t._box, card = t.parentElement;
+      if (!box.getClientRects().length || card.classList.contains("collapsed")) { t.hidden = true; return; }
+      t.hidden = false;
+      const cr = card.getBoundingClientRect(), br = box.getBoundingClientRect();
+      t.style.top = (br.top - cr.top + (wide ? 4 : -14)) + "px";
+      t.style.left = wide ? "" : (br.left - cr.left + 12) + "px";
+    });
+  };
+  addEventListener("resize", place); addEventListener("hashchange", () => setTimeout(place, 60));
+  document.addEventListener("click", () => setTimeout(place, 60), true);
+  setInterval(place, 1000); setTimeout(place, 300);
   const go = (c, after) => {
     closeAll();
     if (c.closest('.view[data-view="cert"]')) B.classList.add("nbmode");
