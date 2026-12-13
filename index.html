@@ -222,6 +222,16 @@ a.cbtn{text-decoration:none;color:inherit}
 .quiz.revealed .ans{display:inline}.quiz.revealed p.ans{display:block}.quiz.revealed .q{display:none}
 .teacher-only{display:none}
 body.teacher .teacher-only{display:block}
+
+.sr-lock{text-align:center;padding:3rem 0;color:#5a6178} body.teacher .sr-lock{display:none}
+.sr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:1rem 0}
+.sr-card{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:#fff}
+.sr-card h3{margin:0 0 .2rem;font-size:1.1rem}.sr-card .sr-tag{font-size:.8rem;color:#5a6178;margin:0 0 .6rem}
+.sr-card ul{margin:.3rem 0 0;padding-left:1.1rem}.sr-card li{margin:.25rem 0}
+.sr-src{font-size:.82rem;color:#5a6178;margin-top:.6rem}.sr-src a{color:inherit}
+.sr-where{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.sr-where div{border:1.5px dashed var(--purple);border-radius:14px;padding:12px 14px;background:rgba(124,58,237,.04)}
+@media (max-width:860px){.sr-grid,.sr-where{grid-template-columns:1fr}}
 .tbar{position:fixed;right:14px;bottom:14px;z-index:70;display:flex;gap:6px;align-items:center}
 #tLock{border:1px solid var(--line);background:#fff;border-radius:999px;width:36px;height:36px;cursor:pointer;opacity:.45;font-size:.9rem}
 #tLock:hover{opacity:1}
@@ -1068,6 +1078,7 @@ body:not(.teacher) .sgbtn{display:none}
     <a class="gtab" data-go="prompt" href="#prompt">🧠 프롬프트<span class="sub">비밀 · 진단기</span></a>
     <a class="gtab" data-go="gift" href="#gift">🎁 선물<span class="sub">가져가기</span></a>
     <a class="gtab teacher-only" data-go="talk" href="#talk">🎤 발표자</a>
+    <a class="gtab teacher-only" data-go="senior" href="#senior">📚 선배 진로<span class="sub">강사 전용</span></a>
   </nav>
 </header>
 <main class="view" data-view="setup" id="v-setup" hidden>
@@ -3158,6 +3169,163 @@ ToT 기법으로 각자 좋은 점과 걱정되는 점을 말하고,
 </div></section>
 <footer>2026 딜로이트·JA Korea AI Custom-Fit · 2회차 · 선물</footer>
 </main>
+
+<main class="view" data-view="senior" id="v-senior" hidden>
+<section class="hero center"><div class="wrap">
+  <span class="stamp">🔒 강사 전용 · 수업 준비 자료</span>
+  <h1>선배들은 <span class="hl">어디로 갔을까?</span></h1>
+  <p class="sub">2회차(12/14~15) 참여 학교의 선배 진로를 모아 둔 곳이에요. 수업에서 어디서 보여 줄지 정한 뒤 옮겨 쓰면 돼요.</p>
+</div></section>
+<p class="sr-lock">🔒 선생님 모드에서만 보여요. 오른쪽 아래 자물쇠를 눌러 주세요.</p>
+<div class="teacher-only">
+
+<section class="block"><div class="wrap">
+  <span class="eyebrow">① 학생에게 보여 줄 후보 슬라이드 · 한 장 요약 + 자세히 6장</span>
+  <h2 class="sec">한 장 요약</h2>
+  <p class="lead">이름과 경쟁률은 넣지 않았어요. "이런 길들이 있다"를 보여 주는 용도예요.</p>
+  <div class="wslides" data-wslides>
+    <div class="ws-top"><span>🧭 선배들은 어디로 갔을까?</span><span class="ws-count"></span></div>
+    <div class="ws-stage">
+      <section class="ws-slide on">
+        <h3 class="ws-title"><span class="ws-no">🧭</span><span>선배들은 <em>어디로</em> 갔을까?</span></h3>
+        <div class="ws-three">
+          <div class="ws-card"><div class="ws-ic">💼</div><div class="ws-big">밀성제일고 선배들</div><p>지역인재 <b>9급 공무원</b> (행정·세무·관세)<br><b>공기업</b>: LH, 국민건강보험공단,<br>한국부동산원, 한국철도공사<br><b>은행</b>: BNK경남은행</p></div>
+          <div class="ws-card"><div class="ws-ic">🌏</div><div class="ws-big">국제통상마이스터고 선배들</div><p><b>반도체 대기업</b>: 삼성전자 DS,<br>SK하이닉스, 앰코<br><b>공기업·금융</b>: 한국은행, LH,<br>한수원, 하나은행</p></div>
+          <div class="ws-card"><div class="ws-ic">🎓</div><div class="ws-big">우송고 선배들</div><p>졸업생 대부분이<br><b>4년제 대학</b>으로 진학<br>진학도 <b>당당한 진로</b>예요</p></div>
+        </div>
+        <p class="ws-take">👉 선배들이 간 길에는 공통점이 있어요. <b>회사보다 직무를 먼저</b> 정하고, <b>자격증·대회·면접</b>을 차근차근 준비했어요</p>
+      </section>
+    </div>
+    <div class="ws-nav"><button type="button" class="ws-btn" data-wsnav="-1" aria-label="이전">◀</button><div class="ws-dots"></div><button type="button" class="ws-btn" data-wsnav="1" aria-label="다음">▶</button></div>
+  </div>
+
+  <h2 class="sec" style="margin-top:2rem">자세히 보기 (6장)</h2>
+  <p class="lead">학교별로 한 장씩 넘기며 이야기할 때 써요. 필요한 장만 골라 써도 돼요.</p>
+  <div class="wslides" data-wslides>
+    <div class="ws-top"><span>🧭 선배들의 길 · 자세히</span><span class="ws-count"></span></div>
+    <div class="ws-stage">
+      <section class="ws-slide on">
+        <h3 class="ws-title"><span class="ws-no">01</span><span>밀성제일고 선배들 ① <em>고졸 공무원</em>의 길</span></h3>
+        <div class="ws-three">
+          <div class="ws-card ws-hot"><div class="ws-ic">🏛️</div><div class="ws-big">지역인재 9급</div><p>특성화고·마이스터고 학생을<br><b>학교장 추천</b>으로 뽑는<br>국가직 공무원 시험</p></div>
+          <div class="ws-card"><div class="ws-ic">📝</div><div class="ws-big">이렇게 뽑아요</div><p>전공 이수 <b>상위 30%</b> 추천<br>→ 서류 → 필기(국어·영어·한국사)<br>→ 면접 → 6개월 수습</p></div>
+          <div class="ws-card"><div class="ws-ic">🥇</div><div class="ws-big">선배들 기록</div><p>여러 해 <b>경남 최다 합격</b><br>2024년 4명 최종 합격<br>(일반행정·세무·관세)</p></div>
+        </div>
+        <p class="ws-take">👉 행정·세무·회계처럼 <b>경영과에서 배운 것</b>이 바로 이어지는 직렬이에요</p>
+      </section>
+      <section class="ws-slide">
+        <h3 class="ws-title"><span class="ws-no">02</span><span>밀성제일고 선배들 ② <em>공기업·은행</em>의 길</span></h3>
+        <div class="ws-two">
+          <div class="ws-card"><div class="ws-ic">🏢</div><div class="ws-big">선배들이 간 공기업</div><p>LH, 국민건강보험공단, 한국부동산원,<br>한국철도공사, 한국환경공단,<br>서민금융진흥원, 한국디자인진흥원</p></div>
+          <div class="ws-card"><div class="ws-ic">🏦</div><div class="ws-big">지역 은행</div><p>2024년 BNK경남은행이<br>경남·울산 직업계고에서 8명을 뽑았는데<br>그중 <b>2명이 밀성제일고 선배</b></p></div>
+        </div>
+        <p class="ws-take">👉 2013~2022년에만 <b>공기업 23명</b>이 나왔어요. 오늘 PART 3의 회사 샘플이 바로 이 길이에요</p>
+      </section>
+      <section class="ws-slide">
+        <h3 class="ws-title"><span class="ws-no">03</span><span>공기업은 이렇게 뽑아요 · <em>LH 6급 행정</em></span></h3>
+        <div class="ws-tree">
+          <div class="ws-root">🏢 LH 신입사원(6급) 채용 순서</div>
+          <div class="ws-lines"></div>
+          <div class="ws-leaves ws-desc"><span>① 서류<small>자기소개서</small></span><span>② NCS 필기<small>직업기초능력</small></span><span>③ AI 면접<small>화면 앞에서 답하기</small></span><span>④ 직무·인성 면접<small>면접관과 대화</small></span></div>
+        </div>
+        <p class="ws-take">👉 합격한 선배는 <b>전산세무·컴활·전산회계운용사·ERP</b> 자격증과 <b>상업경진대회 회계실무 은상</b>을 준비했어요. 오늘 할 <b>AI 면접 연습</b>이 ③번이에요</p>
+      </section>
+      <section class="ws-slide">
+        <h3 class="ws-title"><span class="ws-no">04</span><span>국제통상마이스터고 선배들 · <em>반도체 대기업</em>과 공기업</span></h3>
+        <div class="ws-three">
+          <div class="ws-card ws-hot"><div class="ws-ic">💾</div><div class="ws-big">반도체 대기업</div><p>삼성전자 DS (한 해 10명),<br>SK하이닉스, 앰코</p></div>
+          <div class="ws-card"><div class="ws-ic">🏛️</div><div class="ws-big">공기업·공무원</div><p>한국은행, LH, 한수원,<br>한전KPS, 한국도로공사,<br>국가직 9급, 군무원</p></div>
+          <div class="ws-card"><div class="ws-ic">🏦</div><div class="ws-big">금융·공항</div><p>하나은행,<br>한국공항공사,<br>건강보험심사평가원</p></div>
+        </div>
+        <p class="ws-take">👉 상업계 학교 선배들도 <b>반도체 생산·기술직</b>에 많이 가요. 경영과에서 배운 <b>꼼꼼함·숫자 감각</b>이 품질관리에서 쓰여요</p>
+      </section>
+      <section class="ws-slide">
+        <h3 class="ws-title"><span class="ws-no">05</span><span>우송고 선배들 · <em>진학</em>도 당당한 길</span></h3>
+        <div class="ws-two">
+          <div class="ws-card"><div class="ws-ic">🎓</div><div class="ws-big">우송고</div><p>졸업생 대부분이 <b>4년제 대학</b>으로 진학<br>(4년제 진학률 90.10%)</p></div>
+          <div class="ws-card"><div class="ws-ic">📊</div><div class="ws-big">전국 직업계고도</div><p>졸업생 절반 가까이(<b>49.2%</b>)가<br>대학에 진학해요 (2026)</p></div>
+        </div>
+        <p class="ws-take">👉 오늘 배운 방법은 <b>대학 면접</b>에도 똑같이 써요. 회사 칸에 <b>가고 싶은 학교·학과</b>를 넣으면 돼요</p>
+      </section>
+      <section class="ws-slide">
+        <h3 class="ws-title"><span class="ws-no">06</span><span>선배들의 <em>공통점</em></span></h3>
+        <div class="ws-three">
+          <div class="ws-card ws-hot"><div class="ws-ic">🎯</div><div class="ws-big">직무 먼저</div><p>회사 이름보다<br><b>무슨 일을 할지</b> 먼저<br>(오늘 PART 1)</p></div>
+          <div class="ws-card ws-hot"><div class="ws-ic">🪜</div><div class="ws-big">한 칸씩 준비</div><p>직무에 맞는 자격증·대회를<br><b>방향 있게</b><br>(오늘 PART 2)</p></div>
+          <div class="ws-card ws-hot"><div class="ws-ic">🎤</div><div class="ws-big">내 이야기로 말하기</div><p>자소서와 면접에서<br><b>내 경험</b>을 설명<br>(오늘 PART 3)</p></div>
+        </div>
+        <p class="ws-take">👉 오늘 수업 순서가 곧 <b>선배들이 걸어간 순서</b>예요</p>
+      </section>
+    </div>
+    <div class="ws-nav"><button type="button" class="ws-btn" data-wsnav="-1" aria-label="이전">◀</button><div class="ws-dots"></div><button type="button" class="ws-btn" data-wsnav="1" aria-label="다음">▶</button></div>
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <span class="eyebrow">② 학교별 자세한 자료 (강사용)</span>
+  <h2 class="sec">학교별 선배 진로</h2>
+  <div class="sr-grid">
+    <div class="sr-card"><h3>💼 밀성제일고</h3><p class="sr-tag">경남 밀양 · 사립 특성화고 · 여학생 학교</p>
+      <ul>
+        <li><b>지역인재 9급 국가직:</b> 경남 최다 합격을 여러 해 이어 옴. 2024년 최종 4명(일반행정 2, 세무 1, 관세 1)</li>
+        <li><b>누적:</b> 2013~2022년 국가직 9급 18명, 공기업 23명</li>
+        <li><b>2024년 합격처:</b> 국민건강보험공단, 한국부동산원, 한국철도공사, BNK경남은행(경남·울산 직업계고 8명 중 2명)</li>
+        <li><b>LH 6급 행정(2024):</b> 서류 → NCS 필기 → <b>AI 면접</b> → 직무·인성 면접. 전산세무·컴활·전산회계운용사·ERP 자격증, 경남상업경진대회 회계실무 은상</li>
+        <li><b>그 밖에:</b> 한국디자인진흥원, 서민금융진흥원, 한국환경공단, 한국산림복지진흥원</li>
+        <li><b>학교 지원:</b> 공무원 대비반(학년별 7명 내외), 공개채용 대비반(학년별 15명 내외: 대기업·공기업·금융권)</li>
+      </ul>
+      <p class="sr-src">출처: <a href="https://www.gne.go.kr/user/bbs/BD_selectBbs.do?q_bbsSn=1509&amp;q_bbsDocNo=20241226120701885" target="_blank" rel="noopener">경남교육청(2024 국가직 4명)</a> · <a href="https://www.gne.go.kr/pr/user/bbs/BD_selectBbs.do?q_bbsSn=1509&amp;q_bbsDocNo=1772430" target="_blank" rel="noopener">경남교육청(LH 합격)</a> · <a href="https://www.idomin.com/news/articleView.html?idxno=809401" target="_blank" rel="noopener">경남도민일보</a> · <a href="http://www.knnews.co.kr/news/articleView.php?idxno=1336491" target="_blank" rel="noopener">경남신문</a></p>
+    </div>
+    <div class="sr-card"><h3>🌏 한국국제통상마이스터고</h3><p class="sr-tag">경북 경주 감포읍 · 상업계 마이스터고 · 2020년 개교</p>
+      <ul>
+        <li><b>첫 졸업생(2023년) 51명:</b> 한수원, 한국원자력환경공단, 한국도로공사, 국민건강보험공단, 근로복지공단, 한국은행 등</li>
+        <li><b>그다음 졸업생 54명 중 46명 취업:</b> 국가직 9급 3명, 군무원 4명, 한국은행·LH·한국전력기술, 하나은행 등 금융권 3명, 300인 이상 대기업 25명(삼성전자 DS 10명)</li>
+        <li><b>2026년 합격 소식(학교 홈페이지):</b> SK하이닉스, 앰코, 한전KPS, LH, 하나은행, 한국공항공사, 건강보험심사평가원, 한국도로교통공단</li>
+        <li><b>수업 특징:</b> NCS 맞춤형 토의·토론·발표 수업, 한수원 멘토링, NCS직업기초능력향상반</li>
+      </ul>
+      <p class="sr-src">출처: <a href="https://www.kyongbuk.co.kr/news/articleView.html?idxno=2122829" target="_blank" rel="noopener">경북일보</a> · <a href="http://www.whabaeg.com/news/articleView.html?idxno=7093" target="_blank" rel="noopener">화백신문</a> · <a href="https://school.gyo6.net/kgbmhs/main.do" target="_blank" rel="noopener">학교 홈페이지</a> · <a href="https://www.gjnews.com/news/view.php?idx=80405" target="_blank" rel="noopener">경주신문</a></p>
+    </div>
+    <div class="sr-card"><h3>🎓 우송고</h3><p class="sr-tag">대전 동구 · 사립 일반고 · 남녀공학</p>
+      <ul>
+        <li><b>진학 중심:</b> 4년제 대학 진학률 90.10% (대전 동구 일반고 중 상위권)</li>
+        <li>보건·생명 계열 학과별 진학 실적은 공개 자료를 찾지 못함</li>
+        <li><b>참석 학생 2명:</b> 보건 계열 희망, 생명 관심, 진학 희망 → 직무 찾기보다 학과 탐색·대학 면접으로 안내</li>
+      </ul>
+      <p class="sr-src">출처: <a href="https://academy.prompie.com/schools/high-school/list/by-region/city65/" target="_blank" rel="noopener">오늘학교 아카데미(학교알리미 자료 가공)</a></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <span class="eyebrow">③ 전국 흐름</span>
+  <h2 class="sec">직업계고 졸업생은 어디로 갈까 (2026 통계)</h2>
+  <ul class="setlist">
+    <li>2026년 직업계고 졸업생 취업률 <b>55.8%</b>, 대학 진학률 <b>49.2%</b></li>
+    <li>학교 유형별 취업률: 마이스터고 <b>71.8%</b>, 특성화고 <b>53.6%</b>, 일반고 직업반 37.8%</li>
+    <li>전체 졸업생 중 실제 취업자는 25.7% (4명 중 1명). 진학과 취업이 모두 흔한 길이에요</li>
+  </ul>
+  <p class="sr-src">출처: <a href="https://hangyo.com/mobile/article.html?no=109963" target="_blank" rel="noopener">한국교육신문(교육부·한국교육개발원 2026 직업계고 졸업자 취업통계)</a></p>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <span class="eyebrow">④ 수업에 어떻게 쓸까</span>
+  <h2 class="sec">연결 포인트와 위치 후보</h2>
+  <ul class="setlist">
+    <li><b>PART 3 회사 샘플:</b> 한전·BNK경남은행·LH 계열은 밀성제일고 선배들이 실제로 간 길이에요 (발표자 모드 3단계 tip에 넣어 둠)</li>
+    <li><b>면접 꼬리질문:</b> LH 채용의 AI 면접 단계와 연결 → "오늘 하는 게 AI 면접 미리 보기" (발표자 모드에 넣어 둠)</li>
+    <li><b>대기업 생산·기술직 희망 학생:</b> 상업계 마이스터고 선배들도 삼성전자 DS·SK하이닉스·앰코에 많이 감</li>
+    <li><b>경험 펼치기 예시:</b> 상업경진대회반 예시가 LH 합격 선배 이력과 겹쳐요</li>
+  </ul>
+  <div class="sr-where">
+    <div><b>후보 1 · 홈</b><br>사전설문 카드 다음. 수업 시작 동기부여. 시작이 1~2분 늦어짐</div>
+    <div><b>후보 2 · PART 1 1단계 끝</b><br>직무 사례 슬라이드 다음. 직무 개념과 바로 연결</div>
+    <div><b>후보 3 · PART 3 3단계 직전</b><br>회사 고르기 직전. 회사를 고를 이유가 생김</div>
+  </div>
+  <p class="note" style="margin-top:1rem">⚠️ 기사에는 선배 성이 나오지만 수업에서는 이름을 쓰지 않아요. 경쟁률(110:1 등)은 부담이 될 수 있어 슬라이드에서 뺐어요. 이 탭은 화면에서만 숨겨져 있고, 웹페이지 소스에는 남아 있어요(공개 기사 내용이라 문제는 없어요).</p>
+</div></section>
+
+</div>
+</main>
 <main class="view" data-view="talk" id="v-talk">
 <section class="block tk-wrap"><div class="wrap">
   <div class="teacher-only"><div id="talkApp"></div></div>
@@ -5103,7 +5271,7 @@ document.querySelectorAll("[data-tf]").forEach((f) => {
 });
 
 {
-const VIEWS = ["setup", "home", "jikmu", "cert", "essay", "essay2", "prompt", "gift", "talk"];
+const VIEWS = ["setup", "home", "jikmu", "cert", "essay", "essay2", "prompt", "gift", "talk", "senior"];
 const show = () => {
   const h = location.hash.slice(1);
   let view = VIEWS.includes(h) ? h : null, target = null;
