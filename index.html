@@ -646,6 +646,8 @@ mark.mz{background:#DDF2C9;padding:1px 2px;border-radius:4px}mark.my{background:
 .fsec{background:#fff;border:2px solid #dfe9dc;border-radius:16px;padding:14px 16px 16px;margin:0 0 18px;box-shadow:0 4px 14px rgba(11,61,46,.05)}
 .fsec-h{margin:0 0 .7rem!important;display:flex;align-items:center;gap:8px;color:#0B3D2E;font-size:1.08rem}
 .fsec-n{background:#1F7A3A;color:#fff;border-radius:999px;width:28px;height:28px;display:inline-grid;place-items:center;font-size:.9rem;font-weight:800;flex:none}
+.fq-auto{margin:0 0 8px;background:#EEF7E6;border-left:4px solid #1F7A3A;border-radius:8px;padding:6px 10px;font-size:.92rem;color:#0B3D2E}
+@keyframes fqflash{0%,100%{box-shadow:0 0 0 0 rgba(229,72,77,0)}30%,70%{box-shadow:0 0 0 5px rgba(229,72,77,.55)}}.fq-flash{animation:fqflash 1.2s ease 2;border-radius:14px}
 .fsec .fown{margin-top:14px}.fown .inputs{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}.fown .inputs .field{min-width:0}.fown .inputs input{width:100%;min-width:0;box-sizing:border-box}#v-essay2 .fsec #fCos{margin-top:0!important}
 .fsec-q .pick{background:none!important;padding:0!important;border:0!important}
 .fx-hook{margin:0 0 1.4rem!important;font-size:1.08rem}
@@ -4389,7 +4391,7 @@ function renderStatic() {
   else if (!c) { $("fQPick").innerHTML = '<p class="note">위에서 회사를 고르면 실제 문항이 나와요.</p>'; }
   else {
     const p = picks();
-    $("fQPick").innerHTML = '<div class="fqs">' + c.qs.map((q, i) => '<label class="fql"><input type="checkbox" data-fq="' + i + '"' + (p.includes(i) ? " checked" : "") + "> <span><b>" + esc(q[0]) + '</b> <span class="note">' + q[1] + "자</span></span></label>").join("") + "</div>" +
+    $("fQPick").innerHTML = '<p class="fq-auto">✅ 문항 2개가 <b>미리 골라졌어요.</b> 다른 문항을 쓰고 싶으면 체크를 바꿔요.</p>' + '<div class="fqs">' + c.qs.map((q, i) => '<label class="fql"><input type="checkbox" data-fq="' + i + '"' + (p.includes(i) ? " checked" : "") + "> <span><b>" + esc(q[0]) + '</b> <span class="note">' + q[1] + "자</span></span></label>").join("") + "</div>" +
       (c.qs.length > 2 ? '<p class="note">2개까지 골라요. 지원동기 문항이 있으면 하나는 꼭 넣어요.</p>' : "");
   }
   const n = qs().length;
@@ -4423,7 +4425,7 @@ document.addEventListener("click", (e) => {
   if (b.dataset.fvbtn) { b.parentElement.querySelector(".fa").hidden = false; b.hidden = true; }
   else if (b.id === "fVoteReset" || b.id === "fVoteAll") { const show = b.id === "fVoteAll"; document.querySelectorAll("#fVote .fv").forEach((x) => { x.querySelector(".fa").hidden = !show; x.querySelector("[data-fvbtn]").hidden = show; }); }
   else if (b.dataset.fsch) { st.fSch = b.dataset.fsch; JA.rerender(); }
-  else if (b.dataset.fco) { const sc = school(); st.fSch = sc.id; st.fCoSch = sc.id; st.fCoIdx = +b.dataset.fco; ["fMy2", "fLineJob"].forEach((id) => { const el = $(id); if (el) delete el.dataset.touched; }); JA.rerender(); }
+  else if (b.dataset.fco) { const sc = school(); st.fSch = sc.id; st.fCoSch = sc.id; st.fCoIdx = +b.dataset.fco; ["fMy2", "fLineJob"].forEach((id) => { const el = $(id); if (el) delete el.dataset.touched; }); JA.rerender();  setTimeout(() => { const q = $("fQPick"), sec = q && q.closest(".pick, section, .fsec"); const t = sec || q; if (!t) return; t.classList.remove("fq-flash"); void t.offsetWidth; t.classList.add("fq-flash"); const r = t.getBoundingClientRect(); if (r.top > innerHeight - 120 || r.top < 140) scrollTo({ top: scrollY + r.top - 180, behavior: "smooth" }); setTimeout(() => t.classList.remove("fq-flash"), 2600); }, 60); }
   else if (b.dataset.fcnt) { st.fCnt = +b.dataset.fcnt; JA.rerender(); }
   else if (b.dataset.sid || b.dataset.p3) { if (SIDMAP[st.sid]) st.fSch = SIDMAP[st.sid]; JA.rerender(); }
 });
