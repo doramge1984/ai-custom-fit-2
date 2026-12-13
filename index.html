@@ -5604,9 +5604,9 @@ document.addEventListener('click',function(e){
           const box = hd.parentElement; if (box.classList.contains("bm-pbox")) return;
           if (!hd.querySelector("button.copy")) return;
           box.classList.add("bm-pbox");
-          const lt = document.createElement("button"); lt.type = "button"; lt.className = "bm-lt"; lt.title = "누르면 이 프롬프트가 복사돼요";
+          const lt = document.createElement("button"); lt.type = "button"; lt.className = "bm-lt"; lt.title = "프롬프트 칸의 [복사] 버튼을 눌러 복사해요";
           lt.innerHTML = `<small>${P.pre}-${n}</small><b>✍️</b><small>프롬프트</small>`;
-          lt.addEventListener("click", (e) => { e.stopPropagation(); const cb = hd.querySelector("button.copy"); if (cb) cb.click(); lt.classList.add("ok"); lt.querySelector("small:last-child").textContent = "복사됨"; setTimeout(() => { lt.classList.remove("ok"); lt.querySelector("small:last-child").textContent = "프롬프트"; }, 1600); });
+          lt.addEventListener("click", (e) => { e.stopPropagation(); const cb = hd.querySelector("button.copy"); box.scrollIntoView({ behavior: "smooth", block: "center" }); if (cb) { cb.classList.remove("bm-flash"); void cb.offsetWidth; cb.classList.add("bm-flash"); setTimeout(() => cb.classList.remove("bm-flash"), 3400); } });
           lt._box = box; c.appendChild(lt);
         });
         if (c.querySelector(".bm-pbox")) {
