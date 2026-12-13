@@ -5281,6 +5281,7 @@ const show = () => {
   if (!nb && view === "cert" && target && document.body.classList.contains("nbmode")) nb = true;
   document.body.classList.toggle("nbmode", nb);
   view = view || "home";
+  if (view === "senior") { let isT = document.body.classList.contains("teacher"); try { isT = isT || !!sessionStorage.getItem("jaT") || new URLSearchParams(location.search).get("t") === "1201"; } catch (e) {} if (!isT) view = "home"; } /* 강사 전용 탭: 학생은 홈으로 */
   document.querySelectorAll(".view").forEach((v) => { v.hidden = v.dataset.view !== view; });
   document.querySelectorAll(".gtab[data-go]").forEach((t) => t.classList.toggle("active", t.dataset.go === (nb ? "cert1" : view)));
   if (target && target.classList.contains("stepcard")) { target.classList.remove("collapsed"); setTimeout(() => target.scrollIntoView({ behavior: "auto", block: "start" }), 0); }
@@ -5297,7 +5298,7 @@ document.querySelectorAll(".stepcard .head").forEach((h) => {
 });
 /* 선생님 모드: 맨 아래 🔒 버튼 → 비밀번호 */
 const tMsg = (t, ok) => { const m = document.getElementById("tMsg"); m.textContent = t; m.className = ok ? "ok" : "bad"; clearTimeout(tMsg.h); tMsg.h = setTimeout(() => { m.textContent = ""; m.className = ""; }, 2600); };
-const setT = (on) => { document.body.classList.toggle("teacher", on); document.getElementById("tLock").textContent = on ? "🔓" : "🔒"; try { sessionStorage.setItem("jaT", on ? "1" : ""); } catch (e) {} };
+const setT = (on) => { document.body.classList.toggle("teacher", on); document.getElementById("tLock").textContent = on ? "🔓" : "🔒"; try { sessionStorage.setItem("jaT", on ? "1" : ""); } catch (e) {} if (location.hash === "#senior") window.dispatchEvent(new HashChangeEvent("hashchange")); };
 try { if (sessionStorage.getItem("jaT")) setT(true); } catch (e) {}
 try { const q = new URLSearchParams(location.search).get("t") || (location.hash.match(/[?&]t=(\d+)/) || [])[1]; if (q === "1201") setT(true); } catch (e) {}
 document.addEventListener("click", (e) => {
