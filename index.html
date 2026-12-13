@@ -1329,6 +1329,8 @@ details.tpdet{margin-bottom:3em!important}
 .xm-chips .chip[aria-pressed=true]{background:#c0392b;border-color:#c0392b;color:#fff}
 .xm-g input{width:100%;box-sizing:border-box;margin-top:6px;padding:9px 12px;border:1.5px solid #dfe9dc;border-radius:10px;font:inherit}
 .xm-flash{animation:xmfl 1.6s ease}@keyframes xmfl{0%,100%{background:transparent}20%,60%{background:rgba(255,209,102,.35)}}
+.xm-gal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 14px}.xm-gal figure{margin:0;background:#fff;border:1.5px solid #e6ece4;border-radius:16px;overflow:hidden}.xm-gal img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}.xm-gal figcaption{padding:10px 12px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;font-size:.92rem}
+@media (max-width:760px){.xm-gal{grid-template-columns:1fr 1fr}}
 .xm-how{margin:1rem 0 0;padding-left:1.3rem;line-height:1.9}
 #xmOut .ln{display:block;border-radius:4px}
 @media (max-width:760px){.xm-modes{grid-template-columns:1fr}}
@@ -3352,6 +3354,12 @@ details.tpdet{margin-bottom:3em!important}
 
 <section class="block"><div class="wrap">
   <span class="eyebrow">🛠 HANDS-ON</span><h2 class="sec">버튼으로 카드 조립하기</h2>
+  <div class="xm-gal">
+    <figure><img src="img/xm_ex1.jpg" alt="공항에서 캐리어를 끄는 2D 치비 캐릭터 카드" loading="lazy"><figcaption><b>2D 치비 · ✈️ 해외 출장 공항</b><button class="chip" type="button" data-xex="0">이 조합으로 해 보기</button></figcaption></figure>
+    <figure><img src="img/xm_ex2.jpg" alt="파리 크리스마스 마켓의 피규어 캐릭터 카드" loading="lazy"><figcaption><b>피규어 · 🗼 첫 연차 여행 파리</b><button class="chip" type="button" data-xex="1">이 조합으로 해 보기</button></figcaption></figure>
+    <figure><img src="img/xm_ex3.jpg" alt="회사 옥상 야경 앞 3D 애니메이션 캐릭터 카드" loading="lazy"><figcaption><b>3D 애니메이션 · 🌃 회사 옥상 야경</b><button class="chip" type="button" data-xex="2">이 조합으로 해 보기</button></figcaption></figure>
+  </div>
+  <p class="note" style="margin:-.4rem 0 1.4rem">📸 ① 사진 없이 만든 예시예요. 버튼만 다르게 골라도 이만큼 달라져요.</p>
   <div class="xm-modes" role="tablist">
     <button class="xm-mode on" type="button" data-xmode="nophoto" aria-pressed="true"><b>① 사진 없이 만들기</b><small>추천 · 누구나 · 생김새를 버튼으로 골라요</small></button>
     <button class="xm-mode" type="button" data-xmode="photo" aria-pressed="false"><b>② 내 사진으로 만들기</b><small>선택 · 내 사진 1장 첨부 · 임시 채팅에서</small></button>
@@ -6539,7 +6547,8 @@ document.addEventListener("click", (e) => { const b = e.target.closest("#dansFil
   const root = $("xmOpts"); if (!root) return;
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const STYLE = [
-    { id: "figure", t: "피규어", v: "손바닥에 올릴 만한 작은 굿즈 피규어. 3~4등신, 머리는 크고 몸통·팔·다리는 짧고 통통하게. 매끈하고 광택 있는 플라스틱 질감" },
+    { id: "figure", t: "피규어", v: "받침대 위에 선 손바닥만 한 굿즈 피규어. 3~4등신, 머리는 크고 몸통·팔·다리는 짧고 통통하게. 매끈하고 광택 있는 플라스틱 질감" },
+    { id: "chibi3d", t: "3D 치비", v: "말랑말랑한 3D 치비 캐릭터. 2~3등신, 큰 머리와 반짝이는 큰 눈, 부드러운 점토 같은 무광 질감, 파스텔 톤의 따뜻한 조명" },
     { id: "chibi2d", t: "2D 치비", v: "머리가 크고 몸이 작은 3등신 2D 손그림 치비 일러스트. 깔끔한 선과 평면적인 채색, 부드러운 음영" },
     { id: "anim3d", t: "3D 애니메이션", v: "극장용 3D 애니메이션풍 캐릭터. 자연스러운 비율과 풍부한 입체감, 따뜻한 조명" },
     { id: "sticker", t: "플랫 스티커", v: "납작한 플랫 벡터 스티커 일러스트. 그라데이션 없는 단색 면과 굵은 흰색 테두리, 메신저 이모티콘 같은 느낌" },
@@ -6557,6 +6566,7 @@ document.addEventListener("click", (e) => { const b = e.target.closest("#dansFil
   const MODES = {
     nophoto: [
       { key: "style", label: "스타일", note: "1개", opts: STYLE },
+      { key: "sex", label: "성별", note: "1개", opts: [ { id: "f", t: "여자", v: "여성" }, { id: "m", t: "남자", v: "남성" } ] },
       { key: "hair", label: "머리 모양", note: "1개", opts: [
         { id: "short", t: "짧은 머리", v: "짧고 단정한 머리" }, { id: "mid", t: "단발", v: "턱선 길이의 단발머리" }, { id: "long", t: "긴 머리", v: "어깨 아래로 내려오는 긴 생머리" }, { id: "tied", t: "묶은 머리", v: "뒤로 하나로 묶은 머리" }, { id: "perm", t: "곱슬·펌", v: "자연스러운 곱슬 펌 머리" } ] },
       { key: "color", label: "머리색", note: "1개", opts: [ { id: "black", t: "검정", v: "검은색" }, { id: "brown", t: "갈색", v: "짙은 갈색" } ] },
@@ -6591,7 +6601,7 @@ document.addEventListener("click", (e) => { const b = e.target.closest("#dansFil
         { id: "bottom", t: "카드 아래 여백", v: "이미지 아래쪽 넓은 흰 카드 여백" }, { id: "banner", t: "뒤에 걸린 현수막", v: "캐릭터 뒤에 걸린 천 현수막" }, { id: "sign", t: "손에 든 손팻말", v: "캐릭터가 두 손으로 든 손팻말" } ] },
     ],
   };
-  const pick = { mode: "nophoto", style: "chibi2d", hair: "short", color: "black", glass: "no", mood: "smile", like: "exact", scene: "airport", outfit: "coat", santa: "yes", props: ["bag", "passport"], mood2: "snow", place: "bottom" };
+  const pick = { mode: "nophoto", sex: "f", style: "chibi2d", hair: "short", color: "black", glass: "no", mood: "smile", like: "exact", scene: "airport", outfit: "coat", santa: "yes", props: ["bag", "passport"], mood2: "snow", place: "bottom" };
   const txt = { scene: "", outfit: "" };
   let line1 = "Merry Christmas", line2 = "";
   let lastKey = null, autoScene = true, line2Touched = false, l2i = 0;
@@ -6637,7 +6647,7 @@ document.addEventListener("click", (e) => { const b = e.target.closest("#dansFil
       L.push(["like", "[닮음 처리] " + opt(G("like"), pick.like).v]);
     } else {
       L.push(["intro", "새로운 캐릭터 한 명을 만들어 크리스마스 카드 한 장을 그려 줘. 실제 사람 얼굴을 따라 그리지 말고 아래 생김새로만 만들어 줘."]);
-      L.push(["hair", "[생김새] 한국인 고등학생~사회 초년생 나이의 캐릭터, " + opt(G("hair"), pick.hair).v + ", 머리색은 " + opt(G("color"), pick.color).v + ", " + opt(G("glass"), pick.glass).v + ", " + opt(G("mood"), pick.mood).v]);
+      L.push(["hair", "[생김새] 20대 초반 사회 초년생 한국인 " + opt(G("sex"), pick.sex).v + " 캐릭터, " + opt(G("hair"), pick.hair).v + ", 머리색은 " + opt(G("color"), pick.color).v + ", " + opt(G("glass"), pick.glass).v + ", " + opt(G("mood"), pick.mood).v]);
     }
     L.push(["style", "[스타일] " + st.v]);
     L.push(["scene", "[장면] 2027년 겨울, 취업해서 일도 하고 세상도 누비는 미래의 나: " + (so.custom ? (txt.scene || "[장면 직접 쓰기]") : so.v) + ". 실제로 그곳에 간 것 같은 생생한 배경으로."]);
@@ -6654,7 +6664,7 @@ document.addEventListener("click", (e) => { const b = e.target.closest("#dansFil
     $("xmAtt").innerHTML = pick.mode === "photo" ? "📎 <b>내 사진 1장</b>을 첨부하고 보내요. 얼굴이 크고 밝게 나온 정면 사진일수록 잘 닮아요." : "📎 첨부할 사진은 없어요. 복사해서 붙여 넣기만 하면 돼요.";
     $("xmSafe").hidden = pick.mode !== "photo"; $("xmHowPhoto").hidden = pick.mode !== "photo";
   }
-  const KEYMAP = { color: "hair", glass: "hair", mood: "hair", santa: "outfit" };
+  const KEYMAP = { sex: "hair", color: "hair", glass: "hair", mood: "hair", santa: "outfit" };
   document.addEventListener("click", (e) => {
     const m = e.target.closest("[data-xmode]");
     if (m) { pick.mode = m.dataset.xmode; document.querySelectorAll("[data-xmode]").forEach((b) => { const on = b === m; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); }); lastKey = null; render(); return; }
@@ -6670,6 +6680,18 @@ document.addEventListener("click", (e) => { const b = e.target.closest("#dansFil
   document.addEventListener("input", (e) => {
     if (e.target.dataset && e.target.dataset.xt) { txt[e.target.dataset.xt] = e.target.value; lastKey = e.target.dataset.xt; out(); }
     else if (e.target.dataset && e.target.dataset.xl) { if (e.target.dataset.xl === "1") line1 = e.target.value; else { line2 = e.target.value; line2Touched = true; } lastKey = "place"; out(); }
+  });
+  const EX = [
+    { mode: "nophoto", sex: "f", style: "chibi2d", hair: "tied", color: "brown", glass: "round", mood: "smile", scene: "airport", outfit: "suit", santa: "yes", props: ["bag", "passport"], mood2: "snow", l2: 3 },
+    { mode: "nophoto", sex: "f", style: "figure", hair: "mid", color: "black", glass: "no", mood: "proud", scene: "paris", outfit: "coat", santa: "no", props: ["camera", "shop"], mood2: "snow", l2: 2 },
+    { mode: "nophoto", sex: "m", style: "anim3d", hair: "short", color: "black", glass: "square", mood: "calm", scene: "roof", outfit: "sweater", santa: "yes", props: ["card", "cocoa"], mood2: "snow", l2: 0 },
+  ];
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-xex]"); if (!b) return;
+    const x = EX[+b.dataset.xex]; Object.keys(x).forEach((k) => { if (k !== "l2") pick[k] = Array.isArray(x[k]) ? x[k].slice() : x[k]; });
+    l2i = x.l2; line2Touched = false; lastKey = null;
+    document.querySelectorAll("[data-xmode]").forEach((m) => { const on = m.dataset.xmode === "nophoto"; m.classList.toggle("on", on); m.setAttribute("aria-pressed", on); });
+    render(); document.querySelector(".xm-bench").scrollIntoView({ behavior: "smooth", block: "start" });
   });
   window.addEventListener("hashchange", () => { if (location.hash === "#xmas") { lastKey = null; render(); } });
   render(); setTimeout(render, 900);
