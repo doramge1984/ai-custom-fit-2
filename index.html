@@ -1056,6 +1056,8 @@ body:not(.teacher) .sgbtn{display:none}
 .bm-lt small{font-size:.62rem;font-weight:800}
 .bm-lt b{font-size:1.25rem;margin:2px 0}
 .bm-lt[hidden]{display:none}
+.bm-lt.rt{left:auto;right:-98px;padding:8px 26px 8px 0;clip-path:polygon(0 0,70% 0,100% 50%,70% 100%,0 100%)}
+.bm-lt.rt:hover{transform:translateX(3px)}
 .bm-lt.ok{background:#1F7A3A}
 .bm-flash{animation:bmflash 1.6s ease-out 2}
 @keyframes bmflash{0%{box-shadow:0 0 0 0 rgba(217,128,74,.75)}100%{box-shadow:0 0 0 18px rgba(217,128,74,0)}}
@@ -5887,6 +5889,8 @@ document.addEventListener('click',function(e){
       if (!box.getClientRects().length || card.classList.contains("collapsed")) { t.hidden = true; return; }
       t.hidden = false;
       const cr = card.getBoundingClientRect(), br = box.getBoundingClientRect();
+      const rt = wide && (br.left - cr.left) > cr.width * 0.35; /* 오른쪽 칸 프롬프트는 오른쪽 책갈피 */
+      t.classList.toggle("rt", rt);
       t.style.top = (br.top - cr.top + (wide ? 4 : -14)) + "px";
       t.style.left = wide ? "" : (br.left - cr.left + 12) + "px";
     });
