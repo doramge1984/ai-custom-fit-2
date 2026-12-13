@@ -1187,7 +1187,17 @@ body.notesmode #notesApp{display:grid;grid-template-columns:minmax(300px,34%) 1f
 .ovgrid .ov:has(.ovgift){border-top-color:#D9804A}
 </style>
 <style id="jq-css">
-.jq{margin:26px 0 22px;background:linear-gradient(160deg,#F4FBF6,#FFF8EC);border:2px solid #CFE6C6;border-radius:20px;padding:18px 20px}
+.jq{margin:26px 0 22px}
+.jq .ws-top .jq-score{margin-left:auto;margin-right:10px;font-size:.85rem;padding:2px 10px;background:#86BC25;color:#0B3D2E}
+.jq-slide .jq-q{box-shadow:none;margin:0;padding:6px 4px;background:transparent}
+.jq-slide .jq-scene{font-size:1.08rem}
+.jq-slide .jq-ask{font-size:1.12rem}
+.jq-slide .jq-o{font-size:1.02rem;padding:12px 14px}
+.jq-end{text-align:center;padding:10px}
+.jq-big{font-size:3rem}
+.jq-end h3{font-size:1.5rem;color:#0B3D2E;margin:6px 0 10px}
+.jq-end p{line-height:1.7}
+.jq-how{text-align:center;margin:8px 0 4px}
 .jq-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .jq-tt{font-size:1.2rem;font-weight:900;color:#0B3D2E}.jq-tt small{font-size:.8rem;color:#7a5a00;background:#FFF1C9;border-radius:999px;padding:2px 9px;margin-left:6px}
 .jq-score{font-weight:900;color:#fff;background:#0B3D2E;border-radius:999px;padding:4px 12px}
@@ -1579,31 +1589,40 @@ body.notesmode #notesApp{display:grid;grid-template-columns:minmax(300px,34%) 1f
       </div>
       <div class="ws-nav"><button type="button" class="ws-btn" data-wsnav="-1" aria-label="이전">◀</button><div class="ws-dots"></div><button type="button" class="ws-btn" data-wsnav="1" aria-label="다음">▶</button></div>
     </div>
-    <div class="jq" id="jquiz">
-      <div class="jq-top"><span class="jq-tt">🎯 직무 맞히기 퀴즈</span><span class="jq-score">0 / 3</span></div>
-      <p class="jq-how">하루 일과를 읽고 보기를 눌러요. 줌에서는 <b>채팅에 번호(1~4)만</b> 쳐도 돼요.</p>
-      <div class="jq-q" data-ans="1">
+    <div class="wslides jq" id="jquiz" data-wslides>
+      <div class="ws-top"><span>🎯 직무 맞히기 퀴즈</span><span class="jq-score">0 / 3</span><span class="ws-count"></span></div>
+      <div class="ws-stage">
+        <section class="ws-slide jq-slide">
+          <div class="jq-q" data-ans="1">
         <div class="jq-ctx">🏦 Q1 · 밀성제일고 선배 · BNK경남은행</div>
         <p class="jq-scene">오전엔 창구에서 적금·대출을 상담하고, 오후엔 <b>'이 손님에게 맞을 상품'</b> 목록을 보고 손님에게 전화를 돌려요. 이번 달 목표 건수도 있어요.</p>
         <p class="jq-ask">이 선배의 직무에 가장 가까운 것은?</p>
         <div class="jq-opts"><button type="button" class="jq-o" data-i="0"><span>1</span>고객관리(CS)</button><button type="button" class="jq-o" data-i="1"><span>2</span>금융 영업·상담</button><button type="button" class="jq-o" data-i="2"><span>3</span>마케팅</button><button type="button" class="jq-o" data-i="3"><span>4</span>회계</button></div>
         <p class="jq-why">손님 <b>한 명 한 명에게 맞는 상품을 권하고 목표 건수</b>가 있으면 영업이에요. 고객관리는 문의·불만을 해결하는 일이 중심이고, 마케팅은 여러 사람에게 알릴 홍보를 기획해요.</p>
       </div>
-      <div class="jq-q" data-ans="2">
-        <div class="jq-ctx">🚢 Q2 · 국제통상 · 수출 회사 신입</div>
-        <p class="jq-scene">이 회사 무역 사무 담당자의 할 일 목록을 봤어요. 그런데 <b>하나는 다른 직무</b>의 일이 섞여 있대요.</p>
-        <p class="jq-ask">무역 사무(수출입 실무)의 일이 <b>아닌</b> 것은?</p>
-        <div class="jq-opts"><button type="button" class="jq-o" data-i="0"><span>1</span>인보이스·선하증권 서류 만들기</button><button type="button" class="jq-o" data-i="1"><span>2</span>신용장 서류를 은행에 내기</button><button type="button" class="jq-o" data-i="2"><span>3</span>해외 바이어와 영어로 가격 협상하기</button><button type="button" class="jq-o" data-i="3"><span>4</span>통관·선적 일정 확인하기</button></div>
-        <p class="jq-why">가격을 협상해서 계약을 따오는 건 <b>해외 영업</b>이에요. 무역 사무는 계약 <b>뒤에</b> 물건과 돈이 제대로 오가도록 서류와 일정을 챙겨요. 작은 회사에서는 한 사람이 둘 다 하기도 해요.</p>
+        </section>
+        <section class="ws-slide jq-slide">
+          <div class="jq-q" data-ans="1">
+            <div class="jq-ctx">🚢 Q2 · 국제통상 · 수출 회사 신입</div>
+            <p class="jq-scene">수출할 물건의 <b>서류를 만들고</b>, 배에 실리는 <b>날짜를 확인</b>하고, 해외에서 <b>돈이 들어왔는지</b> 은행에 확인해요. 바이어를 만나 가격을 정하는 건 다른 팀이 해요.</p>
+            <p class="jq-ask">이 사람의 직무는?</p>
+            <div class="jq-opts"><button type="button" class="jq-o" data-i="0"><span>1</span>해외 영업</button><button type="button" class="jq-o" data-i="1"><span>2</span>무역 사무 (수출입 관리)</button><button type="button" class="jq-o" data-i="2"><span>3</span>물류 운송</button><button type="button" class="jq-o" data-i="3"><span>4</span>회계</button></div>
+            <p class="jq-why">계약 <b>뒤에</b> 물건과 돈이 제대로 오가도록 <b>서류·날짜·대금</b>을 챙기면 무역 사무예요. 바이어와 가격을 정하고 계약을 따오면 <b>해외 영업</b>, 물건을 직접 옮기면 물류 운송이에요. 작은 회사에서는 한 사람이 둘 다 하기도 해요.</p>
       </div>
-      <div class="jq-q" data-ans="2">
+        </section>
+        <section class="ws-slide jq-slide">
+          <div class="jq-q" data-ans="2">
         <div class="jq-ctx">⚙️ Q3 · 마이스터고 선배 · 반도체 공장</div>
         <p class="jq-scene">새벽에 장비 알람이 울리면 달려가 원인을 찾고 부품을 갈아요. 불량률 그래프도 보지만, <b>'불량 기준'을 정하거나 생산 계획을 짜지는 않아요.</b></p>
         <p class="jq-ask">이 선배의 직무는?</p>
         <div class="jq-opts"><button type="button" class="jq-o" data-i="0"><span>1</span>품질관리</button><button type="button" class="jq-o" data-i="1"><span>2</span>생산관리</button><button type="button" class="jq-o" data-i="2"><span>3</span>설비 유지·보수</button><button type="button" class="jq-o" data-i="3"><span>4</span>공정 개발</button></div>
         <p class="jq-why">멈춘 <b>장비를 고치고 다시 돌아가게</b> 하는 게 핵심이라 설비 유지·보수예요. 불량 기준을 정하면 품질관리, 생산 계획을 짜면 생산관리, 새 공정을 만들면 공정 개발이에요.</p>
       </div>
-      <p class="teacher-only jq-t"><button type="button" class="chip" id="jqAll">👩‍🏫 정답 모두 보기</button> <button type="button" class="chip" id="jqReset">↺ 처음부터</button></p>
+        </section>
+        <section class="ws-slide jq-slide"><div class="jq-end"><div class="jq-big">🎯</div><h3>내 점수는 <span class="jq-score2">0 / 3</span></h3><p>직무는 <b>'무엇을 책임지는가'</b>로 갈라져요.<br>손님에게 상품 권하기 → 영업 · 계약 뒤 서류 챙기기 → 무역 사무 · 멈춘 장비 고치기 → 설비 유지·보수</p><p class="teacher-only jq-t"><button type="button" class="chip" id="jqAll">👩‍🏫 정답 모두 보기</button> <button type="button" class="chip" id="jqReset">↺ 처음부터</button></p></div></section>
+      </div>
+      <div class="ws-nav"><button type="button" class="ws-btn" data-wsnav="-1" aria-label="이전">◀</button><div class="ws-dots"></div><button type="button" class="ws-btn" data-wsnav="1" aria-label="다음">▶</button></div>
+      <p class="jq-how">보기를 눌러요. 줌에서는 <b>채팅에 번호(1~4)만</b> 쳐도 돼요.</p>
     </div>
   </div>
 </article>
@@ -4848,10 +4867,10 @@ window.TALK = [
   next: "이제 퀴즈! 하루 일과만 보고 직무를 맞혀 볼게요." },
 { sec: "PART 1", deck: "1단계 · 🎯 직무 맞히기 퀴즈", kind: "act", title: "🎯 직무 맞히기 퀴즈 (3문제)",
   q: "하루 일과를 읽고, 이 사람의 직무를 채팅에 번호로 쳐 볼까요? (1~4)",
-  a: "Q1 ② 금융 영업·상담 · Q2 ③ 바이어와 가격 협상(해외 영업의 일) · Q3 ③ 설비 유지·보수",
+  a: "Q1 ② 금융 영업·상담 · Q2 ② 무역 사무(수출입 관리) · Q3 ③ 설비 유지·보수",
   say: "보기가 다 그럴듯하죠? 직무는 **'무엇을 책임지는가'**로 갈라져요.\n손님 한 명씩 상품을 권하고 목표가 있으면 영업, 계약 뒤 서류·일정을 챙기면 무역 사무, 멈춘 장비를 고치면 설비 유지·보수예요.",
   do: ["문제를 읽고 채팅에 번호만 쳐요", "선생님이 답을 열면 해설을 같이 읽어요"],
-  tip: ["선생님 모드의 **👩‍🏫 정답 모두 보기**로 한 번에 열 수 있어요. **↺ 처음부터**로 다시 풀 수 있어요.", "Q2는 '아닌 것' 고르기예요. 문제를 끝까지 읽게 해요."],
+  tip: ["선생님 모드의 **👩‍🏫 정답 모두 보기**로 한 번에 열 수 있어요. **↺ 처음부터**로 다시 풀 수 있어요.", "Q2는 '가격은 다른 팀이 정한다'는 마지막 문장이 힌트예요."],
   next: "직무는 하는 일로 갈라진다는 걸 봤어요. 그럼 우리 학과에는 어떤 직무가 있을까요? 2단계로 가요." },
 { sec: "PART 1", deck: "2단계 · 우리 학과 직무 지도", kind: "act", title: "우리 학과 직무 지도 살펴보기", img: "img/talk_j2_map.jpg",
   where: "PART 1 탭 → 초록 줄의 2번 버튼 (또는 아래 '따라 하기'의 ② 우리 학과 직무 지도 살펴보기)",
@@ -5820,7 +5839,7 @@ document.addEventListener('click',function(e){
   const ch = ("BroadcastChannel" in window) ? new BroadcastChannel("ja-notes-2") : null;
   /* 대본 장면 ↔ 교안 위치 연결 */
   const DECK = {
-    "▶ 시작 전에 · 꿈 대신 점을 잇다": ["jikmu", 0], "1단계 · ▶ 직무가 뭐예요? (PPT)": ["jikmu", 1], "1단계 · 🧩 직무 더 알아보기": ["jikmu", 2], "3단계 · 🛠 작업대 사용법": ["jikmu", 3],
+    "▶ 시작 전에 · 꿈 대신 점을 잇다": ["jikmu", 0], "1단계 · ▶ 직무가 뭐예요? (PPT)": ["jikmu", 1], "1단계 · 🧩 직무 더 알아보기": ["jikmu", 2], "3단계 · 🛠 작업대 사용법": ["jikmu", 4],
     "▶ 시작 전에 · 자격증은 방향": ["cert", 0], "📚 자격증 기초 · 종류와 사다리": ["cert", 1], "1단계 · 📌 왜 AI 표와 달랐을까요?": ["cert", 2],
     "▶ 시작 전에 · 사소한 경험이 무기": ["essay2", 0], "1단계 · 📐 X-Y-Z 공식": ["essay2", 1], "1+ · 🤔 왜 쓰나요?": ["essay2", 2], "2단계 · 📑 실제 회사 양식": ["essay2", 3],
     "4단계 · 🎤 AI 인터뷰 흐름": ["essay2", 4], "6단계 · 🎤 면접 들어가기 전에": ["essay2", 6], "🎓 오늘의 마무리": ["essay2", 7], "🎬 오늘을 마치며": ["essay2", 8],
@@ -5859,7 +5878,7 @@ document.addEventListener('click',function(e){
       const v = document.querySelector(".view:not([hidden])"); const view = v ? v.dataset.view : "home";
       let deck = v && [...v.querySelectorAll("[data-wslides]")].find((d) => d.classList.contains("ws-full"));
       if (!deck && v) { let best = 0; v.querySelectorAll("[data-wslides]").forEach((d) => { if (!vis(d)) return; const r = d.getBoundingClientRect(); const seen = Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, 0)) / Math.min(r.height, innerHeight); if (seen >= 0.4 && seen > best) { best = seen; deck = d; } }); }
-      if (deck) { const dk = decksOf(view).indexOf(deck); return { view, deckIdx: dk, slide: deck._wsIdx ? deck._wsIdx() : 0 }; }
+      if (deck) { const dk = decksOf(view).indexOf(deck), dc = deck.closest(".stepcard"); return { view, deckIdx: dk, slide: deck._wsIdx ? deck._wsIdx() : 0, card: dc ? dc.id : null }; }
       let card = null; if (v) v.querySelectorAll(".stepcard").forEach((c) => { if (vis(c) && c.getBoundingClientRect().top < innerHeight * 0.45) card = c; });
       return { view, card: card ? card.id : null };
     };
@@ -5937,7 +5956,7 @@ document.addEventListener('click',function(e){
   };
   const pick = (f) => {
     let cand = [];
-    if (f.deckIdx != null && f.deckIdx >= 0) { const d = decksOf(f.view)[f.deckIdx]; cand = M.filter((m) => m.deck === d && m.slide === f.slide); if (!cand.length) cand = M.filter((m) => m.deck === d); }
+    if (f.deckIdx != null && f.deckIdx >= 0) { const d = decksOf(f.view)[f.deckIdx]; cand = M.filter((m) => m.deck === d && m.slide === f.slide); if (!cand.length) cand = M.filter((m) => m.deck === d);  if (!cand.length && f.card) cand = M.filter((m) => m.card === f.card && !m.deck); }
     else if (f.card) cand = M.filter((m) => m.card === f.card && !m.deck);
     else cand = M.filter((m) => m.view === f.view && !m.card && !m.deck);
     if (!cand.length && f.card) cand = M.filter((m) => m.card === f.card);
@@ -5978,12 +5997,12 @@ document.addEventListener('click',function(e){
     const a = +q.dataset.ans, os = q.querySelectorAll(".jq-o");
     os[a].classList.add("right"); if (pick != null && pick !== a) os[pick].classList.add("wrong");
     if (pick === a) score++;
-    q.classList.add("done"); sc.textContent = `${score} / ${qs.length}`;
+    q.classList.add("done"); sc.textContent = `${score} / ${qs.length}`; box.querySelectorAll(".jq-score2").forEach((x) => { x.textContent = sc.textContent; });
   };
   box.addEventListener("click", (e) => {
     const o = e.target.closest(".jq-o"); if (o) done(o.closest(".jq-q"), +o.dataset.i);
     if (e.target.id === "jqAll") qs.forEach((q) => done(q, null));
-    if (e.target.id === "jqReset") { score = 0; sc.textContent = `0 / ${qs.length}`; qs.forEach((q) => { q.classList.remove("done"); q.querySelectorAll(".jq-o").forEach((x) => x.classList.remove("right", "wrong")); }); }
+    if (e.target.id === "jqReset") { score = 0; sc.textContent = `0 / ${qs.length}`; box.querySelectorAll(".jq-score2").forEach((x) => { x.textContent = sc.textContent; }); if (box._wsGo) box._wsGo(0); qs.forEach((q) => { q.classList.remove("done"); q.querySelectorAll(".jq-o").forEach((x) => x.classList.remove("right", "wrong")); }); }
   });
 })();
 </script>
