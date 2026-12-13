@@ -1566,11 +1566,21 @@ body.notesmode #notesApp{display:grid;grid-template-columns:minmax(300px,34%) 1f
           </div>
           <p class="ws-take">👉 한 사람이 직무 하나만 맡기도 하고, <b>여러 직무를 함께</b> 맡기도 해요</p>
         </section>
+        <section class="ws-slide">
+          <h3 class="ws-title"><span class="ws-no">05</span><span>실제 공고에서는? <em>직무 4개</em></span></h3>
+          <div class="ws-tree">
+            <div class="ws-root">🏛 (재)예술경영지원센터 · <b>경영지원팀</b> 채용</div>
+            <div class="ws-lines"></div>
+            <div class="ws-leaves ws-desc"><span>예산<small>돈 쓸 계획 세우기</small></span><span>회계·감사<small>돈의 기록 정리·점검</small></span><span>세무<small>세금 신고·납부</small></span><span>사무행정<small>문서·자료 관리</small></span></div>
+            <p class="note" style="text-align:center;margin:.6rem 0 0">공고에 붙은 직무기술서의 NCS 세분류 · <a href="https://www.gokams.or.kr/DATA/GO/NCS%20%EC%A7%81%EB%AC%B4%EA%B8%B0%EC%88%A0%EC%84%9C_%EC%A0%95%EA%B7%9C%EC%A7%81_6%EA%B8%89_%EA%B2%BD%EC%98%81%EC%A7%80%EC%9B%90%ED%8C%80.pdf" target="_blank" rel="noopener">직무기술서 원문 ↗</a></p>
+          </div>
+          <p class="ws-take">👉 공고를 열면 <b>직무기술서</b>부터 봐요. 여기 적힌 직무가 <b>내가 하게 될 일</b>이에요</p>
+        </section>
       </div>
       <div class="ws-nav"><button type="button" class="ws-btn" data-wsnav="-1" aria-label="이전">◀</button><div class="ws-dots"></div><button type="button" class="ws-btn" data-wsnav="1" aria-label="다음">▶</button></div>
     </div>
     <div class="jq" id="jquiz">
-      <div class="jq-top"><span class="jq-tt">🎯 직무 맞히기 퀴즈 <small>3문제 · 조금 어려워요</small></span><span class="jq-score">0 / 3</span></div>
+      <div class="jq-top"><span class="jq-tt">🎯 직무 맞히기 퀴즈</span><span class="jq-score">0 / 3</span></div>
       <p class="jq-how">하루 일과를 읽고 보기를 눌러요. 줌에서는 <b>채팅에 번호(1~4)만</b> 쳐도 돼요.</p>
       <div class="jq-q" data-ans="1">
         <div class="jq-ctx">🏦 Q1 · 밀성제일고 선배 · BNK경남은행</div>
@@ -4814,21 +4824,27 @@ window.TALK = [
   say: "직무를 고를 때는 이 세 가지만 스스로 물어보면 돼요.\n① **누구와** 일할 때 편한가? 사람·손님 / 기계·물건 / 서류·숫자\n② **언제** 시간 가는 줄 몰랐나? 실습, 알바, 동아리 때를 떠올려 봐요.\n③ **어디서** 일하고 싶은가? 현장 / 주방·공장 / 사무실\n지금 답이 바로 안 떠올라도 괜찮아요.",
   q: "여러분은 사람을 만날 때, 기계를 만질 때, 서류를 정리할 때 중 언제가 제일 편해요? 채팅으로 하나만!",
   next: "이 세 가지 질문은 오늘 AI가 대신 물어봐 줄 거예요. 그 전에 PPT 아래 '직무 더 알아보기'로 직무를 조금만 더 알아볼게요." },
-{ sec: "PART 1", deck: "1단계 · 🧩 직무 더 알아보기", no: "1/4", img: "img/talk_jm_1.jpg", kind: "slide", title: "⏩ 같은 직무, 다른 회사",
+{ sec: "PART 1", deck: "1단계 · 🧩 직무 더 알아보기", no: "1/5", img: "img/talk_jm_1.jpg", kind: "slide", title: "⏩ 같은 직무, 다른 회사",
   q: "'인사 담당자'는 어느 회사에 가도 똑같은 일을 할까요?",
   a: "**아니요!** 회사마다 뽑는 사람이 달라서, 하는 일도 달라져요.",
   say: "유통 회사와 인터넷 회사에 똑같이 '인사 담당자'가 있어도, 뽑는 사람이 다르니 하는 일도 달라요.\n그래서 **직무 이름이 같아도 회사마다 한 번 더 확인**해야 해요.",
   next: "직무는 여기서 끝이 아니에요. 하나의 직무가 또 나뉘기도 해요." },
-{ sec: "PART 1", deck: "1단계 · 🧩 직무 더 알아보기", no: "2/4", img: "img/talk_jm_2.jpg", kind: "slide", title: "⏩ 한 직무 안에도 하는 일이 여러 개",
+{ sec: "PART 1", deck: "1단계 · 🧩 직무 더 알아보기", no: "2/5", img: "img/talk_jm_2.jpg", kind: "slide", title: "⏩ 한 직무 안에도 하는 일이 여러 개",
   say: "'인사'는 NCS에 있는 직무 이름이에요. 그런데 그 안에는 **사람을 뽑는 일, 평가하는 일, 교육하는 일**처럼 하는 일이 여러 가지 들어 있어요.\n회사마다 이 중 **어떤 일을 맡기는지**가 달라요. 그래서 직무 이름을 확인한 다음, 공고의 **'담당 업무'**에서 내가 실제로 할 일을 봐요.",
   next: "그럼 공고는 어디서 찾고, 어떻게 읽으면 될까요?" },
-{ sec: "PART 1", deck: "1단계 · 🧩 직무 더 알아보기", no: "3/4", img: "img/talk_jm_3.jpg", kind: "slide", title: "⏩ 공고를 찾을 때, 공고를 읽을 때",
+{ sec: "PART 1", deck: "1단계 · 🧩 직무 더 알아보기", no: "3/5", img: "img/talk_jm_3.jpg", kind: "slide", title: "⏩ 공고를 찾을 때, 공고를 읽을 때",
   say: "🔍 **공고를 찾을 때**는 사람인·잡코리아·고용24에서 사이트가 만든 **메뉴**를 눌러 찾아요. 메뉴 이름은 사이트마다 조금씩 달라요.\n📖 **공공기관 공고를 열어 보면** 직무기술서에 **오늘 본 직무 지도 이름**(회계·감사, 사무행정 같은 NCS 직무 이름)이 적혀 있어요.\n그러니까 **찾을 때는 메뉴, 읽을 때는 직무 이름**만 기억하면 돼요.",
   next: "공공기관 공고 하나를 같이 볼게요. 경영지원 신입 한 명을 뽑는데, 직무는 몇 개일까요?" },
-{ sec: "PART 1", deck: "1단계 · 🧩 직무 더 알아보기", no: "4/4", kind: "slide", title: "⏩ 한 자리 = 직무 여러 개",
+{ sec: "PART 1", deck: "1단계 · 🧩 직무 더 알아보기", no: "4/5", kind: "slide", title: "⏩ 한 자리 = 직무 여러 개",
   q: "어느 공공기관이 경영지원 신입 한 명을 뽑아요. 직무기술서에 적힌 NCS 직무는 몇 개일까요?",
   a: "**3개!** 총무, 회계·감사, 사무행정",
   say: "한 사람이 **직무 하나만** 맡기도 하고, 이렇게 **여러 직무를 함께** 맡기도 해요.\n그래서 공고를 볼 때 직무가 몇 개 적혀 있는지도 꼭 봐요.",
+  next: "진짜 공고에서도 그럴까요? 실제 직무기술서를 볼게요." },
+{ sec: "PART 1", deck: "1단계 · 🧩 직무 더 알아보기", no: "5/5", kind: "slide", title: "실제 공고에서는? 직무 4개",
+  q: "실제 공공기관 경영지원팀 공고예요. 직무기술서에 직무가 몇 개 적혀 있을까요?",
+  a: "**4개!** 예산, 회계·감사, 세무, 사무행정",
+  say: "(재)예술경영지원센터 경영지원팀 공고의 **직무기술서**예요. 한 자리에 직무가 4개 적혀 있어요.\n공기업·공공기관 공고에는 이렇게 **직무기술서**가 붙어 있어요. 여기 적힌 직무가 들어가서 **실제로 하게 될 일**이에요.",
+  tip: "원문 링크는 슬라이드 아래 '직무기술서 원문 ↗'에 있어요. 6급 정규직 공고라 고등학생 대상 공고는 아니에요. '공고는 이렇게 생겼다'를 보여 주는 용도예요.",
   next: "이제 퀴즈! 하루 일과만 보고 직무를 맞혀 볼게요." },
 { sec: "PART 1", deck: "1단계 · 🎯 직무 맞히기 퀴즈", kind: "act", title: "🎯 직무 맞히기 퀴즈 (3문제)",
   q: "하루 일과를 읽고, 이 사람의 직무를 채팅에 번호로 쳐 볼까요? (1~4)",
