@@ -5604,16 +5604,16 @@ document.addEventListener('click',function(e){
           const box = hd.parentElement; if (box.classList.contains("bm-pbox")) return;
           if (!hd.querySelector("button.copy")) return;
           box.classList.add("bm-pbox");
-          const lt = document.createElement("button"); lt.type = "button"; lt.className = "bm-lt"; lt.title = "프롬프트 칸의 [복사] 버튼을 눌러 복사해요";
+          const lt = document.createElement("button"); lt.type = "button"; lt.className = "bm-lt"; lt.title = "단계·프롬프트 목록 열기";
           lt.innerHTML = `<small>${P.pre}-${n}</small><b>✍️</b><small>프롬프트</small>`;
-          lt.addEventListener("click", (e) => { e.stopPropagation(); const cb = hd.querySelector("button.copy"); box.scrollIntoView({ behavior: "smooth", block: "center" }); if (cb) { cb.classList.remove("bm-flash"); void cb.offsetWidth; cb.classList.add("bm-flash"); setTimeout(() => cb.classList.remove("bm-flash"), 3400); } });
+          lt.addEventListener("click", (e) => { e.stopPropagation(); openPop(P, c, lt); });
           lt._box = box; c.appendChild(lt);
         });
         if (c.querySelector(".bm-pbox")) {
           const o = document.createElement("button");
           o.type = "button"; o.className = "bm-ptab"; o.title = "프롬프트 복사하는 곳으로";
-          o.innerHTML = `<b>✍️</b><small>복사</small>`;
-          o.addEventListener("click", (e) => { e.stopPropagation(); const ps = promptsOf(c); if (ps.length > 1) openPop(P, c, o, true); else if (ps.length) goP(c, ps[0]); });
+          o.innerHTML = `<b>✍️</b><small>프롬프트</small>`;
+          o.addEventListener("click", (e) => { e.stopPropagation(); openPop(P, c, o); });
           wrap.appendChild(o);
         }
       }
@@ -5665,7 +5665,7 @@ document.addEventListener('click',function(e){
   };
   const pitem = (c, box) => {
     const b = document.createElement("button"); b.type = "button"; b.className = "bm-item bm-pi";
-    b.innerHTML = `<span class="bm-c">✍️ 복사</span><span class="bm-t"></span>`;
+    b.innerHTML = `<span class="bm-c">✍️ 프롬프트</span><span class="bm-t"></span>`;
     b.querySelector(".bm-t").textContent = pname(box);
     b.addEventListener("click", () => goP(c, box)); return b;
   };
