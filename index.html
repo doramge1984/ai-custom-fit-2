@@ -1265,6 +1265,25 @@ details.tpdet{margin-bottom:3em!important}
 .wz-prompt.open pre{max-height:none;-webkit-mask-image:none;mask-image:none}
 .wz-more{display:block;width:100%;border:0;background:none;color:#1F7A3A;font-family:inherit;font-weight:800;font-size:.85rem;padding:6px 0 10px;cursor:pointer}
 </style>
+<style id="cw-css">
+.cw-form{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:12px 0 6px}
+.cw-form label{display:flex;flex-direction:column;gap:4px;font-weight:800;font-size:.85rem;color:#0B3D2E}
+.cw-form input{font-family:inherit;font-size:1rem;font-weight:700;padding:9px 12px;border:2px solid #cfe0d4;border-radius:10px;min-width:9em}
+.cw-form .cw-in input{min-width:16em}
+.cw-form input.need{border-color:#E24B4B;animation:jqshake .35s}
+#cwMsg{font-weight:800;color:#1F7A3A}
+.cw-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 8px;font-weight:800;color:#0B3D2E}
+.cw-live{font-size:.78rem;border-radius:999px;padding:3px 10px;background:#eee;color:#555}.cw-live.ok{background:#E8F7EC;color:#1F7A3A}.cw-live.off{background:#FFF1F0;color:#b3261e}
+.cw-bar .teacher-only{margin-left:auto}
+.cw-board{min-height:180px;border-radius:16px;background:#F4EFE6 repeating-linear-gradient(0deg,transparent 0 31px,#ece4d6 31px 32px);padding:16px;display:flex;flex-wrap:wrap;gap:14px;align-content:flex-start}
+.cw-note{position:relative;width:150px;min-height:92px;padding:12px 12px 22px;font-weight:800;font-size:.98rem;line-height:1.35;color:#2b2b2b;box-shadow:0 6px 12px rgba(0,0,0,.12);animation:cwpop .35s ease-out}
+.cw-note small{position:absolute;left:12px;bottom:6px;font-size:.72rem;font-weight:700;opacity:.65}
+.cw-note .cw-x{position:absolute;right:4px;top:2px;border:0;background:none;cursor:pointer;font-size:.8rem;opacity:.55}
+@keyframes cwpop{from{transform:scale(.6) rotate(0);opacity:0}}
+.cw-board.cloud{justify-content:center;align-items:center;align-content:center;gap:6px 18px;background:#fff;min-height:260px}
+.cw-word{font-weight:900;line-height:1.1;transition:font-size .4s}
+.cw-empty{color:#7a6a50;font-weight:700;margin:auto}
+</style>
 </head>
 <body>
 <script>
@@ -2004,15 +2023,17 @@ details.tpdet{margin-bottom:3em!important}
 </div></section>
 
 <section class="block" id="cWarm"><div class="wrap">
-    <div class="slidobox">
+    <div class="slidobox cwall">
       <h4>☁️ 먼저 해 봐요: 우리 반 자격증 워드클라우드</h4>
-      <p>내가 <b>가지고 있거나 준비하고 있는 자격증</b>을 모두 적으면, 선생님 화면에 <b>워드클라우드</b>로 시각화돼요. 많이 나온 자격증일수록 글자가 커져요. 우리 반이 어떤 자격증에 관심 있는지 한눈에 봐요.</p>
-      <ol>
-        <li>아래 <b>☁️ 슬라이도 열기</b>를 눌러요. 로그인은 필요 없어요. (버튼이 안 되면 slido.com에서 코드 <span class="slidocode"># 3372776</span>을 넣어요)</li>
-        <li>자격증 이름을 <b>정식 이름으로, 하나씩</b> 적어요. 여러 개면 하나 적고 또 적어요. 예: 컴활 2급 ❌ → <b>컴퓨터활용능력 2급</b> ⭕</li>
-      </ol>
-      <p><a class="linkbtn" href="https://app.sli.do/event/xf6T3KSRhmmsRHVv9tTpAK" target="_blank" rel="noopener">☁️ 슬라이도 열기 ↗</a></p>
-      <p class="teacher-only"><a class="linkbtn" href="https://admin.sli.do/event/xf6T3KSRhmmsRHVv9tTpAK/polls" target="_blank" rel="noopener">👩‍🏫 선생님 화면: 슬라이도 관리 열기 (선생님만) ↗</a></p>
+      <p>내가 <b>가지고 있거나 준비하고 있는 자격증</b>을 하나씩 적어서 붙여요. 우리 반 친구들 것이 <b>포스트잇</b>처럼 모이고, 선생님이 <b>워드클라우드</b>로 바꾸면 많이 나온 자격증일수록 글자가 커져요.</p>
+      <div class="cw-form">
+        <label>🙋 닉네임 <input id="cwNick" maxlength="12" placeholder="퀴즈 때 쓴 별명"></label>
+        <label class="cw-in">자격증 <input id="cwText" maxlength="30" placeholder="예: 컴퓨터활용능력 2급"></label>
+        <button type="button" class="nextbtn" id="cwAdd">📌 붙이기</button>
+      </div>
+      <p class="note">정식 이름으로 <b>하나씩</b> 적어요. 여러 개면 하나 붙이고 또 붙여요. 자격증이 없으면 <b>따 보고 싶은 자격증</b>을 적어도 돼요. <span id="cwMsg"></span></p>
+      <div class="cw-bar"><span id="cwCount">📌 0장</span><span class="cw-live" id="cwLive">⏳ 연결 중</span><span class="teacher-only"><button type="button" class="chip" id="cwMode">☁️ 워드클라우드로 바꾸기</button></span></div>
+      <div class="cw-board" id="cwBoard"></div>
     </div>
 </div></section>
 <section class="block pp-block"><div class="wrap">
@@ -5001,15 +5022,14 @@ window.TALK = [
 { sec: "PART 2", deck: "들어가며", kind: "talk", title: "🎁 PART 2가 끝나면 이게 생겨요", img: "img/talk_goal2.jpg",
   where: "PART 2 탭 → 맨 위 제목 바로 아래 '🎁 GOAL' 상자",
   say: "PART 2가 끝나면 이 세 가지가 생겨요.\n🗺 **내 직무 자격증 지도**: 꼭 필요한 자격증을 **큐넷에서 직접 확인한** 표\n🌐 **내 취업 준비 웹사이트**: 그 내용을 이렇게 **한 장짜리 웹사이트**로\n📰 **공고 ○△× 비교**: 채용 공고와 내 준비를 비교한 표",
-  next: "본격적으로 시작하기 전에, 우리 반이 어떤 자격증을 갖고 있는지 먼저 모아 볼게요. 화면 위쪽 '☁️ 슬라이도 열기'를 눌러 주세요!" },
+  next: "본격적으로 시작하기 전에, 우리 반이 어떤 자격증을 갖고 있는지 먼저 모아 볼게요. 맨 위 '☁️ 먼저 해 봐요'에 자격증을 하나씩 붙여 주세요!" },
 
-{ sec: "PART 2", deck: "들어가며", kind: "act", title: "☁️ 우리 반 자격증 워드클라우드", img: "img/talk_slido.jpg",
-  where: "PART 2 탭 → 맨 위 제목 바로 아래 '☁️ 먼저 해 봐요' 상자 (PPT보다 먼저)",
-  do: ["**☁️ 슬라이도 열기**를 눌러요. 로그인은 필요 없어요. (안 되면 slido.com에서 코드 **#3372776**)", "가지고 있거나 준비 중인 자격증을 **정식 이름으로 하나씩** 적어요. 예: 컴활 2급 ❌ → 컴퓨터활용능력 2급 ⭕", "다 적었으면 채팅에 '완료'!"],
-  say: "선생님은 **'선생님 화면: 슬라이도 관리 열기'**로 워드클라우드를 띄워 화면 공유해요. 1~2분 기다렸다가 같이 봐요.\n\"우와, 우리 반은 ○○ 자격증이 제일 크네요! 이렇게 다들 여러 개를 준비하고 있어요.\"",
-  tip: ["로그인 화면이 뜨면 → 그냥 닫고 slido.com에 코드 입력", "자격증이 없는 학생 → '따 보고 싶은 자격증'을 적어도 돼요", "줄임말로 적은 게 보이면 → 정식 이름을 짚어 주며 바로 연결: '자격증은 이름이 한 글자만 달라도 다른 자격증이에요'"],
-  next: "이렇게 많이 준비하고 있는데요, 그럼 질문! 자격증은 많이 따면 무조건 유리할까요?" },
-
+{ sec: "PART 2", deck: "들어가며", kind: "act", title: "☁️ 우리 반 자격증 워드클라우드",
+  where: "PART 2 탭 → 맨 위 '☁️ 먼저 해 봐요' 상자",
+  do: ["닉네임을 적고, 가지고 있거나 준비 중인 자격증을 **하나씩** 적어 **📌 붙이기**", "여러 개면 하나 붙이고 또 붙여요. 없으면 따 보고 싶은 자격증도 OK"],
+  say: "여러분 화면에 붙인 게 선생님 화면에 **포스트잇**으로 모여요. 1~2분 기다렸다가 **☁️ 워드클라우드로 바꾸기**를 눌러요.\n\"우와, 우리 반은 ○○ 자격증이 제일 크네요! 다들 여러 개를 준비하고 있어요.\"",
+  tip: ["줄임말(컴활 2급, 정처기, 전회 2급 등)은 자동으로 정식 이름으로 바뀌어 모여요", "장난 글은 선생님 화면에서 포스트잇의 🙈를 누르면 가려져요", "포스트잇은 날짜별로 따로 모여요(12/14, 12/15 섞이지 않아요)"],
+  next: "자격증은 많을수록 좋을까요? 아니면 방향이 중요할까요? PPT로 같이 볼게요." },
 { sec: "PART 2", deck: "▶ 시작 전에 · 자격증은 방향", no: "1/8", img: "img/ppt5_1.jpg", title: "자격증, 많이 따면 무조건 유리할까요?",
   say: "⭕ 누른 사람이 꽤 있네요. 자격증 많으면 좋아 보이죠. 컴활, 한국사, 토익, 정보처리… 그런데 회사는 정말 개수를 셀까요? 진짜 채용 기준을 한번 볼게요.",
   next: "퀴즈! 공기업이나 공무원 시험에서 자격증 10개를 따 오면, 점수로 쳐 주는 건 몇 개일까요? 숫자로 채팅!" },
@@ -6170,6 +6190,71 @@ document.addEventListener('click',function(e){
   $("wzMore").addEventListener("click", () => { const p = $("wzPrompt"); const o = p.classList.toggle("open"); $("wzMore").textContent = o ? "▲ 접기" : "▼ 프롬프트 전체 보기"; });
   JA.promptHooks.push(wiz);
   wiz();
+})();
+</script>
+<script id="cw-js">
+/* ☁️ 우리 반 자격증 포스트잇 → 워드클라우드 (파이어베이스) */
+(() => {
+  const board = document.getElementById("cwBoard"); if (!board) return;
+  const DB = "https://ai-custom-fit-quiz-default-rtdb.asia-southeast1.firebasedatabase.app";
+  const d = new Date(), room = "r" + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
+  const $ = (id) => document.getElementById(id), nick = $("cwNick"), text = $("cwText"), live = $("cwLive");
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const T = () => document.body.classList.contains("teacher");
+  let uid = ""; try { uid = localStorage.getItem("jaQuizUid2") || ""; if (!uid) { uid = Math.random().toString(36).slice(2, 10) + Date.now().toString(36); localStorage.setItem("jaQuizUid2", uid); } nick.value = localStorage.getItem("jaQuizNick2") || ""; } catch (e) { uid = Math.random().toString(36).slice(2, 14); }
+  nick.addEventListener("input", () => { nick.classList.remove("need"); try { localStorage.setItem("jaQuizNick2", nick.value.trim()); } catch (e) {} const q = document.getElementById("jqNick"); if (q) q.value = nick.value; });
+  let hidden = new Set(); try { hidden = new Set(JSON.parse(localStorage.getItem("jaCwHide2") || "[]")); } catch (e) {}
+  /* 줄임말 → 정식 이름 */
+  const NORM = [
+    [/^컴활\s*([12])\s*급?$/, "컴퓨터활용능력 $1급"], [/^컴퓨터\s*활용\s*능력\s*([12])\s*급?$/, "컴퓨터활용능력 $1급"],
+    [/^정처기$|^정보\s*처리\s*기능사$/, "정보처리기능사"], [/^정처산기$/, "정보처리산업기사"],
+    [/^전회\s*([12])\s*급?$|^전산\s*회계\s*([12])\s*급?$/, (m, a, b) => "전산회계 " + (a || b) + "급"],
+    [/^워드$|^워드\s*프로세서$/, "워드프로세서"], [/^itq\s*(.*)$/i, (m, x) => ("ITQ " + x).trim()], [/^한국사.*$|^한능검.*$/, "한국사능력검정시험"],
+    [/^fat\s*([12])\s*급?$/i, "FAT $1급"], [/^tat\s*([12])\s*급?$/i, "TAT $1급"], [/^gtq.*$/i, "GTQ"],
+    [/^무역\s*영어\s*([123])\s*급?$/, "무역영어 $1급"], [/^토익$|^toeic$/i, "TOEIC"], [/^유통\s*관리사\s*([123])\s*급?$/, "유통관리사 $1급"],
+  ];
+  const norm = (s) => { let v = s.trim().replace(/\s+/g, " "); for (const [re, to] of NORM) { if (re.test(v)) { v = v.replace(re, to); break; } } return v.slice(0, 30); };
+  const COLORS = ["#FFF59D", "#FFCC80", "#A5D6A7", "#90CAF9", "#F8BBD0", "#CE93D8", "#B2EBF2"];
+  const hash = (s) => { let x = 0; for (const c of s) x = (x * 31 + c.charCodeAt(0)) | 0; return Math.abs(x); };
+  let rows = [], cloud = false, ok = null;
+  const setLive = (s) => { ok = s; live.textContent = s ? "🟢 우리 반과 연결됨" : "⚪ 연결 안 됨"; live.className = "cw-live " + (s ? "ok" : "off"); };
+  const draw = () => {
+    const vis = rows.filter((r) => !hidden.has(r.id));
+    $("cwCount").textContent = `📌 ${vis.length}장`;
+    board.classList.toggle("cloud", cloud);
+    if (!vis.length) { board.innerHTML = '<p class="cw-empty">아직 붙은 포스트잇이 없어요. 첫 번째로 붙여 볼까요? 📌</p>'; return; }
+    if (!cloud) {
+      board.innerHTML = vis.map((r) => { const hs = hash(r.id); return `<div class="cw-note" style="background:${COLORS[hs % COLORS.length]};transform:rotate(${(hs % 9) - 4}deg)">${esc(r.v)}<small>${esc(r.n || "")}</small>${T() ? `<button type="button" class="cw-x" data-hide="${esc(r.id)}" title="숨기기">🙈</button>` : ""}</div>`; }).join("");
+    } else {
+      const cnt = {}; vis.forEach((r) => { cnt[r.v] = (cnt[r.v] || 0) + 1; });
+      const ws = Object.entries(cnt).sort((a, b) => b[1] - a[1]), max = ws[0][1];
+      const pal = ["#0B3D2E", "#1F7A3A", "#D9804A", "#3343a8", "#86BC25", "#b3261e", "#7a3d14"];
+      const order = ws.map((w, i) => [w, i]).sort((a, b) => (hash(a[0][0]) % 7) - (hash(b[0][0]) % 7));
+      board.innerHTML = order.map(([[w, c], i]) => `<span class="cw-word" style="font-size:${(1 + 2.6 * (c / max)).toFixed(2)}rem;color:${pal[i % pal.length]}" title="${c}명">${esc(w)}</span>`).join("");
+    }
+  };
+  const poll = () => fetch(`${DB}/quiz/${room}/certs.json`, { cache: "no-store" }).then((r) => { if (!r.ok) throw 0; return r.json(); })
+    .then((o) => { rows = Object.entries(o || {}).map(([id, x]) => ({ id, ...x })).sort((a, b) => a.t - b.t); setLive(true); draw(); }).catch(() => { setLive(false); draw(); });
+  const add = () => {
+    const n = nick.value.trim().slice(0, 12), v = norm(text.value);
+    if (!n) { nick.classList.add("need"); nick.focus(); return; }
+    if (!v) { text.classList.add("need"); text.focus(); return; }
+    text.classList.remove("need");
+    $("cwAdd").disabled = true;
+    fetch(`${DB}/quiz/${room}/certs.json`, { method: "POST", body: JSON.stringify({ v, n, u: uid, t: { ".sv": "timestamp" } }) })
+      .then((r) => { if (!r.ok) throw 0; text.value = ""; text.focus(); $("cwMsg").textContent = `✓ '${v}' 붙였어요!`; setTimeout(() => { $("cwMsg").textContent = ""; }, 2500); poll(); })
+      .catch(() => { setLive(false); $("cwMsg").textContent = "⚠️ 붙이지 못했어요. 다시 눌러 봐요."; })
+      .finally(() => { $("cwAdd").disabled = false; });
+  };
+  $("cwAdd").addEventListener("click", add);
+  text.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); add(); } });
+  text.addEventListener("input", () => text.classList.remove("need"));
+  $("cwMode").addEventListener("click", () => { cloud = !cloud; $("cwMode").textContent = cloud ? "📌 포스트잇으로 보기" : "☁️ 워드클라우드로 바꾸기"; draw(); });
+  board.addEventListener("click", (e) => { const b = e.target.closest("[data-hide]"); if (!b) return; hidden.add(b.dataset.hide); try { localStorage.setItem("jaCwHide2", JSON.stringify([...hidden])); } catch (er) {} draw(); });
+  let seen = false;
+  try { new IntersectionObserver((es) => { seen = es.some((x) => x.isIntersecting); if (seen) poll(); }).observe(board); } catch (e) { seen = true; }
+  setInterval(() => { if (!document.hidden && seen) poll(); }, 3000);
+  draw();
 })();
 </script>
 </body>
