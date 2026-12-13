@@ -1186,6 +1186,28 @@ body.notesmode #notesApp{display:grid;grid-template-columns:minmax(300px,34%) 1f
 .ovgift{position:absolute;top:-13px;right:8px;background:#D9804A;color:#fff;font-size:.68rem;font-weight:800;padding:3px 8px;border-radius:999px;white-space:nowrap;box-shadow:0 3px 8px rgba(217,128,74,.35)}
 .ovgrid .ov:has(.ovgift){border-top-color:#D9804A}
 </style>
+<style id="jq-css">
+.jq{margin:26px 0 22px;background:linear-gradient(160deg,#F4FBF6,#FFF8EC);border:2px solid #CFE6C6;border-radius:20px;padding:18px 20px}
+.jq-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.jq-tt{font-size:1.2rem;font-weight:900;color:#0B3D2E}.jq-tt small{font-size:.8rem;color:#7a5a00;background:#FFF1C9;border-radius:999px;padding:2px 9px;margin-left:6px}
+.jq-score{font-weight:900;color:#fff;background:#0B3D2E;border-radius:999px;padding:4px 12px}
+.jq-how{margin:6px 0 12px;color:#5b6b63;font-size:.92rem}
+.jq-q{background:#fff;border-radius:16px;padding:14px 16px;margin-bottom:12px;box-shadow:0 4px 14px rgba(11,61,46,.06)}
+.jq-ctx{font-size:.8rem;font-weight:800;color:#1F7A3A}
+.jq-scene{margin:6px 0;line-height:1.65}
+.jq-ask{margin:4px 0 10px;font-weight:800;color:#0B3D2E}
+.jq-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.jq-o{display:flex;gap:8px;align-items:center;text-align:left;border:2px solid #dfe7e2;background:#fff;border-radius:12px;padding:9px 12px;font-family:inherit;font-size:.95rem;font-weight:700;color:#1d2b25;cursor:pointer;transition:all .12s}
+.jq-o span{flex:none;width:24px;height:24px;border-radius:50%;background:#EEF7E6;color:#0B3D2E;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:900}
+.jq-o:hover{border-color:#86BC25}
+.jq-q.done .jq-o{cursor:default}
+.jq-o.right{border-color:#1F7A3A;background:#E8F7EC}.jq-o.right span{background:#1F7A3A;color:#fff}
+.jq-o.wrong{border-color:#E24B4B;background:#FFF1F0}.jq-o.wrong span{background:#E24B4B;color:#fff}
+.jq-why{display:none;margin:10px 0 0;padding:10px 12px;border-radius:10px;background:#F6F8F5;border-left:5px solid #86BC25;line-height:1.6;font-size:.93rem}
+.jq-q.done .jq-why{display:block}
+.jq-t{margin:4px 0 0}
+@media (max-width:640px){.jq-opts{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <script>
@@ -1505,7 +1527,7 @@ body.notesmode #notesApp{display:grid;grid-template-columns:minmax(300px,34%) 1f
     </div>
     <div class="gapt3"></div>
     <div class="wslides" data-wslides>
-      <div class="ws-top"><span>🧩 직무 더 알아보기</span><span class="teacher-only skiptag">⏩ 시간 없으면 Q 퀴즈만</span><span class="ws-count"></span></div>
+      <div class="ws-top"><span>🧩 직무 더 알아보기</span><span class="teacher-only skiptag">⏩ 시간 없으면 넘기고 아래 퀴즈로</span><span class="ws-count"></span></div>
       <div class="ws-stage">
         <section class="ws-slide on">
           <h3 class="ws-title"><span class="ws-no">01</span><span>같은 직무, <em>다른 회사</em></span></h3>
@@ -1537,26 +1559,41 @@ body.notesmode #notesApp{display:grid;grid-template-columns:minmax(300px,34%) 1f
         <section class="ws-slide">
           <h3 class="ws-title"><span class="ws-no">04</span><span>한 자리 = <em>직무 여러 개</em></span></h3>
           <div class="ws-tree">
-            <div class="ws-root">🏢 어느 공공기관의 <b>'영양사'</b> 채용</div>
+            <div class="ws-root">🏢 어느 공공기관의 <b>'고졸 사무직'</b> 채용</div>
             <div class="ws-lines"></div>
-            <div class="ws-leaves"><span>지역사회위생관리</span><span>외식운영관리</span><span>사무행정</span></div>
+            <div class="ws-leaves"><span>총무</span><span>회계·감사</span><span>사무행정</span></div>
             <p class="note" style="text-align:center;margin:.6rem 0 0">직무기술서에 적힌 NCS 세분류</p>
           </div>
           <p class="ws-take">👉 한 사람이 직무 하나만 맡기도 하고, <b>여러 직무를 함께</b> 맡기도 해요</p>
         </section>
-        <section class="ws-slide quiz ws-quiz" id="quiz1">
-          <h3 class="ws-title"><span class="ws-no">Q</span><span>이 사람의 <em>직무</em>는?</span></h3>
-          <p class="note" style="margin:-12px 0 16px">하루 일과를 읽고 채팅창에 직무 이름을 적어 보세요</p>
-          <div class="ws-three">
-            <div class="ws-card"><div class="ws-ic">🧾</div><p>① 회사에 들어오고 나가는 돈을<br>장부에 기록하고 정리해요</p><div class="ws-qa"><button class="q qone" type="button" data-qone aria-label="정답 보기">?</button><span class="ans">회계·감사</span></div><div class="ws-school">일하는 곳 · 회사 회계팀</div></div>
-            <div class="ws-card"><div class="ws-ic">🏛️</div><p>② 전기 요금 문의와 불편 사항을<br>듣고 해결해요</p><div class="ws-qa"><button class="q qone" type="button" data-qone aria-label="정답 보기">?</button><span class="ans">고객관리</span></div><div class="ws-school">일하는 곳 · 공기업 고객센터</div></div>
-            <div class="ws-card"><div class="ws-ic">🛒</div><p>③ 쇼핑몰 주문·배송 문의와<br>불만에 답해요</p><div class="ws-qa"><button class="q qone" type="button" data-qone aria-label="정답 보기">?</button><span class="ans">고객관리</span></div><div class="ws-school">일하는 곳 · 온라인 쇼핑몰</div></div>
-          </div>
-          <p class="ans ws-take">💡 ②와 ③은 둘 다 <b>고객관리</b>예요. 하지만 일하는 곳이 달라서 <b>고객이 묻는 내용과 알아야 할 지식</b>이 달라요.</p>
-          <p class="teacher-only" style="margin:14px 0 0"><span class="note">👩‍🏫 선생님: <b>?</b>를 누르면 하나씩 정답이 열려요.</span> <button class="chip" type="button" data-reveal="quiz1">👩‍🏫 정답 보기 (선생님)</button></p>
-        </section>
       </div>
       <div class="ws-nav"><button type="button" class="ws-btn" data-wsnav="-1" aria-label="이전">◀</button><div class="ws-dots"></div><button type="button" class="ws-btn" data-wsnav="1" aria-label="다음">▶</button></div>
+    </div>
+    <div class="jq" id="jquiz">
+      <div class="jq-top"><span class="jq-tt">🎯 직무 맞히기 퀴즈 <small>3문제 · 조금 어려워요</small></span><span class="jq-score">0 / 3</span></div>
+      <p class="jq-how">하루 일과를 읽고 보기를 눌러요. 줌에서는 <b>채팅에 번호(1~4)만</b> 쳐도 돼요.</p>
+      <div class="jq-q" data-ans="1">
+        <div class="jq-ctx">🏦 Q1 · 밀성제일고 선배 · BNK경남은행</div>
+        <p class="jq-scene">오전엔 창구에서 적금·대출을 상담하고, 오후엔 <b>'이 손님에게 맞을 상품'</b> 목록을 보고 손님에게 전화를 돌려요. 이번 달 목표 건수도 있어요.</p>
+        <p class="jq-ask">이 선배의 직무에 가장 가까운 것은?</p>
+        <div class="jq-opts"><button type="button" class="jq-o" data-i="0"><span>1</span>고객관리(CS)</button><button type="button" class="jq-o" data-i="1"><span>2</span>금융 영업·상담</button><button type="button" class="jq-o" data-i="2"><span>3</span>마케팅</button><button type="button" class="jq-o" data-i="3"><span>4</span>회계</button></div>
+        <p class="jq-why">손님 <b>한 명 한 명에게 맞는 상품을 권하고 목표 건수</b>가 있으면 영업이에요. 고객관리는 문의·불만을 해결하는 일이 중심이고, 마케팅은 여러 사람에게 알릴 홍보를 기획해요.</p>
+      </div>
+      <div class="jq-q" data-ans="2">
+        <div class="jq-ctx">🚢 Q2 · 국제통상 · 수출 회사 신입</div>
+        <p class="jq-scene">이 회사 무역 사무 담당자의 할 일 목록을 봤어요. 그런데 <b>하나는 다른 직무</b>의 일이 섞여 있대요.</p>
+        <p class="jq-ask">무역 사무(수출입 실무)의 일이 <b>아닌</b> 것은?</p>
+        <div class="jq-opts"><button type="button" class="jq-o" data-i="0"><span>1</span>인보이스·선하증권 서류 만들기</button><button type="button" class="jq-o" data-i="1"><span>2</span>신용장 서류를 은행에 내기</button><button type="button" class="jq-o" data-i="2"><span>3</span>해외 바이어와 영어로 가격 협상하기</button><button type="button" class="jq-o" data-i="3"><span>4</span>통관·선적 일정 확인하기</button></div>
+        <p class="jq-why">가격을 협상해서 계약을 따오는 건 <b>해외 영업</b>이에요. 무역 사무는 계약 <b>뒤에</b> 물건과 돈이 제대로 오가도록 서류와 일정을 챙겨요. 작은 회사에서는 한 사람이 둘 다 하기도 해요.</p>
+      </div>
+      <div class="jq-q" data-ans="2">
+        <div class="jq-ctx">⚙️ Q3 · 마이스터고 선배 · 반도체 공장</div>
+        <p class="jq-scene">새벽에 장비 알람이 울리면 달려가 원인을 찾고 부품을 갈아요. 불량률 그래프도 보지만, <b>'불량 기준'을 정하거나 생산 계획을 짜지는 않아요.</b></p>
+        <p class="jq-ask">이 선배의 직무는?</p>
+        <div class="jq-opts"><button type="button" class="jq-o" data-i="0"><span>1</span>품질관리</button><button type="button" class="jq-o" data-i="1"><span>2</span>생산관리</button><button type="button" class="jq-o" data-i="2"><span>3</span>설비 유지·보수</button><button type="button" class="jq-o" data-i="3"><span>4</span>공정 개발</button></div>
+        <p class="jq-why">멈춘 <b>장비를 고치고 다시 돌아가게</b> 하는 게 핵심이라 설비 유지·보수예요. 불량 기준을 정하면 품질관리, 생산 계획을 짜면 생산관리, 새 공정을 만들면 공정 개발이에요.</p>
+      </div>
+      <p class="teacher-only jq-t"><button type="button" class="chip" id="jqAll">👩‍🏫 정답 모두 보기</button> <button type="button" class="chip" id="jqReset">↺ 처음부터</button></p>
     </div>
   </div>
 </article>
@@ -4769,29 +4806,29 @@ window.TALK = [
   say: "직무를 고를 때는 이 세 가지만 스스로 물어보면 돼요.\n① **누구와** 일할 때 편한가? 사람·손님 / 기계·물건 / 서류·숫자\n② **언제** 시간 가는 줄 몰랐나? 실습, 알바, 동아리 때를 떠올려 봐요.\n③ **어디서** 일하고 싶은가? 현장 / 주방·공장 / 사무실\n지금 답이 바로 안 떠올라도 괜찮아요.",
   q: "여러분은 사람을 만날 때, 기계를 만질 때, 서류를 정리할 때 중 언제가 제일 편해요? 채팅으로 하나만!",
   next: "이 세 가지 질문은 오늘 AI가 대신 물어봐 줄 거예요. 그 전에 PPT 아래 '직무 더 알아보기'로 직무를 조금만 더 알아볼게요." },
-{ sec: "PART 1", deck: "1단계 · 🧩 직무 더 알아보기", no: "1/5", img: "img/talk_jm_1.jpg", kind: "slide", title: "⏩ 같은 직무, 다른 회사",
+{ sec: "PART 1", deck: "1단계 · 🧩 직무 더 알아보기", no: "1/4", img: "img/talk_jm_1.jpg", kind: "slide", title: "⏩ 같은 직무, 다른 회사",
   q: "'인사 담당자'는 어느 회사에 가도 똑같은 일을 할까요?",
   a: "**아니요!** 회사마다 뽑는 사람이 달라서, 하는 일도 달라져요.",
   say: "유통 회사와 인터넷 회사에 똑같이 '인사 담당자'가 있어도, 뽑는 사람이 다르니 하는 일도 달라요.\n그래서 **직무 이름이 같아도 회사마다 한 번 더 확인**해야 해요.",
   next: "직무는 여기서 끝이 아니에요. 하나의 직무가 또 나뉘기도 해요." },
-{ sec: "PART 1", deck: "1단계 · 🧩 직무 더 알아보기", no: "2/5", img: "img/talk_jm_2.jpg", kind: "slide", title: "⏩ 한 직무 안에도 하는 일이 여러 개",
+{ sec: "PART 1", deck: "1단계 · 🧩 직무 더 알아보기", no: "2/4", img: "img/talk_jm_2.jpg", kind: "slide", title: "⏩ 한 직무 안에도 하는 일이 여러 개",
   say: "'인사'는 NCS에 있는 직무 이름이에요. 그런데 그 안에는 **사람을 뽑는 일, 평가하는 일, 교육하는 일**처럼 하는 일이 여러 가지 들어 있어요.\n회사마다 이 중 **어떤 일을 맡기는지**가 달라요. 그래서 직무 이름을 확인한 다음, 공고의 **'담당 업무'**에서 내가 실제로 할 일을 봐요.",
   next: "그럼 공고는 어디서 찾고, 어떻게 읽으면 될까요?" },
-{ sec: "PART 1", deck: "1단계 · 🧩 직무 더 알아보기", no: "3/5", img: "img/talk_jm_3.jpg", kind: "slide", title: "⏩ 공고를 찾을 때, 공고를 읽을 때",
+{ sec: "PART 1", deck: "1단계 · 🧩 직무 더 알아보기", no: "3/4", img: "img/talk_jm_3.jpg", kind: "slide", title: "⏩ 공고를 찾을 때, 공고를 읽을 때",
   say: "🔍 **공고를 찾을 때**는 사람인·잡코리아·고용24에서 사이트가 만든 **메뉴**를 눌러 찾아요. 메뉴 이름은 사이트마다 조금씩 달라요.\n📖 **공공기관 공고를 열어 보면** 직무기술서에 **오늘 본 직무 지도 이름**(회계·감사, 사무행정 같은 NCS 직무 이름)이 적혀 있어요.\n그러니까 **찾을 때는 메뉴, 읽을 때는 직무 이름**만 기억하면 돼요.",
-  next: "공공기관 공고 하나를 같이 볼게요. 영양사 한 명을 뽑는데, 직무는 몇 개일까요?" },
-{ sec: "PART 1", deck: "1단계 · 🧩 직무 더 알아보기", no: "4/5", img: "img/talk_jm_4.jpg", kind: "slide", title: "⏩ 한 자리 = 직무 여러 개",
-  q: "어느 공공기관이 영양사 한 명을 뽑아요. 직무기술서에 적힌 NCS 직무는 몇 개일까요?",
-  a: "**3개!** 지역사회위생관리, 외식운영관리, 사무행정",
+  next: "공공기관 공고 하나를 같이 볼게요. 고졸 사무직 한 명을 뽑는데, 직무는 몇 개일까요?" },
+{ sec: "PART 1", deck: "1단계 · 🧩 직무 더 알아보기", no: "4/4", kind: "slide", title: "⏩ 한 자리 = 직무 여러 개",
+  q: "어느 공공기관이 고졸 사무직 한 명을 뽑아요. 직무기술서에 적힌 NCS 직무는 몇 개일까요?",
+  a: "**3개!** 총무, 회계·감사, 사무행정",
   say: "한 사람이 **직무 하나만** 맡기도 하고, 이렇게 **여러 직무를 함께** 맡기도 해요.\n그래서 공고를 볼 때 직무가 몇 개 적혀 있는지도 꼭 봐요.",
   next: "이제 퀴즈! 하루 일과만 보고 직무를 맞혀 볼게요." },
-{ sec: "PART 1", deck: "1단계 · 🧩 직무 더 알아보기", no: "5/5", kind: "slide", title: "Q. 이 사람의 직무는?",
-  q: "하루 일과를 읽고, 이 사람의 직무 이름을 채팅에 써 볼까요?",
-  a: "① 회계·감사 ② 고객관리 ③ 고객관리",
-  say: "②와 ③은 둘 다 **고객관리**예요. 그런데 일하는 곳이 공기업 고객센터냐, 온라인 쇼핑몰이냐가 달라요.\n그래서 **같은 직무라도 어디서 일하느냐에 따라** 고객이 묻는 내용도, 알아야 할 지식도 달라져요.",
-  tip: "선생님 모드에서 카드의 **?**를 누르면 그 카드 정답만 하나씩 열려요. 셋 다 열면 💡 해설이 나와요. '👩‍🏫 정답 보기'는 한 번에 모두 열기/가리기예요.",
-  next: "좋아요! 이제 우리 학과에는 어떤 직무가 있는지 직무 지도로 볼게요. 초록 줄의 2번을 눌러 주세요." },
-
+{ sec: "PART 1", deck: "1단계 · 🎯 직무 맞히기 퀴즈", kind: "act", title: "🎯 직무 맞히기 퀴즈 (3문제)",
+  q: "하루 일과를 읽고, 이 사람의 직무를 채팅에 번호로 쳐 볼까요? (1~4)",
+  a: "Q1 ② 금융 영업·상담 · Q2 ③ 바이어와 가격 협상(해외 영업의 일) · Q3 ③ 설비 유지·보수",
+  say: "보기가 다 그럴듯하죠? 직무는 **'무엇을 책임지는가'**로 갈라져요.\n손님 한 명씩 상품을 권하고 목표가 있으면 영업, 계약 뒤 서류·일정을 챙기면 무역 사무, 멈춘 장비를 고치면 설비 유지·보수예요.",
+  do: ["문제를 읽고 채팅에 번호만 쳐요", "선생님이 답을 열면 해설을 같이 읽어요"],
+  tip: ["선생님 모드의 **👩‍🏫 정답 모두 보기**로 한 번에 열 수 있어요. **↺ 처음부터**로 다시 풀 수 있어요.", "Q2는 '아닌 것' 고르기예요. 문제를 끝까지 읽게 해요."],
+  next: "직무는 하는 일로 갈라진다는 걸 봤어요. 그럼 우리 학과에는 어떤 직무가 있을까요? 2단계로 가요." },
 { sec: "PART 1", deck: "2단계 · 우리 학과 직무 지도", kind: "act", title: "우리 학과 직무 지도 살펴보기", img: "img/talk_j2_map.jpg",
   where: "PART 1 탭 → 초록 줄의 2번 버튼 (또는 아래 '따라 하기'의 ② 우리 학과 직무 지도 살펴보기)",
   do: ["초록 줄에서 **2번**을 눌러 **② 우리 학과 직무 지도 살펴보기**를 열어요.", "왼쪽에서 **내 학교**를 누르고, 끌리는 **분야**(예: 회계·세무)를 눌러 **구경만** 해요.", "마음에 드는 직무가 있으면 📌를 눌러 담아 둬요.", "재밌어 보이는 직무 이름 하나를 채팅에 써요."],
@@ -5765,7 +5802,7 @@ document.addEventListener('click',function(e){
     "4단계 · 🎤 AI 인터뷰 흐름": ["essay2", 4], "6단계 · 🎤 면접 들어가기 전에": ["essay2", 6], "🎓 오늘의 마무리": ["essay2", 7], "🎬 오늘을 마치며": ["essay2", 8],
   };
   const CARD = {
-    "2단계 · 우리 학과 직무 지도": "j2", "3단계 · AI 직무 상담 받기": "j3", "4단계 · 나의 직무 후보 카드": "j4", "5단계 · 내 취업 준비 노트북": "j5",
+    "1단계 · 🎯 직무 맞히기 퀴즈": "j1", "2단계 · 우리 학과 직무 지도": "j2", "3단계 · AI 직무 상담 받기": "j3", "4단계 · 나의 직무 후보 카드": "j4", "5단계 · 내 취업 준비 노트북": "j5",
     "1단계 · 자격증 지도": "c2", "1단계 · 🌐 내 취업 준비 웹사이트": "c2", "2단계 · 회사와 채용 공고": "cfind", "3단계 · 공고 읽고 비교하기": "c4",
     "1단계 · 심사관이 되어 봐요": "f1", "1단계 · 내 경험 한 줄": "f1", "1+ · 💎 경험 펼치기": "f1x", "2단계 · 양식 받기": "f2", "3단계 · 회사 고르고 알아보기": "f3",
     "4단계 · AI 인터뷰 받기": "f4", "5단계 · 양식에 담고 공유": "f5", "💬 미리 받은 질문": "fAIq", "6단계 · 면접 꼬리질문": "f6",
@@ -5905,6 +5942,25 @@ document.addEventListener('click',function(e){
     const t = new Date(); app.querySelector(".clock").textContent = `🕐 ${String(t.getHours()).padStart(2, "0")}:${String(t.getMinutes()).padStart(2, "0")}`;
   }, 1000);
   render(0);
+})();
+</script>
+<script id="jq-js">
+(() => {
+  const box = document.getElementById("jquiz"); if (!box) return;
+  const qs = [...box.querySelectorAll(".jq-q")], sc = box.querySelector(".jq-score");
+  let score = 0;
+  const done = (q, pick) => {
+    if (q.classList.contains("done")) return;
+    const a = +q.dataset.ans, os = q.querySelectorAll(".jq-o");
+    os[a].classList.add("right"); if (pick != null && pick !== a) os[pick].classList.add("wrong");
+    if (pick === a) score++;
+    q.classList.add("done"); sc.textContent = `${score} / ${qs.length}`;
+  };
+  box.addEventListener("click", (e) => {
+    const o = e.target.closest(".jq-o"); if (o) done(o.closest(".jq-q"), +o.dataset.i);
+    if (e.target.id === "jqAll") qs.forEach((q) => done(q, null));
+    if (e.target.id === "jqReset") { score = 0; sc.textContent = `0 / ${qs.length}`; qs.forEach((q) => { q.classList.remove("done"); q.querySelectorAll(".jq-o").forEach((x) => x.classList.remove("right", "wrong")); }); }
+  });
 })();
 </script>
 </body>
