@@ -1232,13 +1232,21 @@ body.notesmode #notesApp{display:grid;grid-template-columns:minmax(300px,34%) 1f
 .jq-board{display:none;margin-top:10px;background:#F6F8F5;border-radius:12px;padding:10px 12px}
 .jq-q.done .jq-board,body.teacher .jq-board{display:block}
 .jq-board .row{display:flex;align-items:center;gap:8px;margin:3px 0;font-size:.85rem;font-weight:700}
-.jq-board .bar{flex:1;height:14px;background:#e6ece8;border-radius:7px;overflow:hidden}
+.jq-board .bar{display:block;flex:1;height:14px;background:#e6ece8;border-radius:7px;overflow:hidden}
 .jq-board .bar i{display:block;height:100%;background:#86BC25;border-radius:7px;transition:width .4s}
 .jq-board .row.ans .bar i{background:#1F7A3A}
 .jq-board .tot{font-size:.78rem;color:#5b6b63;margin-bottom:4px;display:flex;justify-content:space-between;gap:8px;align-items:center}
 .jq-board .who{margin-top:8px;font-size:.9rem;line-height:1.7}
 .jq-board .who b{display:inline-block;background:#fff;border:1.5px solid #86BC25;border-radius:999px;padding:1px 9px;margin:2px 3px 0 0}
 .jq-board .showwho{border:0;border-radius:8px;background:#0B3D2E;color:#fff;font-family:inherit;font-weight:800;font-size:.78rem;padding:4px 9px;cursor:pointer}
+</style>
+<style id="jq2-css">
+.jq-o.picked{border-color:#0B3D2E;background:#EEF7E6}.jq-o.picked span{background:#0B3D2E;color:#fff}
+.jq-q.done:not(.rev) .jq-why{display:none}
+.jq-q.rev .jq-why{display:block}
+.jq-q .jq-sent{display:none;margin-top:8px;font-weight:800;color:#1F7A3A;font-size:.92rem}
+.jq-q.done:not(.rev) .jq-sent{display:block}
+.jq-board .rev{border:0;border-radius:8px;background:#D9804A;color:#fff;font-family:inherit;font-weight:800;font-size:.78rem;padding:4px 9px;cursor:pointer;margin-right:6px}
 </style>
 </head>
 <body>
@@ -1612,7 +1620,7 @@ body.notesmode #notesApp{display:grid;grid-template-columns:minmax(300px,34%) 1f
       <div class="ws-nav"><button type="button" class="ws-btn" data-wsnav="-1" aria-label="이전">◀</button><div class="ws-dots"></div><button type="button" class="ws-btn" data-wsnav="1" aria-label="다음">▶</button></div>
     </div>
     <div class="wslides jq" id="jquiz" data-wslides>
-      <div class="ws-top"><span>🎯 직무 맞히기 퀴즈</span><span class="jq-score">0 / 3</span><span class="ws-count"></span></div>
+      <div class="ws-top"><span>🎯 직무 맞히기 퀴즈</span><span class="jq-score">제출 0 / 3</span><span class="ws-count"></span></div>
       <div class="jq-nick"><label>🙋 퀴즈 닉네임 <input id="jqNick" maxlength="12" placeholder="실명 말고 별명 (예: 감자칩)"></label><span class="jq-live" id="jqLive">⏳ 연결 중</span></div>
       <div class="ws-stage">
         <section class="ws-slide jq-slide">
@@ -1621,6 +1629,7 @@ body.notesmode #notesApp{display:grid;grid-template-columns:minmax(300px,34%) 1f
         <p class="jq-scene">오전엔 창구에서 적금·대출을 상담하고, 오후엔 <b>'이 손님에게 맞을 상품'</b> 목록을 보고 손님에게 전화를 돌려요. 이번 달 목표 건수도 있어요.</p>
         <p class="jq-ask">이 선배의 직무에 가장 가까운 것은?</p>
         <div class="jq-opts"><button type="button" class="jq-o" data-i="0"><span>1</span>고객관리(CS)</button><button type="button" class="jq-o" data-i="1"><span>2</span>금융 영업·상담</button><button type="button" class="jq-o" data-i="2"><span>3</span>마케팅</button><button type="button" class="jq-o" data-i="3"><span>4</span>회계</button></div>
+        <p class="jq-sent">✓ 제출했어요! 정답은 선생님이 공개해요</p>
         <div class="jq-board"></div>
         <p class="jq-why">손님 <b>한 명 한 명에게 맞는 상품을 권하고 목표 건수</b>가 있으면 영업이에요. 고객관리는 문의·불만을 해결하는 일이 중심이고, 마케팅은 여러 사람에게 알릴 홍보를 기획해요.</p>
       </div>
@@ -1631,6 +1640,7 @@ body.notesmode #notesApp{display:grid;grid-template-columns:minmax(300px,34%) 1f
             <p class="jq-scene">수출할 물건의 <b>서류를 만들고</b>, 배에 실리는 <b>날짜를 확인</b>하고, 해외에서 <b>돈이 들어왔는지</b> 은행에 확인해요. 바이어를 만나 가격을 정하는 건 다른 팀이 해요.</p>
             <p class="jq-ask">이 사람의 직무는?</p>
             <div class="jq-opts"><button type="button" class="jq-o" data-i="0"><span>1</span>해외 영업</button><button type="button" class="jq-o" data-i="1"><span>2</span>무역 사무 (수출입 관리)</button><button type="button" class="jq-o" data-i="2"><span>3</span>물류 운송</button><button type="button" class="jq-o" data-i="3"><span>4</span>회계</button></div>
+                        <p class="jq-sent">✓ 제출했어요! 정답은 선생님이 공개해요</p>
                         <div class="jq-board"></div>
                         <p class="jq-why">계약 <b>뒤에</b> 물건과 돈이 제대로 오가도록 <b>서류·날짜·대금</b>을 챙기면 무역 사무예요. 바이어와 가격을 정하고 계약을 따오면 <b>해외 영업</b>, 물건을 직접 옮기면 물류 운송이에요. 작은 회사에서는 한 사람이 둘 다 하기도 해요.</p>
       </div>
@@ -1641,11 +1651,12 @@ body.notesmode #notesApp{display:grid;grid-template-columns:minmax(300px,34%) 1f
         <p class="jq-scene">새벽에 장비 알람이 울리면 달려가 원인을 찾고 부품을 갈아요. 불량률 그래프도 보지만, <b>'불량 기준'을 정하거나 생산 계획을 짜지는 않아요.</b></p>
         <p class="jq-ask">이 선배의 직무는?</p>
         <div class="jq-opts"><button type="button" class="jq-o" data-i="0"><span>1</span>품질관리</button><button type="button" class="jq-o" data-i="1"><span>2</span>생산관리</button><button type="button" class="jq-o" data-i="2"><span>3</span>설비 유지·보수</button><button type="button" class="jq-o" data-i="3"><span>4</span>공정 개발</button></div>
+        <p class="jq-sent">✓ 제출했어요! 정답은 선생님이 공개해요</p>
         <div class="jq-board"></div>
         <p class="jq-why">멈춘 <b>장비를 고치고 다시 돌아가게</b> 하는 게 핵심이라 설비 유지·보수예요. 불량 기준을 정하면 품질관리, 생산 계획을 짜면 생산관리, 새 공정을 만들면 공정 개발이에요.</p>
       </div>
         </section>
-        <section class="ws-slide jq-slide"><div class="jq-end"><div class="jq-big">🎯</div><h3>내 점수는 <span class="jq-score2">0 / 3</span></h3><p>직무는 <b>'무엇을 책임지는가'</b>로 갈라져요.<br>틀린 문제는 ◀ 눌러서 해설을 다시 읽어 봐요.</p><p class="teacher-only jq-t"><button type="button" class="chip" id="jqAll">👩‍🏫 정답 모두 보기</button> <button type="button" class="chip" id="jqReset">↺ 처음부터</button></p></div></section>
+        <section class="ws-slide jq-slide"><div class="jq-end"><div class="jq-big">🎯</div><h3>다 풀었어요! <span class="jq-score2">제출 0 / 3</span></h3><p>정답은 <b>선생님 화면</b>에서 같이 확인해요.<br>직무는 <b>'무엇을 책임지는가'</b>로 갈라져요.</p><p class="teacher-only jq-t"><button type="button" class="chip" id="jqAll">🔓 모두 정답 공개</button> <button type="button" class="chip" id="jqReset">🔄 다시 하기 (모두 새로 풀기)</button></p></div></section>
       </div>
       <div class="ws-nav"><button type="button" class="ws-btn" data-wsnav="-1" aria-label="이전">◀</button><div class="ws-dots"></div><button type="button" class="ws-btn" data-wsnav="1" aria-label="다음">▶</button></div>
     </div>
@@ -4908,7 +4919,7 @@ window.TALK = [
   a: "Q1 ② 금융 영업·상담 · Q2 ② 무역 사무(수출입 관리) · Q3 ③ 설비 유지·보수",
   say: "보기가 다 그럴듯하죠? 직무는 **'무엇을 책임지는가'**로 갈라져요.\n손님 한 명씩 상품을 권하고 목표가 있으면 영업, 계약 뒤 서류·일정을 챙기면 무역 사무, 멈춘 장비를 고치면 설비 유지·보수예요.",
   do: ["문제를 읽고 채팅에 번호만 쳐요", "선생님이 답을 열면 해설을 같이 읽어요"],
-  tip: ["선생님 모드의 **👩‍🏫 정답 모두 보기**로 한 번에 열 수 있어요. **↺ 처음부터**로 다시 풀 수 있어요.", "Q2는 '가격은 다른 팀이 정한다'는 마지막 문장이 힌트예요."],
+  tip: ["아이 화면에는 **제출**만 보여요. 문제마다 공유 화면에서 **🔓 정답 공개** → **🎉 맞힌 친구 보기**를 눌러요.", "마지막 장의 **🔄 다시 하기**를 누르면 모든 학생 퀴즈가 새로 시작돼요(선생님 모드에서만 보여요).", "Q2는 '가격은 다른 팀이 정한다'는 마지막 문장이 힌트예요."],
   next: "직무는 하는 일로 갈라진다는 걸 봤어요. 그럼 우리 학과에는 어떤 직무가 있을까요? 2단계로 가요." },
 { sec: "PART 1", deck: "2단계 · 우리 학과 직무 지도", kind: "act", title: "우리 학과 직무 지도 살펴보기", img: "img/talk_j2_map.jpg",
   where: "PART 1 탭 → 초록 줄의 2번 버튼 (또는 아래 '따라 하기'의 ② 우리 학과 직무 지도 살펴보기)",
@@ -6026,63 +6037,62 @@ document.addEventListener('click',function(e){
 })();
 </script>
 <script id="jq-js">
-(() => {
-  const box = document.getElementById("jquiz"); if (!box) return;
-  const qs = [...box.querySelectorAll(".jq-q")], sc = box.querySelector(".jq-score");
-  let score = 0;
-  const done = (q, pick) => {
-    if (q.classList.contains("done")) return;
-    const a = +q.dataset.ans, os = q.querySelectorAll(".jq-o");
-    os[a].classList.add("right"); if (pick != null && pick !== a) os[pick].classList.add("wrong");
-    if (pick === a) score++;
-    q.classList.add("done"); sc.textContent = `${score} / ${qs.length}`; box.querySelectorAll(".jq-score2").forEach((x) => { x.textContent = sc.textContent; });
-  };
-  box.addEventListener("click", (e) => {
-    const o = e.target.closest(".jq-o"); if (o) done(o.closest(".jq-q"), +o.dataset.i);
-    if (e.target.id === "jqAll") qs.forEach((q) => done(q, null));
-    if (e.target.id === "jqReset") { score = 0; sc.textContent = `0 / ${qs.length}`; box.querySelectorAll(".jq-score2").forEach((x) => { x.textContent = sc.textContent; }); if (box._wsGo) box._wsGo(0); qs.forEach((q) => { q.classList.remove("done"); q.querySelectorAll(".jq-o").forEach((x) => x.classList.remove("right", "wrong")); }); }
-  });
-})();
-</script>
-<script id="jqlive-js">
-/* 🎯 퀴즈 실시간: 아이들 답을 모아 번호별 인원수 + (선생님이 열면) 맞힌 친구 닉네임 */
+/* 🎯 직무 맞히기 퀴즈: 아이 화면은 '제출'만, 정답은 선생님이 문제마다 공개. 선생님 '다시 하기'는 모두의 퀴즈를 새로 시작 */
 (() => {
   const box = document.getElementById("jquiz"); if (!box) return;
   const DB = "https://ai-custom-fit-quiz-default-rtdb.asia-southeast1.firebasedatabase.app";
-  const d = new Date(), room = "r" + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
+  const d = new Date(), base = "r" + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
   const qs = [...box.querySelectorAll(".jq-q")], nick = document.getElementById("jqNick"), live = document.getElementById("jqLive");
+  const sc = box.querySelector(".jq-score");
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-  let uid = ""; try { uid = localStorage.getItem("jaQuizUid2") || ""; if (!uid) { uid = Math.random().toString(36).slice(2, 10) + Date.now().toString(36); localStorage.setItem("jaQuizUid2", uid); } nick.value = localStorage.getItem("jaQuizNick2") || ""; } catch (e) { uid = Math.random().toString(36).slice(2, 14); }
-  nick.addEventListener("input", () => { nick.classList.remove("need"); try { localStorage.setItem("jaQuizNick2", nick.value.trim()); } catch (e) {} });
   const T = () => document.body.classList.contains("teacher");
+  let uid = "";
+  try { uid = localStorage.getItem("jaQuizUid2") || ""; if (!uid) { uid = Math.random().toString(36).slice(2, 10) + Date.now().toString(36); localStorage.setItem("jaQuizUid2", uid); } nick.value = localStorage.getItem("jaQuizNick2") || ""; } catch (e) { uid = Math.random().toString(36).slice(2, 14); }
+  nick.addEventListener("input", () => { nick.classList.remove("need"); try { localStorage.setItem("jaQuizNick2", nick.value.trim()); } catch (e) {} });
+  let round = 1, data = [{}, {}, {}], ok = null;
   const showWho = new Set();
-  let data = [{}, {}, {}], ok = null;
+  const room = () => (round > 1 ? base + "-" + round : base);
   const setLive = (s) => { ok = s; live.textContent = s ? "🟢 우리 반과 연결됨" : "⚪ 연결 안 됨 · 혼자 풀기"; live.className = "jq-live " + (s ? "ok" : "off"); };
+  const count = () => { const n = qs.filter((q) => q.classList.contains("done")).length; sc.textContent = `제출 ${n} / ${qs.length}`; box.querySelectorAll(".jq-score2").forEach((x) => { x.textContent = sc.textContent; }); };
+  const resetLocal = () => { showWho.clear(); qs.forEach((q) => { q.classList.remove("done", "rev"); delete q.dataset.sent; q.querySelectorAll(".jq-o").forEach((x) => x.classList.remove("right", "wrong", "picked")); }); count(); if (box._wsGo) box._wsGo(0); };
+  const reveal = (q) => { q.classList.add("rev"); q.querySelectorAll(".jq-o")[+q.dataset.ans].classList.add("right"); };
   const draw = () => qs.forEach((q, k) => {
     const b = q.querySelector(".jq-board"), ans = +q.dataset.ans, rows = Object.values(data[k] || {});
     const cnt = [0, 0, 0, 0]; rows.forEach((r) => { if (r && r.c >= 0 && r.c <= 3) cnt[r.c]++; });
-    const tot = rows.length, max = Math.max(1, ...cnt), labels = [...q.querySelectorAll(".jq-o")].map((o) => o.textContent.replace(/^\d/, ""));
-    const reveal = q.classList.contains("done");
-    let html = `<div class="tot"><span>📊 우리 반 응답 ${tot}명</span>${T() ? `<button type="button" class="showwho" data-k="${k}">${showWho.has(k) ? "🙈 닉네임 가리기" : "🎉 맞힌 친구 보기"}</button>` : ""}</div>`;
-    html += cnt.map((c, i) => `<div class="row ${reveal && i === ans ? "ans" : ""}"><span>${i + 1}</span><span style="width:9.5em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${esc(labels[i])}</span><span class="bar"><i style="width:${(c / max) * 100}%"></i></span><span>${c}명</span></div>`).join("");
-    if (showWho.has(k)) { const who = rows.filter((r) => r && r.c === ans).sort((a, b) => a.t - b.t).map((r) => `<b>${esc(r.n)}</b>`); html += `<div class="who">🎉 맞힌 친구: ${who.join("") || "아직 없어요"}</div>`; }
-    if (ok === false) html = '<div class="tot">⚪ 지금은 우리 반 응답을 불러오지 못했어요. 혼자 풀어도 돼요.</div>';
+    const max = Math.max(1, ...cnt), labels = [...q.querySelectorAll(".jq-o")].map((o) => o.textContent.replace(/^\d/, "")), rv = q.classList.contains("rev");
+    if (ok === false) { b.innerHTML = '<div class="tot">⚪ 지금은 우리 반 응답을 불러오지 못했어요.</div>'; return; }
+    let html = `<div class="tot"><span>📊 우리 반 응답 ${rows.length}명</span>${T() ? `<span>${rv ? "" : `<button type="button" class="rev" data-k="${k}">🔓 정답 공개</button>`}<button type="button" class="showwho" data-k="${k}">${showWho.has(k) ? "🙈 닉네임 가리기" : "🎉 맞힌 친구 보기"}</button></span>` : ""}</div>`;
+    html += cnt.map((c, i) => `<div class="row ${rv && i === ans ? "ans" : ""}"><span>${i + 1}</span><span style="width:9.5em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${esc(labels[i])}</span><span class="bar"><i style="width:${(c / max) * 100}%"></i></span><span>${c}명</span></div>`).join("");
+    if (showWho.has(k) && rv) { const who = rows.filter((r) => r && r.c === ans).sort((a, b) => a.t - b.t).map((r) => `<b>${esc(r.n)}</b>`); html += `<div class="who">🎉 맞힌 친구: ${who.join("") || "아직 없어요"}</div>`; }
     b.innerHTML = html;
   });
   box.addEventListener("click", (e) => {
-    const s = e.target.closest(".showwho"); if (s) { const k = +s.dataset.k; showWho.has(k) ? showWho.delete(k) : showWho.add(k); draw(); return; }
-    const o = e.target.closest(".jq-o"); if (!o) return;
-    const q = o.closest(".jq-q"), k = qs.indexOf(q), n = nick.value.trim().slice(0, 12);
-    if (!n) { nick.classList.add("need"); nick.placeholder = "닉네임을 먼저 적으면 우리 반 결과에 들어가요"; }
+    const t = e.target;
+    const rb = t.closest(".jq-board .rev"); if (rb) { reveal(qs[+rb.dataset.k]); draw(); return; }
+    const sw = t.closest(".showwho"); if (sw) { const k = +sw.dataset.k; if (!showWho.has(k)) { showWho.add(k); reveal(qs[k]); } else showWho.delete(k); draw(); return; }
+    if (t.id === "jqAll") { qs.forEach(reveal); draw(); return; }
+    if (t.id === "jqReset") {
+      if (!confirm("모든 학생의 퀴즈를 새로 시작할까요? (지금까지 응답은 따로 보관돼요)")) return;
+      fetch(`${DB}/quiz/${base}/round.json`, { method: "PUT", body: String(round + 1) })
+        .then((r) => { if (r.ok) { round++; data = [{}, {}, {}]; resetLocal(); draw(); } else poll(); }).catch(() => { resetLocal(); draw(); });
+      return;
+    }
+    const o = t.closest(".jq-o"); if (!o) return;
+    const q = o.closest(".jq-q"), k = qs.indexOf(q);
+    if (q.classList.contains("done")) return;
+    const n = nick.value.trim().slice(0, 12);
+    if (!n && ok !== false) { nick.classList.add("need"); nick.placeholder = "닉네임을 먼저 적어요"; nick.focus(); return; }
+    o.classList.add("picked"); q.classList.add("done"); count(); draw();
     if (!n || q.dataset.sent) return;
     q.dataset.sent = "1";
-    fetch(`${DB}/quiz/${room}/a/q${k + 1}/${uid}.json`, { method: "PUT", body: JSON.stringify({ n, c: +o.dataset.i, t: { ".sv": "timestamp" } }) })
-      .then((r) => { if (r.ok || r.status === 401) poll(); }).catch(() => setLive(false));
-  }, true);
+    fetch(`${DB}/quiz/${room()}/a/q${k + 1}/${uid}.json`, { method: "PUT", body: JSON.stringify({ n, c: +o.dataset.i, t: { ".sv": "timestamp" } }) })
+      .then(() => poll()).catch(() => setLive(false));
+  });
   let busy = false;
   const poll = () => {
     if (busy) return; busy = true;
-    Promise.all([1, 2, 3].map((n) => fetch(`${DB}/quiz/${room}/a/q${n}.json`, { cache: "no-store" }).then((r) => { if (!r.ok) throw 0; return r.json(); })))
+    fetch(`${DB}/quiz/${base}/round.json`, { cache: "no-store" }).then((r) => { if (!r.ok) throw 0; return r.json(); })
+      .then((rd) => { const nr = rd || 1; if (nr !== round) { round = nr; resetLocal(); } return Promise.all([1, 2, 3].map((n) => fetch(`${DB}/quiz/${room()}/a/q${n}.json`, { cache: "no-store" }).then((r) => { if (!r.ok) throw 0; return r.json(); }))); })
       .then((arr) => { data = arr.map((x) => x || {}); setLive(true); draw(); })
       .catch(() => { setLive(false); draw(); })
       .finally(() => { busy = false; });
@@ -6090,8 +6100,7 @@ document.addEventListener('click',function(e){
   let seen = false;
   try { new IntersectionObserver((es) => { seen = es.some((x) => x.isIntersecting); if (seen) poll(); }).observe(box); } catch (e) { seen = true; }
   setInterval(() => { if (!document.hidden && (seen || box.classList.contains("ws-full"))) poll(); }, 2500);
-  box.addEventListener("click", (e) => { if (e.target.id === "jqReset" || e.target.id === "jqAll") setTimeout(draw, 0); else if (e.target.closest(".jq-o")) setTimeout(draw, 0); });
-  draw();
+  count(); draw();
 })();
 </script>
 </body>
