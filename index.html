@@ -1182,6 +1182,9 @@ body.notesmode #notesApp{display:grid;grid-template-columns:minmax(300px,34%) 1f
  .ovgrid .ov:not(:last-child)::after,.ovgrid .ov:nth-child(even):not(:last-child)::after{content:"⬇";right:auto;left:50%;top:auto;bottom:-25px;transform:translateX(-50%);animation:none}
 }
 @media (prefers-reduced-motion:reduce){.ovgrid::before,.ovgrid .ov,.ovgrid .ov::after{animation:none!important;opacity:1}}
+.ov-after-goal{padding-top:0!important;margin-top:-10px!important}
+.ovgift{position:absolute;top:-13px;right:8px;background:#D9804A;color:#fff;font-size:.68rem;font-weight:800;padding:3px 8px;border-radius:999px;white-space:nowrap;box-shadow:0 3px 8px rgba(217,128,74,.35)}
+.ovgrid .ov:has(.ovgift){border-top-color:#D9804A}
 </style>
 </head>
 <body>
@@ -1427,6 +1430,17 @@ body.notesmode #notesApp{display:grid;grid-template-columns:minmax(300px,34%) 1f
   <div class="pills"><span class="pill">도구 · <b>ChatGPT 또는 Gemini</b></span><span class="pill">결과물 · <b>나의 직무 카드</b></span></div>
 </div></section>
 <section class="block goalbox"><div class="wrap"><div class="goal"><div class="goal-txt"><span class="eyebrow">🎁 GOAL</span><h2 class="sec">PART 1이 끝나면 이게 생겨요</h2><ul class="goal-list"><li><span class="gl-ic">🪪</span><div><b>나의 직무 후보 카드</b><p>AI와 대화해서 찾은 직무 후보 3개가 웹페이지 카드로 남아요</p></div></li><li><span class="gl-ic">📒</span><div><b>내 취업 준비 노트북</b><p>오늘 대화가 노트북에 모여서 PART 2·3에서 계속 써요</p></div></li></ul></div><a class="goal-img" href="img/card_example.jpg" target="_blank" rel="noopener" title="크게 보기"><img src="img/card_example.jpg" alt="직무 후보 카드 웹페이지 예시" loading="lazy"></a></div></div></section>
+<section class="block ov-after-goal"><div class="wrap">
+  <span class="eyebrow">🗺 OVERVIEW · 한눈에 보기</span><h2 class="sec">거기까지 가는 길</h2>
+  <p class="lead">직무가 뭔지 알고 → 작업대에서 버튼을 골라 AI 상담을 받고 → 그 대화를 직무 카드 웹페이지로 만들어 공유해요. 마지막으로 오늘 대화를 내 취업 준비 노트북에 모아요.</p>
+  <div class="ovgrid">
+    <a class="ov" href="#j1"><span class="n">1</span><div class="ic">🧩</div><h4>직무란?</h4><p>회사·직업·직무 구분</p></a>
+    <a class="ov" href="#j2"><span class="n">2</span><div class="ic">👀</div><h4>직무 지도 살펴보기</h4><p>세부 직무 알아보기</p></a>
+    <a class="ov" href="#j3"><span class="n">3</span><div class="ic">💬</div><h4>AI 직무 상담</h4><p>작업대에서 고르고 복사</p></a>
+    <a class="ov" href="#j4"><span class="ovgift">🎁 직무 카드</span><span class="n">4</span><div class="ic">🪪</div><h4>직무 카드</h4><p>대화를 웹페이지로 + 공유</p></a>
+    <a class="ov" href="#j5"><span class="ovgift">🎁 노트북</span><span class="n">5</span><div class="ic">📒</div><h4>취업 노트북</h4><p>대화를 노트북에 모으기</p></a>
+  </div>
+</div></section>
 
 <section class="block pp-block"><div class="wrap">
     <div class="wslides pp-ws" data-wslides>
@@ -1448,17 +1462,7 @@ body.notesmode #notesApp{display:grid;grid-template-columns:minmax(300px,34%) 1f
 
 
 
-<section class="block"><div class="wrap">
-  <span class="eyebrow">🗺 OVERVIEW</span><h2 class="sec">한눈에 보기</h2>
-  <p class="lead">직무가 뭔지 알고 → 작업대에서 버튼을 골라 AI 상담을 받고 → 그 대화를 직무 카드 웹페이지로 만들어 공유해요. 마지막으로 오늘 대화를 내 취업 준비 노트북에 모아요.</p>
-  <div class="ovgrid">
-    <a class="ov" href="#j1"><span class="n">1</span><div class="ic">🧩</div><h4>직무란?</h4><p>회사·직업·직무 구분</p></a>
-    <a class="ov" href="#j2"><span class="n">2</span><div class="ic">👀</div><h4>직무 지도 살펴보기</h4><p>세부 직무 알아보기</p></a>
-    <a class="ov" href="#j3"><span class="n">3</span><div class="ic">💬</div><h4>AI 직무 상담</h4><p>작업대에서 고르고 복사</p></a>
-    <a class="ov" href="#j4"><span class="n">4</span><div class="ic">🪪</div><h4>직무 카드</h4><p>대화를 웹페이지로 + 공유</p></a>
-    <a class="ov" href="#j5"><span class="n">5</span><div class="ic">📒</div><h4>취업 노트북</h4><p>대화를 노트북에 모으기</p></a>
-  </div>
-</div></section>
+
 
 <section class="block" id="hands"><div class="wrap">
   <span class="eyebrow">🛠 HANDS-ON</span><h2 class="sec">따라 하기</h2>
@@ -1856,6 +1860,15 @@ body.notesmode #notesApp{display:grid;grid-template-columns:minmax(300px,34%) 1f
   <div class="pills"><span class="pill">도구 · <b>Gemini 노트북 · 큐넷 · 고용24</b></span><span class="pill">결과물 · <b>나의 취업 준비 지도</b></span><span class="pill">흐름 · <b>찾기 → 정리 → 비교 → 계획</b></span></div>
 </div></section>
 <section class="block goalbox"><div class="wrap"><div class="goal"><div class="goal-txt"><span class="eyebrow">🎁 GOAL</span><h2 class="sec">PART 2가 끝나면 이게 생겨요</h2><ul class="goal-list"><li><span class="gl-ic">🗺</span><div><b>내 직무 자격증 지도</b><p>꼭 필요한 자격증을 큐넷에서 직접 확인한 표</p></div></li><li><span class="gl-ic">🌐</span><div><b>내 취업 준비 웹사이트</b><p>자격증 지도와 앞으로 할 일이 담긴 한 장짜리 웹사이트</p></div></li><li><span class="gl-ic">📰</span><div><b>공고 ○△× 비교</b><p>채용 공고와 내 준비를 비교한 표</p></div></li></ul></div><a class="goal-img" href="img/cert_site_example.jpg" target="_blank" rel="noopener" title="크게 보기"><img src="img/cert_site_example.jpg" alt="취업 준비 웹사이트 예시" loading="lazy"></a></div></div></section>
+<section class="block ov-after-goal"><div class="wrap">
+  <span class="eyebrow">🗺 OVERVIEW · 한눈에 보기</span><h2 class="sec">거기까지 가는 길</h2>
+  <p class="lead">설문에 답한 친구 대부분이 자격증을 준비하고 있어요. 그런데 기업·직무를 찾아본 친구는 2명이었어요. 오늘은 AI로 내 직무에 맞는 자격증과 채용 정보를 직접 찾아봐요.</p>
+  <div class="ovgrid">
+    <a class="ov" href="#c2"><span class="ovgift">🎁 자격증 지도·웹사이트</span><span class="n">1</span><div class="ic">🗺</div><h4>AI 자격증 지도</h4><p>필요한 자격증 + 큐넷 확인</p></a>
+    <a class="ov" href="#cfind"><span class="n">2</span><div class="ic">🔎</div><h4>AI로 채용 정보 찾기</h4><p>회사 종류 · 검색어 · 공고</p></a>
+    <a class="ov" href="#c4"><span class="ovgift">🎁 공고 비교표</span><span class="n">3</span><div class="ic">📰</div><h4>공고 읽고 비교</h4><p>내 준비 ○△× + 팩트체크</p></a>
+  </div>
+</div></section>
 
 <section class="block" id="cWarm"><div class="wrap">
     <div class="slidobox">
@@ -1913,15 +1926,7 @@ body.notesmode #notesApp{display:grid;grid-template-columns:minmax(300px,34%) 1f
     </div>
 </div></section>
 
-<section class="block"><div class="wrap">
-  <span class="eyebrow">🗺 OVERVIEW</span><h2 class="sec">한눈에 보기</h2>
-  <p class="lead">설문에 답한 친구 대부분이 자격증을 준비하고 있어요. 그런데 기업·직무를 찾아본 친구는 2명이었어요. 오늘은 AI로 내 직무에 맞는 자격증과 채용 정보를 직접 찾아봐요.</p>
-  <div class="ovgrid">
-    <a class="ov" href="#c2"><span class="n">1</span><div class="ic">🗺</div><h4>AI 자격증 지도</h4><p>필요한 자격증 + 큐넷 확인</p></a>
-    <a class="ov" href="#cfind"><span class="n">2</span><div class="ic">🔎</div><h4>AI로 채용 정보 찾기</h4><p>회사 종류 · 검색어 · 공고</p></a>
-    <a class="ov" href="#c4"><span class="n">3</span><div class="ic">📰</div><h4>공고 읽고 비교</h4><p>내 준비 ○△× + 팩트체크</p></a>
-  </div>
-</div></section>
+
 
 <section class="block"><div class="wrap">
   <span class="eyebrow">🛠 HANDS-ON</span><h2 class="sec">따라 하기</h2>
@@ -2395,6 +2400,23 @@ body.notesmode #notesApp{display:grid;grid-template-columns:minmax(300px,34%) 1f
   <div class="pills"><span class="pill">도구 · <b>Gemini 노트북 · 구글 문서</b></span><span class="pill">결과물 · <b>고른 회사 문항 2개를 채운 자기소개서</b></span></div>
 </div></section>
 <section class="block goalbox"><div class="wrap"><div class="goal"><div class="goal-txt"><span class="eyebrow">🎁 GOAL</span><h2 class="sec">PART 3이 끝나면 이게 생겨요</h2><ul class="goal-list"><li><span class="gl-ic">📄</span><div><b>내 말로 쓴 자기소개서</b><p>고른 회사 문항 2개를 내 경험으로 채운 양식</p></div></li><li><span class="gl-ic">🎤</span><div><b>면접 꼬리질문 연습</b><p>내가 쓴 문장을 내 말로 설명해 보기</p></div></li></ul></div><a class="goal-img" href="img/docs_filled_essay.jpg" target="_blank" rel="noopener" title="크게 보기"><img src="img/docs_filled_essay.jpg" alt="문항을 채운 자기소개서 양식 예시" loading="lazy"></a></div></div></section>
+<section class="block ov-after-goal"><div class="wrap">
+  <span class="eyebrow">🗺 OVERVIEW · 한눈에 보기</span><h2 class="sec">거기까지 가는 길</h2>
+  <p class="lead">우리 반이 가장 어렵다고 한 것은 <b>'경험을 글로 표현하기'</b>였어요. 오늘은 빈 종이에서 시작하지 않아요. 양식 칸을 하나씩 채워요.</p>
+  <div class="ovgrid">
+    <a class="ov" href="#f1"><span class="n">1</span><div class="ic">🗳</div><h4>통과? 탈락?</h4><p>X-Y-Z + 내 경험 한 줄</p></a>
+    <a class="ov ovx" href="#f1x"><span class="n">1+</span><div class="ic">💎</div><h4>경험 펼치기</h4><p>꼭 해요 · AI 코치</p></a>
+    <a class="ov" href="#f2"><span class="n">2</span><div class="ic">📄</div><h4>양식 받기</h4><p>사본 만들기</p></a>
+    <a class="ov" href="#f3"><span class="n">3</span><div class="ic">🏢</div><h4>회사 고르고 알아보기</h4><p>학습완료</p></a>
+    <a class="ov" href="#f4"><span class="n">4</span><div class="ic">🎤</div><h4>AI 인터뷰</h4><p>문항 분석 → 인터뷰 → 작성</p></a>
+    <a class="ov" href="#f5"><span class="ovgift">🎁 자기소개서</span><span class="n">5</span><div class="ic">🔗</div><h4>양식에 담고 공유</h4><p>글자 수 · 패들렛</p></a>
+    <a class="ov" href="#f6"><span class="ovgift">🎁 면접 연습</span><span class="n">6</span><div class="ic">🎤</div><h4>면접 꼬리질문</h4><p>말로 답하기</p></a>
+  </div>
+  <div class="teacher-only tpanel"><h4>👩‍🏫 수업 전 확인 (선생님만 보여요)</h4>
+    <p>① 양식 문서의 공유를 <b>"링크가 있는 모든 사용자 · 뷰어"</b>로 바꿔 주세요. 그래야 학생이 사본을 만들 수 있어요. <a href="https://docs.google.com/document/d/1H1xYbNsQh1mo_aZFwNDYMZhsdGDD2mU41i8CgSYSvqE/edit" target="_blank" rel="noopener">양식 원본 열기</a></p>
+    <p>② 노트북 안 대화에서 <b>회사 요약(3단계)이 웹 정보를 제대로 찾는지</b>, <b>양식 첨부(4단계)가 되는지</b> 3단계 가상 학생으로 한 번 돌려 보세요. 안 되면 학생은 Gemini 일반 대화창에서 같은 프롬프트를 써요.</p>
+  </div>
+</div></section>
 
 <section class="block pp-block"><div class="wrap">
     <div class="wslides pp-ws" data-wslides>
@@ -2419,23 +2441,7 @@ body.notesmode #notesApp{display:grid;grid-template-columns:minmax(300px,34%) 1f
 </div></section>
 
 
-<section class="block"><div class="wrap">
-  <span class="eyebrow">🗺 OVERVIEW</span><h2 class="sec">한눈에 보기</h2>
-  <p class="lead">우리 반이 가장 어렵다고 한 것은 <b>'경험을 글로 표현하기'</b>였어요. 오늘은 빈 종이에서 시작하지 않아요. 양식 칸을 하나씩 채워요.</p>
-  <div class="ovgrid">
-    <a class="ov" href="#f1"><span class="n">1</span><div class="ic">🗳</div><h4>통과? 탈락?</h4><p>X-Y-Z + 내 경험 한 줄</p></a>
-    <a class="ov ovx" href="#f1x"><span class="n">1+</span><div class="ic">💎</div><h4>경험 펼치기</h4><p>꼭 해요 · AI 코치</p></a>
-    <a class="ov" href="#f2"><span class="n">2</span><div class="ic">📄</div><h4>양식 받기</h4><p>사본 만들기</p></a>
-    <a class="ov" href="#f3"><span class="n">3</span><div class="ic">🏢</div><h4>회사 고르고 알아보기</h4><p>학습완료</p></a>
-    <a class="ov" href="#f4"><span class="n">4</span><div class="ic">🎤</div><h4>AI 인터뷰</h4><p>문항 분석 → 인터뷰 → 작성</p></a>
-    <a class="ov" href="#f5"><span class="n">5</span><div class="ic">🔗</div><h4>양식에 담고 공유</h4><p>글자 수 · 패들렛</p></a>
-    <a class="ov" href="#f6"><span class="n">6</span><div class="ic">🎤</div><h4>면접 꼬리질문</h4><p>말로 답하기</p></a>
-  </div>
-  <div class="teacher-only tpanel"><h4>👩‍🏫 수업 전 확인 (선생님만 보여요)</h4>
-    <p>① 양식 문서의 공유를 <b>"링크가 있는 모든 사용자 · 뷰어"</b>로 바꿔 주세요. 그래야 학생이 사본을 만들 수 있어요. <a href="https://docs.google.com/document/d/1H1xYbNsQh1mo_aZFwNDYMZhsdGDD2mU41i8CgSYSvqE/edit" target="_blank" rel="noopener">양식 원본 열기</a></p>
-    <p>② 노트북 안 대화에서 <b>회사 요약(3단계)이 웹 정보를 제대로 찾는지</b>, <b>양식 첨부(4단계)가 되는지</b> 3단계 가상 학생으로 한 번 돌려 보세요. 안 되면 학생은 Gemini 일반 대화창에서 같은 프롬프트를 써요.</p>
-  </div>
-</div></section>
+
 
 <section class="block"><div class="wrap">
   <span class="eyebrow">🛠 HANDS-ON</span><h2 class="sec">따라 하기</h2>
