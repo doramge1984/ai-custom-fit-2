@@ -2790,6 +2790,10 @@ details.tpdet{margin-bottom:3em!important}
         </div>
     </details>
 
+    <div class="followup fline" id="fxLineBox" style="margin:1.4rem 0"><h4>✍️ 내 경험 한 줄 <span class="note">아래 ①② 프롬프트의 빨간 글씨로 들어가요</span></h4>
+      <div class="pickin"><label class="field">내 경험 한 줄<input id="fxLineIn" placeholder="예: 편의점 주말 아르바이트에서 물건 진열·재고 정리를 했다"></label></div>
+      <p class="note" style="margin:.4rem 0 0">1단계에서 쓴 한 줄이 있으면 미리 들어가 있어요. 여기서 고쳐도 돼요.</p></div>
+
     <div class="fx-tools">
       <div class="fx-tool fx-t1">
         <div class="fxt-head"><span class="fxt-ic">⚡</span><div><div class="fxt-no">①</div><h4>한 줄 → 완성 문장</h4></div></div>
@@ -6347,6 +6351,16 @@ document.addEventListener('click',function(e){
   document.addEventListener("click", (e) => { if (e.target.closest("[data-p2]")) { f.m = true; f.s = true; f.c1 = true; reopen.clear(); setTimeout(wiz, 0); } if (e.target.closest("#t2Reset")) { f.m = f.s = f.c1 = false; } });
   JA.promptHooks.push(wiz);
   wiz();
+})();
+</script>
+<script id="fxline-js">
+/* 3-1+ 경험 펼치기: '내 경험 한 줄'을 프롬프트 바로 위에서도 쓰기 (1단계 fLine과 연동) */
+(() => {
+  const JA = window.JA, a = document.getElementById("fxLineIn"), f = document.getElementById("fLine"); if (!JA || !a || !f) return;
+  const sync = () => { if (document.activeElement !== a) a.value = f.value; };
+  a.addEventListener("input", () => { f.value = a.value; f.dispatchEvent(new Event("input", { bubbles: true })); });
+  f.addEventListener("input", sync);
+  JA.promptHooks.push(sync); sync(); setTimeout(sync, 800);
 })();
 </script>
 </body>
