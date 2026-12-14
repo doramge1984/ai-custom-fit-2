@@ -573,6 +573,7 @@ mark.mz{background:#DDF2C9;padding:1px 2px;border-radius:4px}mark.my{background:
 .fsample{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:16px;align-items:start}.fsample img{width:100%;border:1px solid var(--line);border-radius:10px;max-height:520px;object-fit:cover;object-position:top}.fsample ul{margin:.3rem 0;padding-left:1.1rem}@media (max-width:760px){.fsample{grid-template-columns:1fr}}
 
 .fgal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.fgal a{display:block;text-decoration:none;color:inherit}.fgal img{width:100%;height:300px;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:10px;background:#fff}.fgal span{display:block;font-size:.85rem;text-align:center;margin-top:4px;color:var(--muted,#555)}@media (max-width:760px){.fgal{grid-template-columns:1fr}.fgal img{height:auto;max-height:420px}}
+.ownq-row{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:8px}.ownq-row .field{min-width:0}.ownq-row input{width:100%;box-sizing:border-box;min-width:0}
 .fslider{border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px}.fsl{display:none;margin:0;text-align:center}.fsl.on{display:block}.fsl img{max-width:100%;max-height:640px;border:1px solid var(--line);border-radius:8px}.fsl figcaption{margin-top:6px;font-size:.95rem}.fsl-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:8px}.fsl-dots i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#cfd8cf;margin:0 3px;cursor:pointer}.fsl-dots i.on{background:var(--g,#2f7d32)}
 .form-ws .ws-map{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.form-ws .ws-map p{margin:.4rem 0 0;font-size:.95rem}
 .ws-pic{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:24px;align-items:center}.ws-pic img{width:100%;max-height:420px;object-fit:contain;object-position:top;background:#fff;border:1px solid #dfe9dc;border-radius:12px;box-shadow:0 6px 18px rgba(11,61,46,.08)}
@@ -4499,7 +4500,10 @@ const picks = () => {
   if (st.fPickCo !== c.name || !Array.isArray(st.fPick)) { st.fPickCo = c.name; st.fPick = defPick(c.qs); }
   return st.fPick.filter((i) => c.qs[i]);
 };
-const qs = () => (chosen() && !own() ? picks().map((i) => chosen().qs[i]) : []);
+const OWNQ = ["지원동기와 입사 후 포부", "직무 관련 교육·경험으로 키운 전문성", "갈등을 해결한 경험", "가장 힘들었던 상황과 해결 과정", "성격의 장단점", "도전해서 이룬 경험"];
+const ownV = (id) => { const el = document.getElementById(id); return el ? el.value.trim() : ""; };
+const ownQs = () => [1, 2].map((n) => [ownV("fOwnQ" + n), +(ownV("fOwnN" + n) || 500)]).filter((q) => q[0]);
+const qs = () => (own() ? ownQs() : chosen() ? picks().map((i) => chosen().qs[i]) : []);
 const me = () => st.sid === "open" ? ["특성화고 2학년"] : [F(JA.school(), "학교"), " ", F(JA.major(), "학과"), " 2학년"];
 const MY = ["fMy1", "fMy2", "fMy3", "fMy4", "fMy5"];
 JA.addText(MY);
@@ -4571,7 +4575,9 @@ function renderStatic() {
   const sc = school(), c = chosen();
   $("fSchTabs").innerHTML = COS.map((x) => '<button class="tab" type="button" role="tab" data-fsch="' + x.id + '" aria-selected="' + (x.id === sc.id) + '">' + esc(x.name) + "</button>").join("");
   $("fCos").innerHTML = sc.companies.map((x, i) => { const on = c === x && !own(); return '<button class="cbtn" type="button" data-fco="' + i + '" aria-pressed="' + on + '"><h3>' + esc(x.name) + '</h3><span class="meta">' + esc(x.meta) + " · " + (on ? "선택됨" : "눌러서 선택") + "</span></button>"; }).join("");
-  if (own()) { $("fQPick").innerHTML = '<p class="note">직접 쓴 회사는 공고에서 자소서 문항 2개를 찾아 양식에 적고, 4단계 프롬프트의 [문항] 자리에도 붙여 넣어요.</p>'; }
+  if (own()) { if (!$("fOwnQ1")) $("fQPick").innerHTML = '<p class="note">직접 쓴 회사는 공고의 자소서 문항을 아래 칸에 옮겨 적어요. 공고에 문항이 없으면 버튼에서 골라요. <b>누르면 빈 칸에 바로 들어가요.</b></p>' +
+      '<div class="chips" style="margin:.3rem 0 .6rem">' + OWNQ.map((q) => '<button class="chip" type="button" data-ownq="' + esc(q) + '">' + esc(q) + "</button>").join("") + "</div>" +
+      [1, 2].map((n) => '<div class="ownq-row"><label class="field">문항 ' + n + '<input id="fOwnQ' + n + '" placeholder="예: 지원동기와 입사 후 포부를 쓰세요"></label><label class="field">글자 수<input id="fOwnN' + n + '" inputmode="numeric" placeholder="500"></label></div>').join(""); }
   else if (!c) { $("fQPick").innerHTML = '<p class="note">위에서 회사를 고르면 실제 문항이 나와요.</p>'; }
   else {
     const p = picks();
@@ -4609,7 +4615,8 @@ document.addEventListener("click", (e) => {
   if (b.dataset.fvbtn) { b.parentElement.querySelector(".fa").hidden = false; b.hidden = true; }
   else if (b.id === "fVoteReset" || b.id === "fVoteAll") { const show = b.id === "fVoteAll"; document.querySelectorAll("#fVote .fv").forEach((x) => { x.querySelector(".fa").hidden = !show; x.querySelector("[data-fvbtn]").hidden = show; }); }
   else if (b.dataset.fsch) { st.fSch = b.dataset.fsch; JA.rerender(); }
-  else if (b.dataset.fco) { const sc = school(); st.fSch = sc.id; st.fCoSch = sc.id; st.fCoIdx = +b.dataset.fco; ["fMy2", "fLineJob"].forEach((id) => { const el = $(id); if (el) delete el.dataset.touched; }); JA.rerender();  setTimeout(() => { const q = $("fQPick"), sec = q && q.closest(".pick, section, .fsec"); const t = sec || q; if (!t) return; t.classList.remove("fq-flash"); void t.offsetWidth; t.classList.add("fq-flash"); const r = t.getBoundingClientRect(); if (r.top > innerHeight - 120 || r.top < 140) scrollTo({ top: scrollY + r.top - 180, behavior: "smooth" }); setTimeout(() => t.classList.remove("fq-flash"), 2600); }, 60); }
+  else if (b.dataset.ownq) { const q1 = $("fOwnQ1"), q2 = $("fOwnQ2"); const t = !q1 ? null : !q1.value ? q1 : !q2.value ? q2 : null; if (t) { t.value = b.dataset.ownq; JA.refresh(); } else b.animate([{ transform: "translateX(-3px)" }, { transform: "translateX(3px)" }, { transform: "none" }], 200); }
+  else if (b.dataset.fco) { ["fCoOwn", "fJobOwn"].forEach((id) => { const el = $(id); if (el && el.value) { el.value = ""; el.dispatchEvent(new Event("input", { bubbles: true })); } }); const sc = school(); st.fSch = sc.id; st.fCoSch = sc.id; st.fCoIdx = +b.dataset.fco; ["fMy2", "fLineJob"].forEach((id) => { const el = $(id); if (el) delete el.dataset.touched; }); JA.rerender();  setTimeout(() => { const q = $("fQPick"), sec = q && q.closest(".pick, section, .fsec"); const t = sec || q; if (!t) return; t.classList.remove("fq-flash"); void t.offsetWidth; t.classList.add("fq-flash"); const r = t.getBoundingClientRect(); if (r.top > innerHeight - 120 || r.top < 140) scrollTo({ top: scrollY + r.top - 180, behavior: "smooth" }); setTimeout(() => t.classList.remove("fq-flash"), 2600); }, 60); }
   else if (b.dataset.fcnt) { st.fCnt = +b.dataset.fcnt; JA.rerender(); }
   else if (b.dataset.sid || b.dataset.p3) { if (SIDMAP[st.sid]) st.fSch = SIDMAP[st.sid]; JA.rerender(); }
 });
@@ -4619,7 +4626,7 @@ document.addEventListener("change", (e) => {
   if (x.checked) { p.push(i); if (p.length > 2) p.shift(); } else p = p.filter((k) => k !== i);
   st.fPick = p.sort((a, b) => a - b); JA.rerender();
 });
-document.addEventListener("input", (e) => { if (e.target.id === "fLineJob") { e.target.dataset.touched = 1; const m = $("fMy2"); if (m) { m.value = e.target.value; m.dataset.touched = 1; } JA.refresh(); } if (e.target.id === "fMy2" && $("fLineJob")) $("fLineJob").value = e.target.value; if (e.target.id === "fLine") { const m = $("fMy5"); if (m) { m.value = e.target.value; m.dataset.touched = 1; } JA.refresh(); } if (e.target.id === "fMy5" && $("fLine")) $("fLine").value = e.target.value; if (MY.includes(e.target.id)) { e.target.dataset.touched = 1; JA.refresh(); } if (e.target.id === "fFinal1" || e.target.id === "fFinal2") count(); if (e.target.id === "fCoOwn" || e.target.id === "fJobOwn") { if (e.target.id === "fJobOwn") ["fMy2", "fLineJob"].forEach((id) => { const el = $(id); if (el) delete el.dataset.touched; }); JA.rerender(); } });
+document.addEventListener("input", (e) => { if (/^fOwn[QN][12]$/.test(e.target.id)) { JA.refresh(); return; } if (e.target.id === "fLineJob") { e.target.dataset.touched = 1; const m = $("fMy2"); if (m) { m.value = e.target.value; m.dataset.touched = 1; } JA.refresh(); } if (e.target.id === "fMy2" && $("fLineJob")) $("fLineJob").value = e.target.value; if (e.target.id === "fLine") { const m = $("fMy5"); if (m) { m.value = e.target.value; m.dataset.touched = 1; } JA.refresh(); } if (e.target.id === "fMy5" && $("fLine")) $("fLine").value = e.target.value; if (MY.includes(e.target.id)) { e.target.dataset.touched = 1; JA.refresh(); } if (e.target.id === "fFinal1" || e.target.id === "fFinal2") count(); if (e.target.id === "fCoOwn" || e.target.id === "fJobOwn") { if (e.target.id === "fJobOwn") ["fMy2", "fLineJob"].forEach((id) => { const el = $(id); if (el) delete el.dataset.touched; }); JA.rerender(); } });
 JA.rerender();
 }
 
