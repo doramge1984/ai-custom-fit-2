@@ -3418,8 +3418,13 @@ details.tpdet{margin-bottom:3em!important}
         <button class="chip" type="button" data-xpk="ci" aria-pressed="false">시네마틱 블랙</button>
         <button class="chip" type="button" data-xpk="fb" aria-pressed="false">7부 전신 미니멀</button>
         <button class="chip" type="button" data-xpk="wg" aria-pressed="false">웜그레이 내추럴</button>
+        <button class="chip" type="button" data-xpk="dd" aria-pressed="false">⭐ 흑백 + 오렌지 두들 (SNS용)</button>
       </div></div>
-      <div class="xm-g"><h4>복장<small>1개</small></h4><div class="xm-chips" id="xpWear">
+      <div class="xm-g" id="xpDdBox" hidden><h4>두들 옵션<small>이 스타일은 옷이 정해져 있어요</small></h4>
+        <div class="xm-chips" id="xpSun"><button class="chip" type="button" data-xps="no" aria-pressed="true">선글라스 안 쓰기 (더 닮아요)</button><button class="chip" type="button" data-xps="yes" aria-pressed="false">선글라스 쓰기 😎</button></div>
+        <input id="xpWords" value="도전, 자신감, 나답게" placeholder="낙서로 넣을 단어 3~4개 (쉼표로)">
+        <p class="note" style="margin:.3rem 0 0">💡 내 강점이나 다짐을 <b>2~4글자 단어</b>로 넣어요. 길면 글자가 깨질 수 있어요.</p></div>
+      <div class="xm-g" id="xpWearBox"><h4>복장<small>1개</small></h4><div class="xm-chips" id="xpWear">
         <button class="chip" type="button" data-xpw="흰 셔츠에 네이비 재킷. 단정한 면접 복장" aria-pressed="true">네이비 재킷</button>
         <button class="chip" type="button" data-xpw="깔끔한 흰 셔츠만. 단추를 끝까지 채운 단정한 차림" aria-pressed="false">흰 셔츠만</button>
         <button class="chip" type="button" data-xpw="흰 셔츠 위에 차분한 회색 니트 카디건" aria-pressed="false">회색 니트</button>
@@ -3429,12 +3434,12 @@ details.tpdet{margin-bottom:3em!important}
         <button class="chip" type="button" data-xpw="무광 원단의 검은색 맞춤 수트 재킷, 안쪽은 단순한 검은 옷. 목걸이·귀걸이 같은 장식 없이" aria-pressed="false">블랙 수트</button>
         <button class="chip" type="button" data-xpw="깨끗한 남색 작업복 상의(로고 없음)" aria-pressed="false">작업복</button>
       </div></div>
-      <div class="xm-g"><h4>표정<small>1개</small></h4><div class="xm-chips" id="xpFace">
+      <div class="xm-g" id="xpFaceBox"><h4>표정<small>1개</small></h4><div class="xm-chips" id="xpFace">
         <button class="chip" type="button" data-xpf="차분한 미소" aria-pressed="true">차분한 미소</button>
         <button class="chip" type="button" data-xpf="이가 살짝 보이는 밝은 미소" aria-pressed="false">밝은 미소</button>
         <button class="chip" type="button" data-xpf="입을 다문 자신감 있는 표정" aria-pressed="false">자신감 있게</button>
       </div></div>
-      <p class="note">💡 원본 아이디어: 프롬프트3의 <b>'화이트 하이키 면접 프로필 사진'</b>, <b>'공기업 지원서 여권형 증명사진'</b>, <b>'내 사진으로 아나운서 프로필 사진'</b>, <b>'검은 배경 렘브란트 조명 시네마틱 스튜디오 프로필 사진'</b>, <b>'흰 블라우스 검은 바지 스튜디오 전신 프로필 사진'</b>, <b>'얼굴 특징 보존 스튜디오 프로필 사진'</b>을 학생용으로 짧게 다듬었어요. <a href="https://prompts3.com/?cat=g-profile-pro" target="_blank" rel="noopener">비즈니스 프로필 더 보기 ↗</a> (처음 뜨는 광고 동의 창은 <b>거절</b>을 눌러요)</p>
+      <p class="note">💡 원본 아이디어: 프롬프트3의 <b>'화이트 하이키 면접 프로필 사진'</b>, <b>'공기업 지원서 여권형 증명사진'</b>, <b>'내 사진으로 아나운서 프로필 사진'</b>, <b>'검은 배경 렘브란트 조명 시네마틱 스튜디오 프로필 사진'</b>, <b>'흰 블라우스 검은 바지 스튜디오 전신 프로필 사진'</b>, <b>'얼굴 특징 보존 스튜디오 프로필 사진'</b>, <b>'흑백 스튜디오 오렌지 두들 전신 프로필'</b>을 학생용으로 짧게 다듬었어요. <a href="https://prompts3.com/?cat=g-profile-pro" target="_blank" rel="noopener">비즈니스 프로필 더 보기 ↗</a> (처음 뜨는 광고 동의 창은 <b>거절</b>을 눌러요)</p>
     </div>
     <div class="right">
       <div class="prompt"><div class="prompt-head">📸 면접 복장 프로필 만들기<button class="copy" type="button" data-copy="xpOut">복사</button></div><pre id="xpOut"></pre></div>
@@ -3449,7 +3454,7 @@ details.tpdet{margin-bottom:3em!important}
   const cur = (id, k) => document.querySelector("#" + id + " [aria-pressed=true]").dataset[k];
   const render = (flash) => {
     const k = cur("xpKind", "xpk");
-    const T = {
+    const T = k === "dd" ? [] : {
       hi: ["첨부한 내 사진 1장으로 '면접 복장을 입은 미래의 나' 프로필 사진을 만들어 줘.",
         "[배경·조명] 무광 흰색 스튜디오 배경, 얼굴 전체가 고르게 밝은 하이키 조명, 부드러운 그림자.",
         "[구도] 세로 3:4, 가슴 위까지 보이는 상반신, 눈높이 정면. 머리 위와 어깨 옆에 여백.", ""],
@@ -3474,7 +3479,20 @@ details.tpdet{margin-bottom:3em!important}
         "[구도] 세로 2:3 정면 상반신 클로즈업. 인물을 정확히 가운데, 머리 전체부터 가슴 윗부분까지, 양쪽 어깨가 자연스럽게 보이게.",
         "[질감] 실제 사진 같은 피부 결과 잔머리, 아주 옅은 내추럴 메이크업. 눈을 키우거나 턱을 깎지 말고, 플라스틱 같은 피부도 안 돼."],
     }[k];
-    const L = [
+    const dd = k === "dd";
+    document.getElementById("xpDdBox").hidden = !dd; document.getElementById("xpWearBox").hidden = dd; document.getElementById("xpFaceBox").hidden = dd;
+    const words = (document.getElementById("xpWords").value || "도전, 자신감, 나답게").split(/[,，、]/).map((x) => x.trim()).filter(Boolean).slice(0, 4);
+    const sun = cur("xpSun", "xps") === "yes";
+    const L = dd ? [
+      ["첨부한 내 사진 1장으로 흑백 스튜디오 사진에 오렌지 손그림 낙서가 어우러진 '미래의 나' 전신 패션 프로필을 만들어 줘.", "k"],
+      ["[얼굴] 얼굴형·이목구비·피부톤·헤어라인은 사진 그대로. 나이도 사진 속 나이 그대로 두고, 과하게 예쁘게 보정하지 마."],
+      ["[옷차림] 검은 블레이저, 검은 티셔츠, 플레어 청바지, 볼륨 있는 청키 운동화" + (sun ? ", 선글라스" : ". 선글라스는 쓰지 않고 눈이 잘 보이게") + ".", "s"],
+      ["[포즈] 흰 스튜디오의 단순한 접이식 의자에 여유롭게 앉아 다리를 살짝 앞으로 뻗고, 한쪽 팔은 등받이에 걸친 채 카메라를 정면으로 봐.", "k"],
+      ["[스타일] 인물은 아주 사실적인 흑백 사진, 주변에는 검정·흰색·오렌지 손그림 낙서(번개, 지그재그, 소용돌이, 화살표, 별). 오렌지가 또렷하게 살아나게.", "k"],
+      ["[낙서 글자] 인물 주변에 손글씨로 " + words.map((w) => '"' + w + '"').join(", ") + "만 넣어 줘. 한글은 오타 없이 또렷하게, 얼굴과 몸은 가리지 마.", "w"],
+      ["[구도] 세로 2:3, 의자와 운동화까지 보이는 전신. 부드러운 소프트박스 조명, 의자 아래 은은한 그림자.", "k"],
+      ["[지킬 것] 로고·워터마크 없이. 손가락·눈·신발·의자 모양이 어색하지 않게. 화면에는 나 한 사람만."],
+    ] : [
       [T[0], "k"],
       ["[얼굴] 얼굴형·이목구비·피부톤·헤어라인은 사진 그대로. 나이도 사진 속 나이 그대로 두고, 과하게 예쁘게 보정하지 마."],
       ["[복장] " + cur("xpWear", "xpw") + ".", "w"],
@@ -3487,9 +3505,11 @@ details.tpdet{margin-bottom:3em!important}
     out.dataset.plain = LL.map((x) => x[0]).join("\n");
   };
   document.addEventListener("click", (e) => {
-    const b = e.target.closest("[data-xpw],[data-xpf],[data-xpk]"); if (!b) return;
+    const b = e.target.closest("[data-xpw],[data-xpf],[data-xpk],[data-xps]"); if (!b) return;
     b.parentElement.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", c === b));
-    render(b.dataset.xpw ? "w" : b.dataset.xpf ? "f" : "k");
+    render(b.dataset.xpw ? "w" : b.dataset.xpf ? "f" : b.dataset.xps ? "s" : "k");
+  });
+  document.addEventListener("input", (e) => { if (e.target.id === "xpWords") render("w");
   });
   render();
 })();
