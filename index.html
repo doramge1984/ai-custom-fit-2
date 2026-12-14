@@ -1350,6 +1350,7 @@ details.tpdet{margin-bottom:3em!important}
 @media (max-width:760px){.xm-cars{grid-template-columns:1fr}}
 .xm-gal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 14px}.xm-gal figure{margin:0;background:#fff;border:1.5px solid #e6ece4;border-radius:16px;overflow:hidden}.xm-gal img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}.xm-gal figcaption{padding:10px 12px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;font-size:.92rem}
 @media (max-width:760px){.xm-gal{grid-template-columns:1fr 1fr}}
+.xp-cam{background:#f4f9ff;border:1.5px solid #cfe0f5;border-radius:14px;padding:10px 16px;margin:0 0 14px}.xp-cam summary{cursor:pointer;font-weight:800;color:#1a4d8f}.xp-cam-in{display:grid;grid-template-columns:1fr 300px;gap:16px;align-items:start;margin-top:8px}.xp-cam-in ol{margin:0;padding-left:1.3rem;line-height:1.9}.xp-cam-in img{width:100%;border-radius:10px}@media (max-width:760px){.xp-cam-in{grid-template-columns:1fr}}
 .xm-secs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0 14px;max-width:820px}
 .xm-sec{display:flex;flex-direction:column;gap:4px;background:#fff;border:2px solid #cfe3d3;border-radius:18px;padding:16px 18px;text-decoration:none;color:#0B3D2E;box-shadow:0 6px 16px rgba(11,61,46,.08);transition:transform .15s}.xm-sec:hover{transform:translateY(-3px)}.xm-sec.p{border-color:#f3c9c0}
 .xm-sec b{font-size:1.15rem}.xm-sec small{color:#5a6178}.xm-sec-ic{font-size:1.8rem}
@@ -3397,6 +3398,7 @@ details.tpdet{margin-bottom:3em!important}
   </div>
   <div class="xm-pick-h" style="margin-top:6px"><span class="xm-step">STEP 2</span><b>버튼으로 카드 꾸미기</b> <span>고르면 오른쪽 프롬프트가 바로 바뀌어요</span></div>
   <div class="xm-safe" id="xmSafe" hidden>🔒 <b>사진을 쓰기 전에 꼭 지켜요</b><br>① <b>내 사진만</b> 써요. 친구·가족 얼굴은 허락 없이 올리지 않아요.<br>② Gemini 왼쪽 위 <b>임시 채팅</b>을 켜고 해요. 대화가 기록에 남지 않고 학습에도 쓰이지 않아요. 대신 창을 닫으면 사라지니 <b>결과가 나오면 바로 저장</b>해요.<br>③ 망설여지면 <b>① 사진 없이</b>로 해도 충분히 멋져요.</div>
+  <p class="note" id="xmCamHint" hidden style="margin:-.6rem 0 1rem">📷 사진이 없으면 아래 <a href="#xmPro" onclick="event.preventDefault();document.querySelector('.xp-cam').scrollIntoView({behavior:'smooth',block:'center'})">노트북 카메라로 찍는 방법</a>을 봐요.</p>
   <div class="bench xm-bench">
     <div class="left" id="xmOpts"></div>
     <div class="right">
@@ -3419,6 +3421,15 @@ details.tpdet{margin-bottom:3em!important}
   <span class="eyebrow">📸 SECTION 2</span><h2 class="sec">SNS 프로필 사진 만들기</h2>
   <p class="lead">내 사진 1장으로 <b>미래의 나 프로필 사진</b>을 만들어요. <b>SNS·포트폴리오 프로필용</b>이에요. 면접 복장도 미리 입어 볼 수 있어요.</p>
   <figure class="xp-ex"><img src="img/xp_doodle.jpg" alt="흑백 사진 위에 오렌지 손글씨로 도전, 자신감, 나답게가 쓰인 두들 프로필 예시" loading="lazy"><figcaption><b>⭐ 흑백 + 오렌지 두들 예시</b><br><span class="note">가상 인물로 만든 예시예요. 내 사진을 넣으면 내 얼굴로 나와요.</span><br><button class="chip" type="button" data-xpk-go="dd">이 스타일로 해 보기</button></figcaption></figure>
+  <details class="xp-cam" open><summary>📷 노트북 카메라로 내 사진 찍기 (1분)</summary>
+    <div class="xp-cam-in"><ol>
+      <li>화면 아래 <b>검색창</b>에 <b>카메라</b>를 쳐요.</li>
+      <li><b>카메라 앱</b>을 눌러 열어요.</li>
+      <li>얼굴과 어깨가 화면 가운데 오게 하고, <b>밝은 곳</b>에서 정면으로 찍어요.</li>
+      <li>찍은 사진은 <b>사진 → 카메라 앨범</b> 폴더에 저장돼요.</li>
+      <li>Gemini 입력창 <b>+ → 파일 업로드</b>에서 <b>사진 → 카메라 앨범</b>의 사진을 골라요.</li>
+    </ol><img class="shot" src="img/win_camera.jpg" alt="윈도우 작업 표시줄 검색창에 카메라를 입력하면 맨 위에 카메라 앱이 나오는 화면" loading="lazy"></div>
+    <p class="note" style="margin:.4rem 0 0">💡 수업이 끝나면 카메라 앨범의 내 사진은 <b>지워 주세요.</b> 공용 컴퓨터일 수 있어요.</p></details>
   <div class="xm-safe">🔒 <b>꼭 지켜요</b><br>① <b>내 사진만</b> 써요. Gemini <b>임시 채팅</b>에서 하고, 결과가 나오면 바로 저장해요.<br>② <b>실제 이력서 사진으로는 쓰지 않아요.</b> AI가 바꾼 얼굴은 실제 내 모습과 달라요. 이력서에는 진짜 사진을 써요. (공공기관 블라인드 채용은 사진을 아예 받지 않아요.)</div>
   <div class="bench xm-bench">
     <div class="left">
@@ -6896,7 +6907,7 @@ document.addEventListener("click", (e) => { const b = e.target.closest("#dansFil
     pre.innerHTML = L.map(([k, s]) => '<span class="ln' + (k === lastKey || (lastKey === "hair" && ["hair"].includes(k)) ? " xm-flash" : "") + '" data-k="' + k + '">' + esc(s) + "</span>").join("");
     pre.dataset.plain = L.map((x) => x[1]).join("\n");
     $("xmAtt").innerHTML = pick.mode === "photo" ? "📎 <b>내 사진 1장</b>을 첨부하고 보내요. 얼굴이 크고 밝게 나온 정면 사진일수록 잘 닮아요." : "📎 첨부할 사진은 없어요. 복사해서 붙여 넣기만 하면 돼요.";
-    $("xmSafe").hidden = pick.mode !== "photo"; $("xmHowPhoto").hidden = pick.mode !== "photo";
+    $("xmSafe").hidden = pick.mode !== "photo"; $("xmCamHint").hidden = pick.mode !== "photo"; $("xmHowPhoto").hidden = pick.mode !== "photo";
   }
   const KEYMAP = { age: "hair", sex: "hair", color: "hair", glass: "hair", mood: "hair", santa: "outfit" };
   document.addEventListener("click", (e) => {
