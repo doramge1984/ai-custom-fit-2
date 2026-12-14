@@ -1319,7 +1319,15 @@ details.tpdet{margin-bottom:3em!important}
 </style>
 <style id="xm-css">
 .xm-hero{background:radial-gradient(120% 120% at 0% 0%,#E8F7EC 0%,#FFF1F1 50%,#FFF6E0 100%)}
-.xm-modes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 14px}
+.xm-pick-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:3.2em 0 10px;font-size:1.05rem}.xm-pick-h span:last-child{color:#5a6178;font-size:.95rem}.xm-pick-h u{text-decoration-color:#c0392b;text-decoration-thickness:3px}
+.xm-step{background:#0B3D2E;color:#fff;font-weight:800;font-size:.78rem;letter-spacing:.05em;padding:4px 10px;border-radius:999px}
+.xm-modes{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin:0 0 18px}
+.xm-or{font-weight:800;color:#c0392b;background:#fff5f3;border:2px solid #ffd6cc;border-radius:999px;padding:8px 12px;font-size:.95rem}
+.xm-mode{display:flex;align-items:center;gap:12px;position:relative;opacity:.72;transition:all .15s}.xm-mode:hover{opacity:1}.xm-mode.on{opacity:1}
+.xm-radio{flex:0 0 22px;height:22px;border-radius:50%;border:2.5px solid #9aa3ae;background:#fff;position:relative}.xm-mode.on .xm-radio{border-color:#c0392b}.xm-mode.on .xm-radio::after{content:"";position:absolute;inset:4px;border-radius:50%;background:#c0392b}
+.xm-mt{display:flex;flex-direction:column;flex:1}
+.xm-sel{display:none;font-style:normal;font-weight:800;font-size:.8rem;color:#fff;background:#c0392b;border-radius:999px;padding:3px 9px;white-space:nowrap}.xm-mode.on .xm-sel{display:inline-block}
+@media (max-width:760px){.xm-modes{grid-template-columns:1fr}.xm-or{justify-self:center}}
 .xm-mode{border:2px solid #dfe9dc;background:#fff;border-radius:16px;padding:14px 16px;text-align:left;cursor:pointer;font-family:inherit}
 .xm-mode b{display:block;font-size:1.08rem;color:#0B3D2E}.xm-mode small{color:#5a6178}
 .xm-mode.on{border-color:#c0392b;background:#fff5f3;box-shadow:0 0 0 3px #ffd6cc}
@@ -3394,10 +3402,13 @@ details.tpdet{margin-bottom:3em!important}
       <div class="xm-dots"></div>
     </div>
   </div>
-  <div class="xm-modes" role="tablist">
-    <button class="xm-mode on" type="button" data-xmode="nophoto" aria-pressed="true"><b>① 사진 없이 만들기</b><small>추천 · 누구나 · 생김새를 버튼으로 골라요</small></button>
-    <button class="xm-mode" type="button" data-xmode="photo" aria-pressed="false"><b>② 내 사진으로 만들기</b><small>선택 · 내 사진 1장 첨부 · 임시 채팅에서</small></button>
+  <div class="xm-pick-h"><span class="xm-step">STEP 1</span><b>어떻게 만들까요?</b> <span>둘 중 <u>하나만</u> 눌러서 골라요</span></div>
+  <div class="xm-modes" role="radiogroup" aria-label="만드는 방법 고르기">
+    <button class="xm-mode on" type="button" data-xmode="nophoto" role="radio" aria-pressed="true" aria-checked="true"><i class="xm-radio"></i><span class="xm-mt"><b>① 사진 없이 만들기</b><small>추천 · 누구나 · 생김새를 버튼으로 골라요</small></span><em class="xm-sel">✔ 선택됨</em></button>
+    <div class="xm-or" aria-hidden="true">또는</div>
+    <button class="xm-mode" type="button" data-xmode="photo" role="radio" aria-pressed="false" aria-checked="false"><i class="xm-radio"></i><span class="xm-mt"><b>② 내 사진으로 만들기</b><small>선택 · 내 사진 1장 첨부 · 임시 채팅에서</small></span><em class="xm-sel">✔ 선택됨</em></button>
   </div>
+  <div class="xm-pick-h" style="margin-top:6px"><span class="xm-step">STEP 2</span><b>버튼으로 카드 꾸미기</b> <span>고르면 오른쪽 프롬프트가 바로 바뀌어요</span></div>
   <div class="xm-safe" id="xmSafe" hidden>🔒 <b>사진을 쓰기 전에 꼭 지켜요</b><br>① <b>내 사진만</b> 써요. 친구·가족 얼굴은 허락 없이 올리지 않아요.<br>② Gemini 왼쪽 위 <b>임시 채팅</b>을 켜고 해요. 대화가 기록에 남지 않고 학습에도 쓰이지 않아요. 대신 창을 닫으면 사라지니 <b>결과가 나오면 바로 저장</b>해요.<br>③ 망설여지면 <b>① 사진 없이</b>로 해도 충분히 멋져요.</div>
   <div class="bench xm-bench">
     <div class="left" id="xmOpts"></div>
@@ -6709,7 +6720,7 @@ document.addEventListener("click", (e) => { const b = e.target.closest("#dansFil
   const KEYMAP = { age: "hair", sex: "hair", color: "hair", glass: "hair", mood: "hair", santa: "outfit" };
   document.addEventListener("click", (e) => {
     const m = e.target.closest("[data-xmode]");
-    if (m) { pick.mode = m.dataset.xmode; document.querySelectorAll("[data-xmode]").forEach((b) => { const on = b === m; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); }); lastKey = null; render(); return; }
+    if (m) { pick.mode = m.dataset.xmode; document.querySelectorAll("[data-xmode]").forEach((b) => { const on = b === m; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); b.setAttribute("aria-checked", on); }); lastKey = null; render(); return; }
     const l2 = e.target.closest("[data-xl2]");
     if (l2) { l2i = +l2.dataset.xl2; line2Touched = false; lastKey = "place"; render(); return; }
     const c = e.target.closest("[data-xg]"); if (!c) return;
@@ -6738,7 +6749,7 @@ document.addEventListener("click", (e) => { const b = e.target.closest("#dansFil
     const b = e.target.closest("[data-xex]"); if (!b) return;
     const x = EX[+b.dataset.xex]; Object.keys(x).forEach((k) => { if (k !== "l2") pick[k] = Array.isArray(x[k]) ? x[k].slice() : x[k]; });
     l2i = x.l2; line2Touched = false; lastKey = null;
-    document.querySelectorAll("[data-xmode]").forEach((m) => { const on = m.dataset.xmode === x.mode; m.classList.toggle("on", on); m.setAttribute("aria-pressed", on); });
+    document.querySelectorAll("[data-xmode]").forEach((m) => { const on = m.dataset.xmode === x.mode; m.classList.toggle("on", on); m.setAttribute("aria-pressed", on); m.setAttribute("aria-checked", on); });
     render(); document.querySelector(".xm-bench").scrollIntoView({ behavior: "smooth", block: "start" });
   });
   const cars = [...document.querySelectorAll("[data-xcar]")];
