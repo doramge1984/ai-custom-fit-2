@@ -3362,7 +3362,9 @@ details.tpdet{margin-bottom:3em!important}
 </div></section>
 
 <section class="block" id="xmPro"><div class="wrap">
-  <span class="eyebrow">📸 SECTION 1 · 추천</span><h2 class="sec">SNS 프로필 사진 만들기</h2>
+<article class="stepcard xm-card" id="xmProC"><div class="head" role="button" tabindex="0"><span class="num">1</span><h3>📸 SNS 프로필 사진 만들기 <span class="note">⭐ 추천 · 내 사진으로</span></h3><span class="chev">▼</span></div>
+<div class="m-body">
+  
   <p class="lead">내 사진 1장으로 <b>미래의 나 프로필 사진</b>을 만들어요. <b>SNS·포트폴리오 프로필용</b>이에요. 면접 복장도 미리 입어 볼 수 있어요.</p>
   <div class="tip" style="margin:1rem 0 0">👣 <b>이렇게 해요</b> ① 아래 예시 5개 중 마음에 드는 걸 골라 <b>복사</b> → ② <span class="xp-bk">[대괄호]</span>만 내 마음대로 바꾸기 → ③ 내 사진 1장 첨부하고 보내기. 더 해 보고 싶으면 맨 아래 <b>🛠 버튼으로 나만의 스타일 만들기</b>로!</div>
   <h3 class="xp-ex-h" style="margin-top:1rem">📋 그대로 따라 쓰는 예시 프롬프트 <span class="note"><span class="xp-bk">[대괄호]</span> 부분만 내 마음대로 바꿔요</span></h3>
@@ -3511,10 +3513,13 @@ details.tpdet{margin-bottom:3em!important}
     </div>
   </div>
 
+</div></article>
 </div></section>
 
 <section class="block" id="xmCardSec"><div class="wrap">
-  <span class="eyebrow">🎄 SECTION 2</span><h2 class="sec">크리스마스 카드 만들기</h2>
+<article class="stepcard xm-card" id="xmCardSecC"><div class="head" role="button" tabindex="0"><span class="num">2</span><h3>🎄 크리스마스 카드 만들기 <span class="note">사진 없이도 OK</span></h3><span class="chev">▼</span></div>
+<div class="m-body">
+  
   <div class="xm-cars">
     <div class="xm-car n" data-xcar>
       <div class="xm-car-top"><b>🎨 ① 사진 없이 만든 예시</b><small>버튼으로 생김새를 골랐어요</small></div>
@@ -3554,7 +3559,7 @@ details.tpdet{margin-bottom:3em!important}
   </div>
   <div class="xm-pick-h" style="margin-top:6px"><span class="xm-step">STEP 2</span><b>버튼으로 카드 꾸미기</b> <span>고르면 오른쪽 프롬프트가 바로 바뀌어요</span></div>
   <div class="xm-safe" id="xmSafe" hidden>🔒 <b>사진을 쓰기 전에 꼭 지켜요</b><br>① <b>내 사진만</b> 써요. 친구·가족 얼굴은 허락 없이 올리지 않아요.<br>② Gemini 왼쪽 위 <b>임시 채팅</b>을 켜고 해요. 대화가 기록에 남지 않고 학습에도 쓰이지 않아요. 대신 창을 닫으면 사라지니 <b>결과가 나오면 바로 저장</b>해요.<br>③ 망설여지면 <b>① 사진 없이</b>로 해도 충분히 멋져요.</div>
-  <p class="note" id="xmCamHint" hidden style="margin:-.6rem 0 1rem">📷 사진이 없으면 위 <a href="#xmPro" onclick="event.preventDefault();document.querySelector('.xp-cam').scrollIntoView({behavior:'smooth',block:'center'})">노트북 카메라로 찍는 방법</a>을 봐요.</p>
+  <p class="note" id="xmCamHint" hidden style="margin:-.6rem 0 1rem">📷 사진이 없으면 위 <a href="#xmPro" onclick="event.preventDefault();document.getElementById('xmProC').classList.remove('collapsed');document.querySelector('.xp-cam').scrollIntoView({behavior:'smooth',block:'center'})">노트북 카메라로 찍는 방법</a>을 봐요.</p>
   <div class="bench xm-bench">
     <div class="left" id="xmOpts"></div>
     <div class="right">
@@ -3571,6 +3576,7 @@ details.tpdet{margin-bottom:3em!important}
     </div>
   </div>
   <div class="tip" style="margin-top:1.6rem">✋ <b>이건 넣지 않아요</b>: 실제 회사 이름과 로고(CJ, 삼성 등), 학교 이름, 내 실명. 상표와 개인정보 때문이에요. 카드에는 <b>직무 이름</b>과 <b>내 포부</b>만 넣어요.</div>
+</div></article>
 </div></section>
 
 <script id="xp-js">
@@ -3663,7 +3669,7 @@ details.tpdet{margin-bottom:3em!important}
     b.parentElement.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", c === b));
     render(b.dataset.xpw ? "w" : b.dataset.xpf ? "f" : b.dataset.xps ? "s" : b.dataset.xpu ? "u" : b.dataset.xpp ? "p" : (b.dataset.xpb || b.dataset.xpt) ? "b" : "k");
   });
-  document.addEventListener("click", (e) => { const s = e.target.closest("a.xm-sec"); if (s) { e.preventDefault(); const t = document.querySelector(s.getAttribute("href")); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); } });
+  document.addEventListener("click", (e) => { const s = e.target.closest("a.xm-sec"); if (s) { e.preventDefault(); const t = document.querySelector(s.getAttribute("href")); if (t) { const c = t.querySelector(".stepcard"); if (c) c.classList.remove("collapsed"); t.scrollIntoView({ behavior: "smooth", block: "start" }); } } });
   document.addEventListener("click", (e) => { const g = e.target.closest("[data-xpk-go]"); if (!g) return; const b = document.querySelector('#xpKind [data-xpk="' + g.dataset.xpkGo + '"]'); if (b) { b.click(); b.closest(".bench").scrollIntoView({ behavior: "smooth", block: "start" }); } });
   document.addEventListener("input", (e) => { if (e.target.id === "xpVpName" || e.target.id === "xpVpJob") render("n"); if (e.target.id === "xpWords") render("w");
   });
