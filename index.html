@@ -1064,6 +1064,7 @@ body:not(.teacher) .sgbtn{display:none}
 .bm-pbox{position:relative;outline:3px solid #E8B895;outline-offset:3px;border-radius:14px;scroll-margin-top:150px}
 .bm-lt{position:absolute;top:0;left:-98px;z-index:3;width:98px;padding:8px 0 8px 26px;border:0;cursor:pointer;font-family:inherit;color:#fff;background:#D9804A;clip-path:polygon(30% 0,100% 0,100% 100%,30% 100%,0 50%);display:flex;flex-direction:column;align-items:center;line-height:1.05;transition:transform .12s,background .12s}
 .bm-lt:hover{transform:translateX(-3px);background:#C06C38}
+.bm-flash{animation:bmfl 2s ease}@keyframes bmfl{0%,100%{box-shadow:0 0 0 0 rgba(217,128,74,0)}15%,45%,75%{box-shadow:0 0 0 6px rgba(217,128,74,.85)}30%,60%{box-shadow:0 0 0 2px rgba(217,128,74,.3)}}
 .bm-lt small{font-size:.62rem;font-weight:800}
 .bm-lt b{font-size:1.25rem;margin:2px 0}
 .bm-lt[hidden]{display:none}
@@ -3300,11 +3301,11 @@ details.tpdet{margin-bottom:3em!important}
 </article>
 
 <article class="stepcard" id="f6">
-  <div class="head" role="button" tabindex="0"><span class="num">6</span><h3>🎤 면접 꼬리질문</h3><span class="teacher-only skiptag">⏩ 시간 없으면 시연 1명만</span><span class="badge practice">✍️ 실습</span><button class="donebtn" type="button">완료</button><span class="chev">▼</span></div>
+  <div class="head" role="button" tabindex="0"><span class="num">6</span><h3>🎤 면접 꼬리질문</h3><span class="badge practice">✍️ 실습</span><button class="donebtn" type="button">완료</button><span class="chev">▼</span></div>
   <div class="m-body">
     <div class="frename fcenter"><img src="img/interview_not_test.jpg" alt="면접은 정답을 맞히는 시험이 아닙니다. 내 자소서 속에 담긴 나의 진짜 이야기를, 내 목소리로 직접 들려주는 시간입니다." loading="lazy"></div>
     <div class="wslides pp-ws pp-mini" data-wslides>
-    <div class="ws-top"><span>🎤 면접 들어가기 전에</span><span class="teacher-only skiptag" title="시간 없으면 넘기기">⏩</span><span class="pp-lock">👀 선생님 화면을 함께 봐요</span><span class="ws-count"></span></div>
+    <div class="ws-top"><span>🎤 면접 들어가기 전에</span><span class="pp-lock">👀 선생님 화면을 함께 봐요</span><span class="ws-count"></span></div>
     <div class="ws-stage">
             <section class="ws-slide ws-imgslide on"><a href="img/ppt3_2.jpg" target="_blank" rel="noopener" title="크게 보기"><img src="img/ppt3_2.jpg" alt="24명 중 유일하게 탈락했던 한 사람의 비밀: 마윈" loading="lazy"></a></section>
       <section class="ws-slide ws-imgslide"><a href="img/ppt3_5.jpg" target="_blank" rel="noopener" title="크게 보기"><img src="img/ppt3_5.jpg" alt="면접관은 당신을 시험하기 위해 괴상한 질문을 던지지 않습니다" loading="lazy"></a></section>
@@ -3321,6 +3322,10 @@ details.tpdet{margin-bottom:3em!important}
       <li>AI가 질문하면 내 말로 답해요. <b>수업 후 혼자 연습할 때는</b> 마이크 🎤 버튼을 누르고 소리 내어 말하면 글자로 들어가요.</li>
       <li>AI가 알려 주는 "더 좋은 답"을 듣고, 같은 질문에 한 번 더 말해 봐요.</li>
     </ol>
+    <details class="dans teacher-only" style="margin:0 0 14px"><summary>🧪 선생님 시연용 · 람람람 답변 예시 (꼬리질문은 매번 달라요. 비슷한 질문에 골라 쓰기)</summary>
+      <div class="dans-row"><b>숫자를 물으면 (폐기 5~6개 → 2~3개)</b><p>점장님이 쓰시는 폐기 기록표에 주말마다 버린 개수를 적었어요. 순서를 지키기 전 한 달은 주말 오전에 5~6개였는데, 지킨 다음 한 달은 2~3개였어요. 정확히 제가 잰 건 아니고 기록표를 같이 본 거예요.</p><button class="chip dans-copy" type="button" data-dans="점장님이 쓰시는 폐기 기록표에 주말마다 버린 개수를 적었어요. 순서를 지키기 전 한 달은 주말 오전에 5~6개였는데, 지킨 다음 한 달은 2~3개였어요. 정확히 제가 잰 건 아니고 기록표를 같이 본 거예요.">복사</button></div><div class="dans-row"><b>역할을 물으면 (그 방법, 누가 만들었나요?)</b><p>한 칸씩 도는 순서는 점장님이 알려 주신 방법이에요. 저는 그 순서를 바쁜 날에도 빠짐없이 지켰고, 새 물건이 들어오면 꼭 뒤에 넣었어요. 나중에 점장님이 평일 근무자도 같은 순서로 하자고 하셨어요.</p><button class="chip dans-copy" type="button" data-dans="한 칸씩 도는 순서는 점장님이 알려 주신 방법이에요. 저는 그 순서를 바쁜 날에도 빠짐없이 지켰고, 새 물건이 들어오면 꼭 뒤에 넣었어요. 나중에 점장님이 평일 근무자도 같은 순서로 하자고 하셨어요.">복사</button></div><div class="dans-row"><b>왜 그렇게 했는지 물으면</b><p>유통기한 지난 우유가 손님 손에 갈 뻔한 걸 본 적이 있어서요. 바쁜 주말일수록 실수가 나기 쉬우니까, 정해진 순서를 지키는 게 제일 확실하다고 생각했어요. 품질관리도 같은 일이라고 생각해요.</p><button class="chip dans-copy" type="button" data-dans="유통기한 지난 우유가 손님 손에 갈 뻔한 걸 본 적이 있어서요. 바쁜 주말일수록 실수가 나기 쉬우니까, 정해진 순서를 지키는 게 제일 확실하다고 생각했어요. 품질관리도 같은 일이라고 생각해요.">복사</button></div><div class="dans-row"><b>막혔을 때 (솔직하게)</b><p>그 부분은 제가 정확히 기억이 안 나서, 확인하고 말씀드리겠습니다. 다만 제가 직접 한 건 매번 순서를 지킨 거였어요.</p><button class="chip dans-copy" type="button" data-dans="그 부분은 제가 정확히 기억이 안 나서, 확인하고 말씀드리겠습니다. 다만 제가 직접 한 건 매번 순서를 지킨 거였어요.">복사</button></div>
+      <p class="note" style="margin:.5rem 0 0">💡 시연 포인트: 일부러 ‘막혔을 때’ 답도 한 번 보여 주세요. "모르면 지어내지 말고 솔직하게"가 면접의 기본이에요.</p>
+    </details>
     <div class="prompt"><div class="prompt-head">같은 대화에서: 면접 꼬리질문 2개<button class="copy" type="button" data-copy="pf6">복사</button></div><pre id="pf6"></pre></div>
     <p class="note">답하다가 막히면 그 문장은 <b>내가 설명할 수 없는 문장</b>이에요. 양식으로 돌아가 내 말로 고쳐요.</p>
   </div>
@@ -6070,7 +6075,9 @@ document.addEventListener('click',function(e){
           box.classList.add("bm-pbox");
           const lt = document.createElement("button"); lt.type = "button"; lt.className = "bm-lt"; lt.title = "단계·프롬프트 목록 열기";
           lt.innerHTML = `<small>${P.pre}-${n}</small><b>✍️</b><small>프롬프트</small>`;
-          lt.addEventListener("click", (e) => { e.stopPropagation(); openPop(P, c, lt); });
+          lt.addEventListener("click", (e) => { e.stopPropagation();
+            if (lt.dataset.side === "r") { box.scrollIntoView({ behavior: "smooth", block: "center" }); box.classList.remove("bm-flash"); void box.offsetWidth; box.classList.add("bm-flash"); setTimeout(() => box.classList.remove("bm-flash"), 2200); return; }
+            openPop(P, c, lt); });
           lt._box = box; c.appendChild(lt);
         });
       }
@@ -6085,8 +6092,10 @@ document.addEventListener('click',function(e){
       if (!box.getClientRects().length || card.classList.contains("collapsed")) { t.hidden = true; return; }
       t.hidden = false;
       const cr = card.getBoundingClientRect(), br = box.getBoundingClientRect();
-      const rt = wide && (br.left - cr.left) > cr.width * 0.35; /* 오른쪽 칸 프롬프트는 오른쪽 책갈피 */
-      t.classList.toggle("rt", rt);
+      const rt = wide && (br.left - cr.left) > cr.width * 0.35; /* 오른쪽 칸 프롬프트: 책갈피는 왼쪽 그대로, 누르면 그 상자로 이동·반짝 */
+      t.classList.remove("rt"); t.dataset.side = rt ? "r" : "l";
+      const lab = t.querySelector("small:last-child"); if (lab) lab.textContent = rt ? "프롬프트 →" : "프롬프트";
+      t.title = rt ? "오른쪽 프롬프트 상자로 이동" : "단계·프롬프트 목록 열기";
       t.style.top = (br.top - cr.top + (wide ? 4 : -14)) + "px";
       t.style.left = wide ? "" : (br.left - cr.left + 12) + "px";
     });
