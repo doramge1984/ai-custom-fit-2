@@ -1350,10 +1350,15 @@ details.tpdet{margin-bottom:3em!important}
 @media (max-width:760px){.xm-cars{grid-template-columns:1fr}}
 .xm-gal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 14px}.xm-gal figure{margin:0;background:#fff;border:1.5px solid #e6ece4;border-radius:16px;overflow:hidden}.xm-gal img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}.xm-gal figcaption{padding:10px 12px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;font-size:.92rem}
 @media (max-width:760px){.xm-gal{grid-template-columns:1fr 1fr}}
-.xp-ex-h{margin:2rem 0 .8rem;font-size:1.15rem;color:#0B3D2E}.xp-bk{background:#fff3c4;color:#8a5a00;border-radius:4px;padding:0 2px;font-weight:700}
+.xp-ex-h{margin:2rem 0 .8rem;font-size:1.15rem;color:#0B3D2E}.xp-bk{background:#e3efff;color:#1a56b8;border-radius:4px;padding:0 2px;font-weight:700}
 .xp-recipe{display:grid;grid-template-columns:260px 1fr;gap:18px;background:#fff;border:1.5px solid #e6ece4;border-radius:18px;padding:14px;margin:0 0 14px}.xp-recipe img{width:100%;border-radius:12px}.xp-recipe h4{margin:.2rem 0 .6rem;font-size:1.1rem}
 @media (max-width:760px){.xp-recipe{grid-template-columns:1fr}}
 .xm-today{box-shadow:0 0 0 3px #ffd6cc,0 10px 28px rgba(192,57,43,.15)}.xm-today .num{background:linear-gradient(135deg,#c0392b,#e2725b)}
+.xg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.xg{margin:0;background:#fff;border:1.5px solid #e6ece4;border-radius:18px;overflow:hidden}.xg img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top}.xg figcaption{padding:10px 12px;display:flex;flex-direction:column;gap:8px}.xg-btns{display:flex;flex-wrap:wrap;gap:6px}.xg-btns .copy{position:static}
+@media (max-width:760px){.xg-grid{grid-template-columns:1fr}}
+.xm-more-h{padding-top:0;padding-bottom:0}
+.xt-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 24px;align-items:center}.xt-top .xt-ex{grid-row:span 2}.xt-howto{margin:0;padding-left:1.4rem;line-height:1.7;font-size:1.02rem}.xt-howto li{margin:0 0 .5rem}.xt-howto small{display:block;color:#6b7280;font-size:.85rem}.xt-more{margin:0;justify-self:start;background:#fff5f3;border:1.5px solid #ffd6cc;border-radius:999px;padding:8px 16px;color:#a5281b}
+@media (max-width:900px){.xt-top{grid-template-columns:1fr}}
 .xt-ex{display:flex;align-items:center;justify-content:center;gap:14px;margin:0}.xt-ex figure{margin:0;text-align:center;width:min(260px,40%)}.xt-ex img{width:100%;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.12)}.xt-ex figcaption{margin-top:6px;font-weight:700;color:#0B3D2E}.xt-arr{font-size:2rem;color:#c0392b;font-weight:800}
 .xt-steps{display:grid;grid-template-columns:1fr 1fr;gap:16px}.xt-step h4{margin:0 0 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.xt-step h4 small{font-weight:500;color:#6b7280}.xt-n{display:inline-flex;width:28px;height:28px;border-radius:50%;background:#0B3D2E;color:#fff;align-items:center;justify-content:center;font-weight:800}
 .xt-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,150px);gap:8px;margin:0 0 8px}.xt-in input{width:100%;box-sizing:border-box}
@@ -3359,25 +3364,32 @@ details.tpdet{margin-bottom:3em!important}
   <h1>미래의 나, <span class="hl">이미지로 만들기</span></h1>
   <p class="sub"><b>멋지게 살고 있는 미래의 나</b>를 이미지로 만들어요. 둘 중 하나를 골라요. 버튼만 고르면 프롬프트가 완성돼요.</p>
   <div class="xm-secs">
-    <a class="xm-sec p" href="#xmToday" style="grid-column:1/-1;border-color:#c0392b;background:#fff5f3"><span class="xm-sec-ic">⭐</span><b>오늘 함께 만들기 · 나를 닮은 피규어 크리스마스 카드</b><small>피규어 만들기 → 크리스마스 카드로 바꾸기 (2단계)</small></a>
-    <a class="xm-sec p" href="#xmPro"><span class="xm-sec-ic">📸</span><b>① SNS 프로필 사진 ⭐추천</b><small>내 사진으로 만드는 프로필 · 피규어·흑백·두들</small></a>
-    <a class="xm-sec" href="#xmCardSec"><span class="xm-sec-ic">🎄</span><b>② 크리스마스 카드</b><small>캐릭터로 그린 미래의 나 · 사진 없이도 OK</small></a>
+    <a class="xm-sec p" href="#xmToday"><span class="xm-sec-ic">🎄</span><b>① 나를 닮은 캐릭터 + 크리스마스 카드</b><small>⭐ 오늘 함께 · 사진 한 장으로</small></a>
+    <a class="xm-sec" href="#xmGal"><span class="xm-sec-ic">📸</span><b>② 프롬프트만 바꾸면, 프로필 사진도</b><small>흑백 · 내추럴 · 비즈니스 전신</small></a>
   </div>
-  <p class="note" style="margin:0 0 12px">🙋 사진 찍기가 어렵거나 싫으면 <b>② 크리스마스 카드</b>로 가요. 사진 없이도 멋지게 만들 수 있어요.</p>
+  <p class="note" style="margin:0 0 12px">🙋 사진 찍기가 어렵거나 싫으면 맨 아래 <b>➕ 더 해 보기 → 사진 없이 크리스마스 카드</b>로 가요. 사진 없이도 멋지게 만들 수 있어요.</p>
   <div class="pills"><span class="pill">도구 · <b>Gemini 이미지 만들기</b></span><span class="pill">시간 · <b>10~15분</b></span></div>
 </div></section>
 
 
 <section class="block" id="xmToday"><div class="wrap">
-<article class="stepcard xm-card xm-today" id="xmTodayC"><div class="head" role="button" tabindex="0"><span class="num">⭐</span><h3>오늘 함께 만들기 · 나를 닮은 피규어 크리스마스 카드 <span class="note">2단계 · 15분</span></h3><span class="chev">▼</span></div>
+<article class="stepcard xm-card xm-today" id="xmTodayC"><div class="head" role="button" tabindex="0"><span class="num">1</span><h3>사진 한 장으로 나를 닮은 캐릭터와 크리스마스 카드까지 <span class="note">⭐ 오늘 함께 · 15분</span></h3><span class="chev">▼</span></div>
 <div class="m-body">
   <p class="lead" style="margin:0">내 사진 1장으로 <b>나를 닮은 3D 피규어</b>를 만들고, 그 그림을 <b>크리스마스 카드</b>로 바꿔요. 같은 대화창에서 이어서 해요.</p>
   <details class="xp-cam" style="margin:0"><summary>📷 사진이 없으면: 노트북 카메라로 찍기 (1분)</summary><div class="xp-cam-in"><ol><li>화면 아래 <b>검색창</b>에 <b>카메라</b> → <b>카메라 앱</b> 열기</li><li>밝은 곳에서 얼굴과 어깨가 보이게 정면으로 찍기</li><li>Gemini <b>+ → 파일 업로드 → 사진 → 카메라 앨범</b>에서 고르기</li></ol><img class="shot" src="img/win_camera.jpg" alt="윈도우 검색창에 카메라를 입력한 화면" loading="lazy"></div></details>
+  <div class="xt-top">
   <div class="xt-ex"><figure><img src="img/xp_figure.jpg" alt="카페에서 커피잔을 든 3D 피규어" loading="lazy"><figcaption><b>1</b> 피규어 만들기</figcaption></figure><span class="xt-arr">→</span><figure><img src="img/xt_card.jpg" alt="산타 모자를 쓴 피규어와 Merry Christmas 글자, 올해도 고마워 사랑해 from Aejin 메시지 카드가 있는 크리스마스 카드" loading="lazy"><figcaption><b>2</b> 크리스마스 카드로 바꾸기</figcaption></figure></div>
+  <ol class="xt-howto">
+    <li><b>아래 🧸 피규어 프롬프트</b>를 복사해요.</li>
+    <li><b>Gemini에 내 얼굴 사진</b>을 올려요.<small>💡 증명사진처럼 정면 사진을 넣으면 더 예쁘게 나와요</small></li>
+    <li><b>붙여 넣기 → 전송</b>해요.<small><span class="xp-bk">[파란 괄호]</span>만 바꾸면 포즈·배경이 달라져요</small></li>
+  </ol>
+  <p class="xt-more">🎄 그림이 나오면, <b>크리스마스 한 줄</b> 더!</p>
+  </div>
   <div class="xt-steps">
     <div class="xt-step"><h4><span class="xt-n">1</span> 피규어 만들기 <small>내 사진 1장 첨부 + 붙여 넣기</small></h4>
       <div class="prompt"><div class="prompt-head">🧸 나를 닮은 3D 캐릭터 피규어<button class="copy" type="button" data-copy="xtP1">복사</button></div><pre id="xtP1" data-plain="업로드한 사진 속 인물을 기반으로, 귀엽고 스타일화된 3D 캐릭터 피규어를 생성해 주세요. 사진 속 얼굴 특징, 헤어스타일과 의상 색상을 그대로 반영해, 실제 인물을 알아볼 수 있게 만들어 주세요. 피규어는 [따뜻한 커피잔을 들고 편안하게 앉아 있는] 포즈로, [밝고 다정한] 표정을 지어 주세요. 배경은 [아늑한 카페 내부]로 설정하되, 부드러운 파스텔 톤으로 단순하게 표현해 주세요. 피규어는 실제 판매되는 장난감처럼 보이도록 약간의 광택과 함께 세부 묘사를 더해 주세요.">업로드한 사진 속 인물을 기반으로, 귀엽고 스타일화된 3D 캐릭터 피규어를 생성해 주세요. 사진 속 얼굴 특징, 헤어스타일과 의상 색상을 그대로 반영해, 실제 인물을 알아볼 수 있게 만들어 주세요. 피규어는 <span class="xp-bk">[따뜻한 커피잔을 들고 편안하게 앉아 있는]</span> 포즈로, <span class="xp-bk">[밝고 다정한]</span> 표정을 지어 주세요. 배경은 <span class="xp-bk">[아늑한 카페 내부]</span>로 설정하되, 부드러운 파스텔 톤으로 단순하게 표현해 주세요. 피규어는 실제 판매되는 장난감처럼 보이도록 약간의 광택과 함께 세부 묘사를 더해 주세요.</pre></div>
-      <p class="note" style="margin:.3rem 0 0"><span class="xp-bk">[노란 부분]</span>은 바꿔도 돼요. 예: [노트북으로 일하는] 포즈, [자신감 있는] 표정, [해외 출장 가는 공항] 배경</p></div>
+      <p class="note" style="margin:.3rem 0 0"><span class="xp-bk">[파란 괄호]</span>만 바꾸면 포즈·배경이 달라져요. 예: [노트북으로 일하는] 포즈, [자신감 있는] 표정, [해외 출장 가는 공항] 배경</p></div>
     <div class="xt-step"><h4><span class="xt-n">2</span> 크리스마스 카드로 바꾸기 <small>같은 대화창에 이어서 보내기</small></h4>
       <div class="xt-in"><label class="field">카드 메시지<input id="xtMsg" value="올해도 고마워, 사랑해" maxlength="20"></label><label class="field">보내는 사람 (영어)<input id="xtFrom" value="" placeholder="예: Aejin" maxlength="14"></label></div>
       <div class="prompt"><div class="prompt-head">🎄 크리스마스 카드로 바꾸기<button class="copy" type="button" data-copy="xtP2">복사</button></div><pre id="xtP2"></pre></div>
@@ -3404,8 +3416,21 @@ details.tpdet{margin-bottom:3em!important}
 })();
 </script>
 
+
+<section class="block" id="xmGal"><div class="wrap">
+<article class="stepcard xm-card" id="xmGalC"><div class="head" role="button" tabindex="0"><span class="num">2</span><h3>프롬프트만 바꾸면, 프로필 사진도 <span class="note">시간이 남으면 · 내 사진 그대로 다시 써요</span></h3><span class="chev">▼</span></div>
+<div class="m-body">
+  <div class="xg-grid">
+    <figure class="xg"><img src="img/xp_bw.jpg" alt="흑백 터틀넥 프로필 예시" loading="lazy"><figcaption><b>📸 흑백 프로필</b><span class="xg-btns"><button class="copy" type="button" data-copy="xpBw">프롬프트 복사</button><a class="chip" href="https://share.gemini.google/tjfKFA3nE3Zw" target="_blank" rel="noopener">💬 예시 대화</a><button class="chip" type="button" data-xg-see="xpBw">✏️ 프롬프트 보기</button></span></figcaption></figure>
+    <figure class="xg"><img src="img/xp_bw2.jpg" alt="흰 셔츠 내추럴 흑백 프로필 예시" loading="lazy"><figcaption><b>🌿 내추럴 프로필</b><span class="xg-btns"><button class="copy" type="button" data-copy="xpBw2">프롬프트 복사</button><a class="chip" href="https://share.gemini.google/ZX1AvszOoJeX" target="_blank" rel="noopener">💬 예시 대화</a><button class="chip" type="button" data-xg-see="xpBw2">✏️ 프롬프트 보기</button></span></figcaption></figure>
+    <figure class="xg"><img src="img/xp_cobalt_me.jpg" alt="코발트 블루 비즈니스 전신 프로필 예시" loading="lazy"><figcaption><b>💼 비즈니스 전신 프로필</b><span class="xg-btns"><button class="copy" type="button" data-copy="xpCoMe">프롬프트 복사</button><a class="chip" href="https://share.gemini.google/iR0Wgya1gnTw" target="_blank" rel="noopener">💬 예시 대화</a><button class="chip" type="button" data-xg-see="xpCoMe">✏️ 프롬프트 보기</button></span></figcaption></figure>
+  </div>
+  <p class="note" style="margin:0">💡 <span class="xp-bk">[파란 괄호]</span>를 바꾸려면 <b>✏️ 프롬프트 보기</b>를 눌러요. 🔒 내 사진만 쓰고, <b>실제 이력서 사진으로는 쓰지 않아요.</b></p>
+</div></article>
+</div></section>
+<section class="block xm-more-h"><div class="wrap"><h3 class="xp-ex-h" style="margin:0">➕ 더 해 보기 <span class="note">다른 예시와 버튼으로 직접 조립하기 · 사진 없이 크리스마스 카드</span></h3></div></section>
 <section class="block" id="xmPro"><div class="wrap">
-<article class="stepcard xm-card" id="xmProC"><div class="head" role="button" tabindex="0"><span class="num">1</span><h3>📸 SNS 프로필 사진 만들기 <span class="note">⭐ 추천 · 내 사진으로</span></h3><span class="chev">▼</span></div>
+<article class="stepcard xm-card" id="xmProC"><div class="head" role="button" tabindex="0"><span class="num">+</span><h3>📸 SNS 프로필 사진 더 만들기 <span class="note">예시 5개 + 버튼 조립</span></h3><span class="chev">▼</span></div>
 <div class="m-body">
   
   <p class="lead">내 사진 1장으로 <b>미래의 나 프로필 사진</b>을 만들어요. <b>SNS·포트폴리오 프로필용</b>이에요. 면접 복장도 미리 입어 볼 수 있어요.</p>
@@ -3430,7 +3455,7 @@ details.tpdet{margin-bottom:3em!important}
 [구도] 세로 전신, 패션 화보처럼 카메라를 무릎 높이로 조금 낮춰서 다리가 길어 보이게. 하이웨이스트 바지와 발등이 보이는 구두로 다리 라인이 길게 이어지게. 몸은 30도쯤 돌리고 한쪽 다리에 체중, 한 손은 바지 주머니에, 다른 손은 재킷 깃을 가볍게. 얼굴은 살짝 옆을 보며 턱을 조금 들기. 머리부터 발끝까지 잘리지 않게.
 [질감] 실제 패션 화보처럼 옷감과 피부 결이 살아 있게. 안경은 원본 사진에 있을 때만. 과한 미소나 런웨이 같은 과장된 포즈는 안 돼.
 [지킬 것] 글자·로고·워터마크 없이. 손·눈·치아가 어색하지 않게. 화면에는 나 한 사람만.</pre></div>
-      <p class="note" style="margin:.4rem 0 .3rem">노란 부분을 바꿔요. 예: 복장 "흰 셔츠에 회색 니트", 표정 "자신감 있는 미소", 배경 "따뜻한 베이지"</p>
+      <p class="note" style="margin:.4rem 0 .3rem">파란 부분을 바꿔요. 예: 복장 "흰 셔츠에 회색 니트", 표정 "자신감 있는 미소", 배경 "따뜻한 베이지"</p>
       <p class="note" style="margin:0 0 .5rem">📐 [구도]에 <b>다리가 길어 보이는 화보 구도</b>가 들어 있어요. 몸을 바꾸지 않고 <b>카메라 각도와 옷 라인</b>으로 길어 보이게 하는 사진관 방법이에요.</p>
       <a class="linkbtn" href="https://share.gemini.google/iR0Wgya1gnTw" target="_blank" rel="noopener">💬 예시 대화 보기 ↗</a>
     </div>
@@ -3481,7 +3506,7 @@ details.tpdet{margin-bottom:3em!important}
 [낙서 글자] 인물 주변에 손글씨로 <span class="xp-bk">"도전", "자신감", "나답게"</span>만 넣어 줘. 한글은 오타 없이 또렷하게, 얼굴과 몸은 가리지 마.
 [구도] 세로 2:3, 의자와 운동화까지 보이는 전신. 부드러운 소프트박스 조명, 의자 아래 은은한 그림자.
 [지킬 것] 로고·워터마크 없이. 손가락·눈·신발·의자 모양이 어색하지 않게. 화면에는 나 한 사람만.</pre></div>
-      <p class="note" style="margin:.4rem 0 .5rem">노란 부분을 바꿔요. 예: 낙서 글자 "성실", "꼼꼼", "빛나게" / 옷차림 "흰 셔츠, 검은 바지, 흰 운동화"</p>
+      <p class="note" style="margin:.4rem 0 .5rem">파란 부분을 바꿔요. 예: 낙서 글자 "성실", "꼼꼼", "빛나게" / 옷차림 "흰 셔츠, 검은 바지, 흰 운동화"</p>
       <a class="linkbtn" href="https://share.gemini.google/t0L7HEM6QGuQ" target="_blank" rel="noopener">💬 예시 대화 보기 ↗</a>
     </div>
   </div>
@@ -3560,7 +3585,7 @@ details.tpdet{margin-bottom:3em!important}
 </div></section>
 
 <section class="block" id="xmCardSec"><div class="wrap">
-<article class="stepcard xm-card" id="xmCardSecC"><div class="head" role="button" tabindex="0"><span class="num">2</span><h3>🎄 크리스마스 카드 만들기 <span class="note">사진 없이도 OK</span></h3><span class="chev">▼</span></div>
+<article class="stepcard xm-card" id="xmCardSecC"><div class="head" role="button" tabindex="0"><span class="num">+</span><h3>🎄 사진 없이 크리스마스 카드 만들기 <span class="note">사진이 어렵거나 싫으면</span></h3><span class="chev">▼</span></div>
 <div class="m-body">
   
   <div class="xm-cars">
@@ -3712,6 +3737,7 @@ details.tpdet{margin-bottom:3em!important}
     b.parentElement.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", c === b));
     render(b.dataset.xpw ? "w" : b.dataset.xpf ? "f" : b.dataset.xps ? "s" : b.dataset.xpu ? "u" : b.dataset.xpp ? "p" : (b.dataset.xpb || b.dataset.xpt) ? "b" : "k");
   });
+  document.addEventListener("click", (e) => { const g = e.target.closest("[data-xg-see]"); if (!g) return; const pre = document.getElementById(g.dataset.xgSee); if (!pre) return; const c = pre.closest(".stepcard"); if (c) c.classList.remove("collapsed"); const r = pre.closest(".xp-recipe") || pre; r.scrollIntoView({ behavior: "smooth", block: "center" }); r.classList.remove("bm-flash"); void r.offsetWidth; r.classList.add("bm-flash"); });
   document.addEventListener("click", (e) => { const s = e.target.closest("a.xm-sec"); if (s) { e.preventDefault(); const t = document.querySelector(s.getAttribute("href")); if (t) { const c = t.querySelector(".stepcard"); if (c) c.classList.remove("collapsed"); t.scrollIntoView({ behavior: "smooth", block: "start" }); } } });
   document.addEventListener("click", (e) => { const g = e.target.closest("[data-xpk-go]"); if (!g) return; const b = document.querySelector('#xpKind [data-xpk="' + g.dataset.xpkGo + '"]'); if (b) { b.click(); b.closest(".bench").scrollIntoView({ behavior: "smooth", block: "start" }); } });
   document.addEventListener("input", (e) => { if (e.target.id === "xpVpName" || e.target.id === "xpVpJob") render("n"); if (e.target.id === "xpWords") render("w");
@@ -6210,7 +6236,7 @@ const show = () => {
 const tb = () => { const t = document.querySelector(".topbar"); document.documentElement.style.setProperty("--tb", (getComputedStyle(t).position === "sticky" ? t.offsetHeight : 0) + "px"); };
 window.addEventListener("resize", tb); tb();
 window.addEventListener("hashchange", show);
-document.querySelectorAll(".stepcard").forEach((c) => { if (c.id !== "xmTodayC") c.classList.add("collapsed"); }); /* 처음엔 모든 단계 닫힘 (오늘 함께 만들기는 열림) */
+document.querySelectorAll(".stepcard").forEach((c) => { if (c.id !== "xmTodayC" && c.id !== "xmGalC") c.classList.add("collapsed"); }); /* 처음엔 모든 단계 닫힘 (오늘 함께 만들기는 열림) */
 document.querySelectorAll(".stepcard .head").forEach((h) => {
   const tog = (e) => { if (e.target.closest(".donebtn")) return; h.parentElement.classList.toggle("collapsed"); };
   h.addEventListener("click", tog);
