@@ -1361,7 +1361,8 @@ details.tpdet{margin-bottom:3em!important}
 .xt-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 24px;align-items:center}.xt-top .xt-ex{grid-row:span 2}.xt-howto{margin:0;padding-left:1.4rem;line-height:1.7;font-size:1.02rem}.xt-howto li{margin:0 0 .5rem}.xt-howto small{display:block;color:#6b7280;font-size:.85rem}.xt-more{margin:0;justify-self:start;background:#fff5f3;border:1.5px solid #ffd6cc;border-radius:999px;padding:8px 16px;color:#a5281b}
 @media (max-width:900px){.xt-top{grid-template-columns:1fr}}
 .xt-ex{display:flex;align-items:center;justify-content:center;gap:14px;margin:0}.xt-ex figure{margin:0;text-align:center;width:min(260px,40%)}.xt-ex img{width:100%;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.12)}.xt-ex figcaption{margin-top:6px;font-weight:700;color:#0B3D2E}.xt-arr{font-size:2rem;color:#c0392b;font-weight:800}
-.xt-steps{display:grid;grid-template-columns:1fr 1fr;gap:16px}.xt-step h4{margin:0 0 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.xt-step h4 small{font-weight:500;color:#6b7280}.xt-n{display:inline-flex;width:28px;height:28px;border-radius:50%;background:#0B3D2E;color:#fff;align-items:center;justify-content:center;font-weight:800}
+.xt-steps{display:grid;grid-template-columns:1fr;gap:22px}.xt-row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:18px;align-items:start}.xt-l .xt-in{grid-template-columns:1fr;margin:0 0 8px}
+@media (max-width:900px){.xt-row{grid-template-columns:1fr}}.xt-step h4{margin:0 0 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.xt-step h4 small{font-weight:500;color:#6b7280}.xt-n{display:inline-flex;width:28px;height:28px;border-radius:50%;background:#0B3D2E;color:#fff;align-items:center;justify-content:center;font-weight:800}
 .xt-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,150px);gap:8px;margin:0 0 8px}.xt-in input{width:100%;box-sizing:border-box}
 @media (max-width:900px){.xt-steps{grid-template-columns:1fr}}
 .xp-cam{background:#f4f9ff;border:1.5px solid #cfe0f5;border-radius:14px;padding:10px 16px;margin:0 0 14px}.xp-cam summary{cursor:pointer;font-weight:800;color:#1a4d8f}.xp-cam-in{display:grid;grid-template-columns:1fr 300px;gap:16px;align-items:start;margin-top:8px}.xp-cam-in ol{margin:0;padding-left:1.3rem;line-height:1.9}.xp-cam-in img{width:100%;border-radius:10px}@media (max-width:760px){.xp-cam-in{grid-template-columns:1fr}}
@@ -3389,12 +3390,10 @@ details.tpdet{margin-bottom:3em!important}
   </div>
   <div class="xt-steps">
     <div class="xt-step"><h4><span class="xt-n">1</span> 피규어 만들기 <small>내 사진 1장 첨부 + 붙여 넣기</small></h4>
-      <div class="prompt"><div class="prompt-head">🧸 나를 닮은 3D 캐릭터 피규어<button class="copy" type="button" data-copy="xtP1">복사</button></div><pre id="xtP1" data-plain="업로드한 사진 속 인물을 기반으로, 귀엽고 스타일화된 3D 캐릭터 피규어를 생성해 주세요. 사진 속 얼굴 특징, 헤어스타일과 의상 색상을 그대로 반영해, 실제 인물을 알아볼 수 있게 만들어 주세요. 피규어는 [따뜻한 커피잔을 들고 편안하게 앉아 있는] 포즈로, [밝고 다정한] 표정을 지어 주세요. 배경은 [아늑한 카페 내부]로 설정하되, 부드러운 파스텔 톤으로 단순하게 표현해 주세요. 피규어는 실제 판매되는 장난감처럼 보이도록 약간의 광택과 함께 세부 묘사를 더해 주세요.">업로드한 사진 속 인물을 기반으로, 귀엽고 스타일화된 3D 캐릭터 피규어를 생성해 주세요. 사진 속 얼굴 특징, 헤어스타일과 의상 색상을 그대로 반영해, 실제 인물을 알아볼 수 있게 만들어 주세요. 피규어는 <span class="xp-bk">[따뜻한 커피잔을 들고 편안하게 앉아 있는]</span> 포즈로, <span class="xp-bk">[밝고 다정한]</span> 표정을 지어 주세요. 배경은 <span class="xp-bk">[아늑한 카페 내부]</span>(으)로 설정하되, 부드러운 파스텔 톤으로 단순하게 표현해 주세요. 피규어는 실제 판매되는 장난감처럼 보이도록 약간의 광택과 함께 세부 묘사를 더해 주세요.</pre></div>
-      <p class="note" style="margin:.3rem 0 0"><span class="xp-bk">[파란 괄호]</span>만 바꾸면 포즈·배경이 달라져요. 예: [노트북으로 일하는] 포즈, [자신감 있는] 표정, [해외 출장 가는 공항] 배경</p></div>
+      <div class="xt-row"><div class="xt-l" id="xtL1"></div><div class="xt-r"><div class="prompt"><div class="prompt-head">🧸 나를 닮은 3D 캐릭터 피규어<button class="copy" type="button" data-copy="xtP1">복사</button></div><pre id="xtP1" data-plain="업로드한 사진 속 인물을 기반으로, 귀엽고 스타일화된 3D 캐릭터 피규어를 생성해 주세요. 사진 속 얼굴 특징, 헤어스타일과 의상 색상을 그대로 반영해, 실제 인물을 알아볼 수 있게 만들어 주세요. 피규어는 [따뜻한 커피잔을 들고 편안하게 앉아 있는] 포즈로, [밝고 다정한] 표정을 지어 주세요. 배경은 [아늑한 카페 내부]로 설정하되, 부드러운 파스텔 톤으로 단순하게 표현해 주세요. 피규어는 실제 판매되는 장난감처럼 보이도록 약간의 광택과 함께 세부 묘사를 더해 주세요.">업로드한 사진 속 인물을 기반으로, 귀엽고 스타일화된 3D 캐릭터 피규어를 생성해 주세요. 사진 속 얼굴 특징, 헤어스타일과 의상 색상을 그대로 반영해, 실제 인물을 알아볼 수 있게 만들어 주세요. 피규어는 <span class="xp-bk">[따뜻한 커피잔을 들고 편안하게 앉아 있는]</span> 포즈로, <span class="xp-bk">[밝고 다정한]</span> 표정을 지어 주세요. 배경은 <span class="xp-bk">[아늑한 카페 내부]</span>(으)로 설정하되, 부드러운 파스텔 톤으로 단순하게 표현해 주세요. 피규어는 실제 판매되는 장난감처럼 보이도록 약간의 광택과 함께 세부 묘사를 더해 주세요.</pre></div>
+      <p class="note" style="margin:.3rem 0 0"><span class="xp-bk">[파란 괄호]</span>만 바꾸면 포즈·배경이 달라져요. 예: [노트북으로 일하는] 포즈, [자신감 있는] 표정, [해외 출장 가는 공항] 배경</p></div></div></div>
     <div class="xt-step"><h4><span class="xt-n">2</span> 크리스마스 카드로 바꾸기 <small>같은 대화창에 이어서 보내기</small></h4>
-      <div class="xt-in"><label class="field">카드 메시지<input id="xtMsg" value="올해도 고마워, 사랑해" maxlength="20"></label><label class="field">보내는 사람 (영어)<input id="xtFrom" value="" placeholder="예: Aejin" maxlength="14"></label></div>
-      <div class="prompt"><div class="prompt-head">🎄 크리스마스 카드로 바꾸기<button class="copy" type="button" data-copy="xtP2">복사</button></div><pre id="xtP2"></pre></div>
-      <p class="note" style="margin:.3rem 0 0">💡 메시지는 <b>짧을수록</b> 글자가 안 틀려요. 글자가 틀리면 "글자만 다시, 한 글자도 틀리지 않게"라고 한 번 더 말해요.</p></div>
+      <div class="xt-row"><div class="xt-l"><div class="xt-in"><label class="field">카드 메시지<input id="xtMsg" value="올해도 고마워, 사랑해" maxlength="20"></label><label class="field">보내는 사람 (영어)<input id="xtFrom" value="" placeholder="예: Aejin" maxlength="14"></label></div><p class="note" style="margin:.3rem 0 0">💡 메시지는 <b>짧을수록</b> 글자가 안 틀려요. 글자가 틀리면 "글자만 다시, 한 글자도 틀리지 않게"라고 한 번 더 말해요.</p></div><div class="xt-r"><div class="prompt"><div class="prompt-head">🎄 크리스마스 카드로 바꾸기<button class="copy" type="button" data-copy="xtP2">복사</button></div><pre id="xtP2"></pre></div></div></div></div>
   </div>
   <p style="margin:0;text-align:center"><a class="linkbtn" href="https://share.gemini.google/36KA9QXARDhk" target="_blank" rel="noopener">💬 예시 대화 보기 (피규어 → 카드) ↗</a></p>
   <p class="note" style="margin:0">🔒 <b>내 사진만</b> 써요. 완성되면 바로 <b>다운로드</b>하고, 패들렛에 올려요. <a href="https://padlet.com/doramge1984/ai-custom-fit-s025nlt6jfoq2xr64v6t" target="_blank" rel="noopener">📌 패들렛 열기 ↗</a></p>
@@ -7182,7 +7181,7 @@ document.addEventListener("click", (e) => { const b = e.target.closest("#dansFil
     pre.addEventListener("input", () => { pre.dataset.plain = plain(pre); });
     pre.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.classList && e.target.classList.contains("bk-ed")) { e.preventDefault(); e.target.blur(); } });
     const tip = document.createElement("p"); tip.className = "note bk-tip"; tip.innerHTML = "✏️ <b>파란 글씨를 눌러서</b> 내 마음대로 바로 고쳐요. 고친 그대로 복사돼요.";
-    const box = pre.closest(".prompt"); if (box) box.insertAdjacentElement("beforebegin", tip);
+    const L = id === "xtP1" && document.getElementById("xtL1"); const box = pre.closest(".prompt"); if (L) L.appendChild(tip); else if (box) box.insertAdjacentElement("beforebegin", tip);
   });
   /* 피규어 빠른 고르기 */
   const fig = document.getElementById("xtP1");
@@ -7191,7 +7190,7 @@ document.addEventListener("click", (e) => { const b = e.target.closest("#dansFil
     const SETS = [["포즈", ["따뜻한 커피잔을 들고 편안하게 앉아 있는", "노트북으로 일하는", "캐리어를 끌고 걷는", "선물 상자를 안고 있는", "손 하트를 하는"]], ["표정", ["밝고 다정한", "자신감 있는", "장난스럽게 윙크하는", "환하게 웃는"]], ["배경", ["아늑한 카페 내부", "해외 출장 가는 공항", "눈 오는 크리스마스 거리", "첫 출근한 사무실", "파리 에펠탑 앞"]]];
     const wrap = document.createElement("div"); wrap.className = "bk-quick";
     wrap.innerHTML = SETS.map(([t, a], i) => '<div><b>' + t + '</b> ' + a.map((x) => '<button class="chip" type="button" data-bkq="' + i + '">' + x + "</button>").join("") + "</div>").join("");
-    fig.closest(".prompt").insertAdjacentElement("beforebegin", wrap);
+    const L1 = document.getElementById("xtL1"); if (L1) L1.appendChild(wrap); else fig.closest(".prompt").insertAdjacentElement("beforebegin", wrap);
     wrap.addEventListener("click", (e) => { const b = e.target.closest("[data-bkq]"); if (!b || !sp[+b.dataset.bkq]) return; const s = sp[+b.dataset.bkq]; s.textContent = "[" + b.textContent + "]"; fig.dataset.plain = plain(fig); s.classList.remove("xm-flash"); void s.offsetWidth; s.classList.add("xm-flash"); });
   }
 })();
