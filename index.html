@@ -3415,12 +3415,14 @@ details.tpdet{margin-bottom:3em!important}
         <button class="chip" type="button" data-xpk="hi" aria-pressed="true">화이트 하이키 프로필</button>
         <button class="chip" type="button" data-xpk="id" aria-pressed="false">여권형 증명사진 스타일</button>
         <button class="chip" type="button" data-xpk="an" aria-pressed="false">아나운서 프로필</button>
+        <button class="chip" type="button" data-xpk="ci" aria-pressed="false">시네마틱 블랙</button>
       </div></div>
       <div class="xm-g"><h4>복장<small>1개</small></h4><div class="xm-chips" id="xpWear">
         <button class="chip" type="button" data-xpw="흰 셔츠에 네이비 재킷. 단정한 면접 복장" aria-pressed="true">네이비 재킷</button>
         <button class="chip" type="button" data-xpw="깔끔한 흰 셔츠만. 단추를 끝까지 채운 단정한 차림" aria-pressed="false">흰 셔츠만</button>
         <button class="chip" type="button" data-xpw="흰 셔츠 위에 차분한 회색 니트 카디건" aria-pressed="false">회색 니트</button>
         <button class="chip" type="button" data-xpw="아이보리 트위드 재킷에 흰 블라우스(또는 흰 셔츠)" aria-pressed="false">트위드 재킷</button>
+        <button class="chip" type="button" data-xpw="무광 원단의 검은색 맞춤 수트 재킷, 안쪽은 단순한 검은 옷. 목걸이·귀걸이 같은 장식 없이" aria-pressed="false">블랙 수트</button>
         <button class="chip" type="button" data-xpw="깨끗한 남색 작업복 상의(로고 없음)" aria-pressed="false">작업복</button>
       </div></div>
       <div class="xm-g"><h4>표정<small>1개</small></h4><div class="xm-chips" id="xpFace">
@@ -3428,7 +3430,7 @@ details.tpdet{margin-bottom:3em!important}
         <button class="chip" type="button" data-xpf="이가 살짝 보이는 밝은 미소" aria-pressed="false">밝은 미소</button>
         <button class="chip" type="button" data-xpf="입을 다문 자신감 있는 표정" aria-pressed="false">자신감 있게</button>
       </div></div>
-      <p class="note">💡 원본 아이디어: 프롬프트3의 <b>'화이트 하이키 면접 프로필 사진'</b>, <b>'공기업 지원서 여권형 증명사진'</b>, <b>'내 사진으로 아나운서 프로필 사진'</b>을 학생용으로 짧게 다듬었어요. <a href="https://prompts3.com/?cat=g-profile-pro" target="_blank" rel="noopener">비즈니스 프로필 더 보기 ↗</a> (처음 뜨는 광고 동의 창은 <b>거절</b>을 눌러요)</p>
+      <p class="note">💡 원본 아이디어: 프롬프트3의 <b>'화이트 하이키 면접 프로필 사진'</b>, <b>'공기업 지원서 여권형 증명사진'</b>, <b>'내 사진으로 아나운서 프로필 사진'</b>, <b>'검은 배경 렘브란트 조명 시네마틱 스튜디오 프로필 사진'</b>을 학생용으로 짧게 다듬었어요. <a href="https://prompts3.com/?cat=g-profile-pro" target="_blank" rel="noopener">비즈니스 프로필 더 보기 ↗</a> (처음 뜨는 광고 동의 창은 <b>거절</b>을 눌러요)</p>
     </div>
     <div class="right">
       <div class="prompt"><div class="prompt-head">📸 면접 복장 프로필 만들기<button class="copy" type="button" data-copy="xpOut">복사</button></div><pre id="xpOut"></pre></div>
@@ -3455,6 +3457,10 @@ details.tpdet{margin-bottom:3em!important}
         "[배경·조명] 연한 하늘빛 회색의 매끈한 스튜디오 배경지, 위는 살짝 밝고 아래로 은은하게 어두워지는 그라데이션. 정면 위 큰 소프트박스와 아래 반사판으로 얼굴 그림자를 부드럽게, 눈에 작은 캐치라이트.",
         "[구도] 세로 2:3, 가슴 위 상반신을 가운데. 머리 위 여백은 얼굴 길이의 절반 정도, 눈높이는 위쪽 1/3 선. 어깨는 정면, 턱은 살짝 당기기.",
         "[머리·메이크업] 잔머리 없이 단정하게 정돈, 메이크업은 피부 톤만 고르게. 과한 미백이나 플라스틱 같은 피부는 안 돼."],
+      ci: ["첨부한 내 사진 1장으로 영화배우 프로필 같은 '미래의 나' 시네마틱 흉상 사진을 만들어 줘.",
+        "[배경·조명] 아무것도 없는 검은색(또는 아주 짙은 차콜) 스튜디오 배경. 왼쪽 앞 위 45도에서 크고 부드러운 주광을 비추는 렘브란트 조명, 오른쪽 얼굴은 부드러운 그림자. 턱 아래는 약한 반사판으로 너무 검지 않게.",
+        "[구도] 세로형 흉상 클로즈업, 눈높이. 몸은 오른쪽으로 15도쯤 돌리고 얼굴은 정면으로 렌즈를 봐. 얼굴은 가운데보다 살짝 왼쪽. 손은 화면에 넣지 마.",
+        "[질감] 실제 카메라로 찍은 듯한 피부 결과 머리카락. 채도는 낮고 차분하게, 검은색은 깊게. 메이크업은 아주 옅게, 과한 보정은 하지 마."],
     }[k];
     const L = [
       [T[0], "k"],
