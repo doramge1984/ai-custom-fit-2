@@ -1350,6 +1350,9 @@ details.tpdet{margin-bottom:3em!important}
 @media (max-width:760px){.xm-cars{grid-template-columns:1fr}}
 .xm-gal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 14px}.xm-gal figure{margin:0;background:#fff;border:1.5px solid #e6ece4;border-radius:16px;overflow:hidden}.xm-gal img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}.xm-gal figcaption{padding:10px 12px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;font-size:.92rem}
 @media (max-width:760px){.xm-gal{grid-template-columns:1fr 1fr}}
+.xp-ex-h{margin:2rem 0 .8rem;font-size:1.15rem;color:#0B3D2E}.xp-bk{background:#fff3c4;color:#8a5a00;border-radius:4px;padding:0 2px;font-weight:700}
+.xp-recipe{display:grid;grid-template-columns:260px 1fr;gap:18px;background:#fff;border:1.5px solid #e6ece4;border-radius:18px;padding:14px;margin:0 0 14px}.xp-recipe img{width:100%;border-radius:12px}.xp-recipe h4{margin:.2rem 0 .6rem;font-size:1.1rem}
+@media (max-width:760px){.xp-recipe{grid-template-columns:1fr}}
 .xp-cam{background:#f4f9ff;border:1.5px solid #cfe0f5;border-radius:14px;padding:10px 16px;margin:0 0 14px}.xp-cam summary{cursor:pointer;font-weight:800;color:#1a4d8f}.xp-cam-in{display:grid;grid-template-columns:1fr 300px;gap:16px;align-items:start;margin-top:8px}.xp-cam-in ol{margin:0;padding-left:1.3rem;line-height:1.9}.xp-cam-in img{width:100%;border-radius:10px}@media (max-width:760px){.xp-cam-in{grid-template-columns:1fr}}
 .xm-secs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0 14px;max-width:820px}
 .xm-sec{display:flex;flex-direction:column;gap:4px;background:#fff;border:2px solid #cfe3d3;border-radius:18px;padding:16px 18px;text-decoration:none;color:#0B3D2E;box-shadow:0 6px 16px rgba(11,61,46,.08);transition:transform .15s}.xm-sec:hover{transform:translateY(-3px)}.xm-sec.p{border-color:#f3c9c0}
@@ -3486,6 +3489,17 @@ details.tpdet{margin-bottom:3em!important}
     <div class="right">
       <div class="prompt"><div class="prompt-head">📸 SNS 프로필 사진 만들기<button class="copy" type="button" data-copy="xpOut">복사</button></div><pre id="xpOut"></pre></div>
       <p class="note" style="margin:.4rem 0 0">📎 <b>내 사진 1장</b>을 첨부하고 보내요. 얼굴과 어깨가 잘 보이는 정면 사진이 좋아요.</p>
+    </div>
+  </div>
+
+  <h3 class="xp-ex-h">📋 그대로 따라 쓰는 예시 프롬프트 <span class="note"><span class="xp-bk">[대괄호]</span> 부분만 내 마음대로 바꿔요</span></h3>
+  <div class="xp-recipe">
+    <img src="img/xp_figure.jpg" alt="카페에서 커피잔을 들고 의자에 앉은 3D 캐릭터 피규어 예시" loading="lazy">
+    <div class="xp-recipe-r">
+      <h4>🧸 나를 닮은 3D 캐릭터 피규어</h4>
+      <div class="prompt"><div class="prompt-head">📋 내 사진 1장 첨부 + 붙여 넣기<button class="copy" type="button" data-copy="xpFig">복사</button></div><pre id="xpFig" data-plain="업로드한 사진 속 인물을 기반으로, 귀엽고 스타일화된 3D 캐릭터 피규어를 생성해 주세요. 사진 속 얼굴 특징, 헤어스타일과 의상 색상을 그대로 반영해, 실제 인물을 알아볼 수 있게 만들어 주세요. 피규어는 [따뜻한 커피잔을 들고 편안하게 앉아 있는] 포즈로, [밝고 다정한] 표정을 지어 주세요. 배경은 [아늑한 카페 내부]로 설정하되, 부드러운 파스텔 톤으로 단순하게 표현해 주세요. 피규어는 실제 판매되는 장난감처럼 보이도록 약간의 광택과 함께 세부 묘사를 더해 주세요.">업로드한 사진 속 인물을 기반으로, 귀엽고 스타일화된 3D 캐릭터 피규어를 생성해 주세요. 사진 속 얼굴 특징, 헤어스타일과 의상 색상을 그대로 반영해, 실제 인물을 알아볼 수 있게 만들어 주세요. 피규어는 <span class="xp-bk">[따뜻한 커피잔을 들고 편안하게 앉아 있는]</span> 포즈로, <span class="xp-bk">[밝고 다정한]</span> 표정을 지어 주세요. 배경은 <span class="xp-bk">[아늑한 카페 내부]</span>로 설정하되, 부드러운 파스텔 톤으로 단순하게 표현해 주세요. 피규어는 실제 판매되는 장난감처럼 보이도록 약간의 광택과 함께 세부 묘사를 더해 주세요.</pre></div>
+      <p class="note" style="margin:.4rem 0 .5rem">예: [노트북으로 일하는] 포즈, [자신감 있는] 표정, [해외 출장 가는 공항] 배경</p>
+      <a class="linkbtn" href="https://share.gemini.google/gw5gy5SSX0yJ" target="_blank" rel="noopener">💬 예시 대화 보기 ↗</a>
     </div>
   </div>
 </div></section>
