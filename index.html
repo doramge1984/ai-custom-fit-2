@@ -3414,11 +3414,13 @@ details.tpdet{margin-bottom:3em!important}
       <div class="xm-g"><h4>사진 스타일<small>1개</small></h4><div class="xm-chips" id="xpKind">
         <button class="chip" type="button" data-xpk="hi" aria-pressed="true">화이트 하이키 프로필</button>
         <button class="chip" type="button" data-xpk="id" aria-pressed="false">여권형 증명사진 스타일</button>
+        <button class="chip" type="button" data-xpk="an" aria-pressed="false">아나운서 프로필</button>
       </div></div>
       <div class="xm-g"><h4>복장<small>1개</small></h4><div class="xm-chips" id="xpWear">
         <button class="chip" type="button" data-xpw="흰 셔츠에 네이비 재킷. 단정한 면접 복장" aria-pressed="true">네이비 재킷</button>
         <button class="chip" type="button" data-xpw="깔끔한 흰 셔츠만. 단추를 끝까지 채운 단정한 차림" aria-pressed="false">흰 셔츠만</button>
         <button class="chip" type="button" data-xpw="흰 셔츠 위에 차분한 회색 니트 카디건" aria-pressed="false">회색 니트</button>
+        <button class="chip" type="button" data-xpw="아이보리 트위드 재킷에 흰 블라우스(또는 흰 셔츠)" aria-pressed="false">트위드 재킷</button>
         <button class="chip" type="button" data-xpw="깨끗한 남색 작업복 상의(로고 없음)" aria-pressed="false">작업복</button>
       </div></div>
       <div class="xm-g"><h4>표정<small>1개</small></h4><div class="xm-chips" id="xpFace">
@@ -3426,7 +3428,7 @@ details.tpdet{margin-bottom:3em!important}
         <button class="chip" type="button" data-xpf="이가 살짝 보이는 밝은 미소" aria-pressed="false">밝은 미소</button>
         <button class="chip" type="button" data-xpf="입을 다문 자신감 있는 표정" aria-pressed="false">자신감 있게</button>
       </div></div>
-      <p class="note">💡 원본 아이디어: 프롬프트3의 <b>'화이트 하이키 면접 프로필 사진'</b>, <b>'공기업 지원서 여권형 증명사진'</b>을 학생용으로 짧게 다듬었어요. <a href="https://prompts3.com/?cat=g-profile-pro" target="_blank" rel="noopener">비즈니스 프로필 더 보기 ↗</a> (처음 뜨는 광고 동의 창은 <b>거절</b>을 눌러요)</p>
+      <p class="note">💡 원본 아이디어: 프롬프트3의 <b>'화이트 하이키 면접 프로필 사진'</b>, <b>'공기업 지원서 여권형 증명사진'</b>, <b>'내 사진으로 아나운서 프로필 사진'</b>을 학생용으로 짧게 다듬었어요. <a href="https://prompts3.com/?cat=g-profile-pro" target="_blank" rel="noopener">비즈니스 프로필 더 보기 ↗</a> (처음 뜨는 광고 동의 창은 <b>거절</b>을 눌러요)</p>
     </div>
     <div class="right">
       <div class="prompt"><div class="prompt-head">📸 면접 복장 프로필 만들기<button class="copy" type="button" data-copy="xpOut">복사</button></div><pre id="xpOut"></pre></div>
@@ -3440,16 +3442,27 @@ details.tpdet{margin-bottom:3em!important}
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const cur = (id, k) => document.querySelector("#" + id + " [aria-pressed=true]").dataset[k];
   const render = (flash) => {
-    const id = cur("xpKind", "xpk") === "id";
+    const k = cur("xpKind", "xpk");
+    const T = {
+      hi: ["첨부한 내 사진 1장으로 '면접 복장을 입은 미래의 나' 프로필 사진을 만들어 줘.",
+        "[배경·조명] 무광 흰색 스튜디오 배경, 얼굴 전체가 고르게 밝은 하이키 조명, 부드러운 그림자.",
+        "[구도] 세로 3:4, 가슴 위까지 보이는 상반신, 눈높이 정면. 머리 위와 어깨 옆에 여백.", ""],
+      id: ["첨부한 내 사진 1장으로 '면접 복장을 입은 미래의 나'를 사진관에서 찍은 여권형 증명사진 스타일로 만들어 줘.",
+        "[배경·조명] 밝은 회색 단색 배경. 정면 약간 위의 큰 소프트박스처럼 부드럽고 고른 조명, 얼굴 한쪽에 강한 그림자 없이. 안경을 썼다면 렌즈 반사 없이.",
+        "[구도] 세로로 긴 여권 사진 구도. 얼굴을 가운데, 머리 위에 약간의 여백, 가슴 위에서 자르기. 양 어깨 수평, 고개 기울이지 않기.",
+        "[피부] 실제 사진처럼 자연스러운 피부 결. 잡티만 살짝 정리하고 과한 보정은 하지 마."],
+      an: ["첨부한 내 사진 1장으로 방송 아나운서 프로필 촬영장에서 찍은 '미래의 나' 상반신 사진을 만들어 줘.",
+        "[배경·조명] 연한 하늘빛 회색의 매끈한 스튜디오 배경지, 위는 살짝 밝고 아래로 은은하게 어두워지는 그라데이션. 정면 위 큰 소프트박스와 아래 반사판으로 얼굴 그림자를 부드럽게, 눈에 작은 캐치라이트.",
+        "[구도] 세로 2:3, 가슴 위 상반신을 가운데. 머리 위 여백은 얼굴 길이의 절반 정도, 눈높이는 위쪽 1/3 선. 어깨는 정면, 턱은 살짝 당기기.",
+        "[머리·메이크업] 잔머리 없이 단정하게 정돈, 메이크업은 피부 톤만 고르게. 과한 미백이나 플라스틱 같은 피부는 안 돼."],
+    }[k];
     const L = [
-      [id ? "첨부한 내 사진 1장으로 '면접 복장을 입은 미래의 나'를 사진관에서 찍은 여권형 증명사진 스타일로 만들어 줘." : "첨부한 내 사진 1장으로 '면접 복장을 입은 미래의 나' 프로필 사진을 만들어 줘.", "k"],
+      [T[0], "k"],
       ["[얼굴] 얼굴형·이목구비·피부톤·헤어라인은 사진 그대로. 나이도 사진 속 나이 그대로 두고, 과하게 예쁘게 보정하지 마."],
       ["[복장] " + cur("xpWear", "xpw") + ".", "w"],
       ["[표정·자세] " + cur("xpFace", "xpf") + ", 바른 정면 자세. 헤어는 원본 그대로 깔끔하게만 정리.", "f"],
-      [id ? "[배경·조명] 밝은 회색 단색 배경. 정면 약간 위의 큰 소프트박스처럼 부드럽고 고른 조명, 얼굴 한쪽에 강한 그림자 없이. 안경을 썼다면 렌즈 반사 없이." : "[배경·조명] 무광 흰색 스튜디오 배경, 얼굴 전체가 고르게 밝은 하이키 조명, 부드러운 그림자.", "k"],
-      [id ? "[구도] 세로로 긴 여권 사진 구도. 얼굴을 가운데, 머리 위에 약간의 여백, 가슴 위에서 자르기. 양 어깨 수평, 고개 기울이지 않기." : "[구도] 세로 3:4, 가슴 위까지 보이는 상반신, 눈높이 정면. 머리 위와 어깨 옆에 여백.", "k"],
-      [id ? "[피부] 실제 사진처럼 자연스러운 피부 결. 잡티만 살짝 정리하고 과한 보정은 하지 마." : "", "k"],
-      ["[지킬 것] 글자·로고·워터마크 없이. 손·눈·치아가 어색하지 않게."],
+      [T[1], "k"], [T[2], "k"], [T[3], "k"],
+      ["[지킬 것] 글자·로고·워터마크 없이. 손·눈·치아가 어색하지 않게. 화면에는 나 한 사람만."],
     ];
     const LL = L.filter((x) => x[0]);
     out.innerHTML = LL.map(([t, k]) => '<span class="ln' + (k && k === flash ? " xm-flash" : "") + '">' + esc(t) + "</span>").join("");
