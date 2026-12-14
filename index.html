@@ -1351,7 +1351,7 @@ details.tpdet{margin-bottom:3em!important}
 .xm-gal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 14px}.xm-gal figure{margin:0;background:#fff;border:1.5px solid #e6ece4;border-radius:16px;overflow:hidden}.xm-gal img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}.xm-gal figcaption{padding:10px 12px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;font-size:.92rem}
 @media (max-width:760px){.xm-gal{grid-template-columns:1fr 1fr}}
 .xm-how{margin:1rem 0 0;padding-left:1.3rem;line-height:1.9}
-#xmOut .ln{display:block;border-radius:4px}
+#xmOut .ln,#xpOut .ln{display:block;border-radius:4px}
 @media (max-width:760px){.xm-modes{grid-template-columns:1fr}}
 </style>
 </head>
@@ -3404,6 +3404,58 @@ details.tpdet{margin-bottom:3em!important}
   </div>
   <div class="tip" style="margin-top:1.6rem">✋ <b>이건 넣지 않아요</b>: 실제 회사 이름과 로고(CJ, 삼성 등), 학교 이름, 내 실명. 상표와 개인정보 때문이에요. 카드에는 <b>직무 이름</b>과 <b>내 포부</b>만 넣어요.</div>
 </div></section>
+
+<section class="block" id="xmPro"><div class="wrap">
+  <span class="eyebrow">📸 BONUS 2</span><h2 class="sec">면접 복장 미리 입어 보기</h2>
+  <p class="lead">내 사진 1장으로 <b>면접 복장을 입은 미래의 나</b>를 만들어요. <b>SNS·포트폴리오 프로필용</b>이에요.</p>
+  <div class="xm-safe">🔒 <b>꼭 지켜요</b><br>① <b>내 사진만</b> 써요. Gemini <b>임시 채팅</b>에서 하고, 결과가 나오면 바로 저장해요.<br>② <b>실제 이력서 사진으로는 쓰지 않아요.</b> AI가 바꾼 얼굴은 실제 내 모습과 달라요. 이력서에는 진짜 사진을 써요. (공공기관 블라인드 채용은 사진을 아예 받지 않아요.)</div>
+  <div class="bench xm-bench">
+    <div class="left">
+      <div class="xm-g"><h4>복장<small>1개</small></h4><div class="xm-chips" id="xpWear">
+        <button class="chip" type="button" data-xpw="흰 셔츠에 네이비 재킷. 단정한 면접 복장" aria-pressed="true">네이비 재킷</button>
+        <button class="chip" type="button" data-xpw="깔끔한 흰 셔츠만. 단추를 끝까지 채운 단정한 차림" aria-pressed="false">흰 셔츠만</button>
+        <button class="chip" type="button" data-xpw="흰 셔츠 위에 차분한 회색 니트 카디건" aria-pressed="false">회색 니트</button>
+        <button class="chip" type="button" data-xpw="깨끗한 남색 작업복 상의(로고 없음)" aria-pressed="false">작업복</button>
+      </div></div>
+      <div class="xm-g"><h4>표정<small>1개</small></h4><div class="xm-chips" id="xpFace">
+        <button class="chip" type="button" data-xpf="차분한 미소" aria-pressed="true">차분한 미소</button>
+        <button class="chip" type="button" data-xpf="이가 살짝 보이는 밝은 미소" aria-pressed="false">밝은 미소</button>
+        <button class="chip" type="button" data-xpf="입을 다문 자신감 있는 표정" aria-pressed="false">자신감 있게</button>
+      </div></div>
+      <p class="note">💡 원본 아이디어: 프롬프트3의 <b>'화이트 하이키 면접 프로필 사진'</b>을 학생용으로 짧게 다듬었어요. <a href="https://prompts3.com/?cat=g-profile-pro" target="_blank" rel="noopener">비즈니스 프로필 더 보기 ↗</a> (처음 뜨는 광고 동의 창은 <b>거절</b>을 눌러요)</p>
+    </div>
+    <div class="right">
+      <div class="prompt"><div class="prompt-head">📸 면접 복장 프로필 만들기<button class="copy" type="button" data-copy="xpOut">복사</button></div><pre id="xpOut"></pre></div>
+      <p class="note" style="margin:.4rem 0 0">📎 <b>내 사진 1장</b>을 첨부하고 보내요. 얼굴과 어깨가 잘 보이는 정면 사진이 좋아요.</p>
+    </div>
+  </div>
+</div></section>
+<script id="xp-js">
+(() => {
+  const out = document.getElementById("xpOut"); if (!out) return;
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const cur = (id, k) => document.querySelector("#" + id + " [aria-pressed=true]").dataset[k];
+  const render = (flash) => {
+    const L = [
+      ["첨부한 내 사진 1장으로 '면접 복장을 입은 미래의 나' 프로필 사진을 만들어 줘."],
+      ["[얼굴] 얼굴형·이목구비·피부톤·헤어라인은 사진 그대로. 나이도 사진 속 나이 그대로 두고, 과하게 예쁘게 보정하지 마."],
+      ["[복장] " + cur("xpWear", "xpw") + ".", "w"],
+      ["[표정·자세] " + cur("xpFace", "xpf") + ", 바른 정면 자세. 헤어는 원본 그대로 깔끔하게만 정리.", "f"],
+      ["[배경·조명] 무광 흰색 스튜디오 배경, 얼굴 전체가 고르게 밝은 하이키 조명, 부드러운 그림자."],
+      ["[구도] 세로 3:4, 가슴 위까지 보이는 상반신, 눈높이 정면. 머리 위와 어깨 옆에 여백."],
+      ["[지킬 것] 글자·로고·워터마크 없이. 손·눈·치아가 어색하지 않게."],
+    ];
+    out.innerHTML = L.map(([t, k]) => '<span class="ln' + (k && k === flash ? " xm-flash" : "") + '">' + esc(t) + "</span>").join("");
+    out.dataset.plain = L.map((x) => x[0]).join("\n");
+  };
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-xpw],[data-xpf]"); if (!b) return;
+    b.parentElement.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", c === b));
+    render(b.dataset.xpw ? "w" : "f");
+  });
+  render();
+})();
+</script>
 </main>
 
 <main class="view" data-view="prompt" id="v-prompt" hidden>
