@@ -2920,13 +2920,13 @@ details.tpdet{margin-bottom:3em!important}
     <h4 style="margin:.6rem 0 .4rem">📄 고용노동부 직무능력중심 표준 양식 <span class="note">실제 양식 그대로 · 이력서 2쪽 + 자기소개서 1쪽</span></h4>
     <div class="fslider" data-i="0">
       <div class="fsl-stage">
-        <figure class="fsl on"><a href="img/moel_resume.jpg" target="_blank" rel="noopener" title="새 창에서 크게 보기"><img src="img/moel_resume.jpg" alt="고용노동부 직무 능력 중심 채용 입사지원서(이력서) 표준 양식 1쪽: 인적사항, 교육사항, 자격사항, 어학사항" loading="lazy"></a><figcaption><b>1 / 3</b> · 이력서 1쪽 · 인적·교육·자격·어학</figcaption></figure>
-        <figure class="fsl"><a href="img/moel_resume2.jpg" target="_blank" rel="noopener" title="새 창에서 크게 보기"><img src="img/moel_resume2.jpg" alt="이력서 2쪽: 경험 혹은 경력사항 표, 직무관련 기타 활동, 사실 확인 서명란과 허위 작성 시 합격 취소 안내" loading="lazy"></a><figcaption><b>2 / 3</b> · 이력서 2쪽 · 경험·경력·기타 활동</figcaption></figure>
-        <figure class="fsl"><a href="img/moel_essay.jpg" target="_blank" rel="noopener" title="새 창에서 크게 보기"><img src="img/moel_essay.jpg" alt="고용노동부 직무 능력 중심 채용 입사지원서(자기소개서) 표준 양식: 지원동기, 전문성을 키운 교육·경험, 갈등 해결 경험, 가장 힘들었던 상황 해결 4문항" loading="lazy"></a><figcaption><b>3 / 3</b> · 자기소개서 · 4문항</figcaption></figure>
+        <figure class="fsl on"><a href="img/moel_resume.jpg" target="_blank" rel="noopener" title="크게 보기"><img src="img/moel_resume.jpg" alt="고용노동부 직무 능력 중심 채용 입사지원서(이력서) 표준 양식 1쪽: 인적사항, 교육사항, 자격사항, 어학사항" loading="lazy"></a><figcaption><b>1 / 3</b> · 이력서 1쪽 · 인적·교육·자격·어학</figcaption></figure>
+        <figure class="fsl"><a href="img/moel_resume2.jpg" target="_blank" rel="noopener" title="크게 보기"><img src="img/moel_resume2.jpg" alt="이력서 2쪽: 경험 혹은 경력사항 표, 직무관련 기타 활동, 사실 확인 서명란과 허위 작성 시 합격 취소 안내" loading="lazy"></a><figcaption><b>2 / 3</b> · 이력서 2쪽 · 경험·경력·기타 활동</figcaption></figure>
+        <figure class="fsl"><a href="img/moel_essay.jpg" target="_blank" rel="noopener" title="크게 보기"><img src="img/moel_essay.jpg" alt="고용노동부 직무 능력 중심 채용 입사지원서(자기소개서) 표준 양식: 지원동기, 전문성을 키운 교육·경험, 갈등 해결 경험, 가장 힘들었던 상황 해결 4문항" loading="lazy"></a><figcaption><b>3 / 3</b> · 자기소개서 · 4문항</figcaption></figure>
       </div>
       <div class="fsl-nav"><button type="button" class="btn ghost fsl-prev" aria-label="이전 쪽">◀ 이전</button><span class="fsl-dots"><i class="on"></i><i></i><i></i></span><button type="button" class="btn fsl-next" aria-label="다음 쪽">다음 ▶</button></div>
     </div>
-    <p class="note">그림을 누르면 새 창에서 크게 볼 수 있어요. 아래 슬라이드에서 이 양식을 하나씩 풀어서 볼게요. 👇</p>
+    <p class="note">그림을 누르면 크게 보고 ‹ › 로 넘길 수 있어요. 아래 슬라이드에서 이 양식을 하나씩 풀어서 볼게요. 👇</p>
     <div class="wslides form-ws" data-wslides>
     <div class="ws-top"><span>📑 실제 회사 양식 미리 보기</span><span class="teacher-only skiptag">⏩ 시간 없으면 1·5장만</span><span class="ws-count"></span></div>
     <div class="ws-stage">
@@ -6781,6 +6781,38 @@ document.addEventListener("click", (e) => { const b = e.target.closest("#dansFil
   window.addEventListener("resize", () => cars.forEach(dotsOf));
   window.addEventListener("hashchange", () => { if (location.hash === "#xmas") { lastKey = null; render(); } });
   render(); setTimeout(render, 900);
+})();
+</script>
+<style id="fslb-css">
+.fslb{position:fixed;inset:0;z-index:9999;background:rgba(10,20,16,.88);display:flex;align-items:center;justify-content:center}.fslb[hidden]{display:none}
+.fslb img{max-width:min(92vw,1100px);max-height:86vh;border-radius:10px;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.fslb button{position:absolute;border:none;cursor:pointer;font-family:inherit}
+.fslb .lb-arr{top:50%;transform:translateY(-50%);width:58px;height:58px;border-radius:50%;background:#fff;font-size:30px;color:#0B3D2E;box-shadow:0 4px 14px rgba(0,0,0,.3)}.fslb .lb-prev{left:3vw}.fslb .lb-next{right:3vw}
+.fslb .lb-x{top:18px;right:22px;background:#fff;color:#0B3D2E;border-radius:999px;padding:8px 16px;font-weight:800}
+.fslb .lb-cap{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);color:#fff;font-size:1rem;background:rgba(0,0,0,.45);padding:6px 14px;border-radius:999px;white-space:nowrap}
+</style>
+<div class="fslb" id="fslb" hidden><button class="lb-x" type="button" aria-label="닫기">✕ 닫기</button><button class="lb-arr lb-prev" type="button" aria-label="이전 쪽">‹</button><img alt=""><button class="lb-arr lb-next" type="button" aria-label="다음 쪽">›</button><div class="lb-cap"></div></div>
+<script id="fslb-js">
+/* 양식 슬라이더: 그림 누르면 화면 안에서 크게 보기 + 이전/다음 */
+(() => {
+  const lb = document.getElementById("fslb"), img = lb.querySelector("img"), cap = lb.querySelector(".lb-cap");
+  let figs = [], i = 0, src = null;
+  const show = () => { const f = figs[i], a = f.querySelector("img"); img.src = a.src; img.alt = a.alt; cap.innerHTML = (f.querySelector("figcaption") || {}).innerHTML || (i + 1) + " / " + figs.length; };
+  const go = (d) => { i = (i + d + figs.length) % figs.length; show(); if (src) { const d = src.querySelectorAll(".fsl-dots i")[i]; if (d) d.click(); } };
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest(".fslider .fsl a"); if (!a) return;
+    e.preventDefault(); src = a.closest(".fslider"); figs = [...src.querySelectorAll(".fsl")]; i = figs.indexOf(a.closest(".fsl")); show(); lb.hidden = false;
+  }, true);
+  lb.addEventListener("click", (e) => {
+    if (e.target.closest(".lb-prev")) return go(-1);
+    if (e.target.closest(".lb-next")) return go(1);
+    if (e.target.closest(".lb-x") || e.target === lb) lb.hidden = true;
+  });
+  document.addEventListener("keydown", (e) => {
+    if (lb.hidden) return;
+    if (e.key === "Escape") { lb.hidden = true; e.stopImmediatePropagation(); }
+    else if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); e.stopImmediatePropagation(); go(e.key === "ArrowLeft" ? -1 : 1); }
+  }, true);
 })();
 </script>
 </body>
