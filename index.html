@@ -6659,8 +6659,8 @@ document.addEventListener("click", (e) => { const b = e.target.closest("#dansFil
   const nicks = () => ["jqNick", "cwNick"].map((id) => ((document.getElementById(id) || {}).value || "").trim()).concat(["람람람"]).filter(Boolean);
   const sj = () => { let j = job() || ""; nicks().forEach((n) => { j = j.split(n).join(""); }); j = j.replace(/\([^)]*\)/g, "").split(/[·,\/]/)[0].trim(); return j; };
   const L2 = [
-    (s) => (s ? s + " " : "") + "신입사원이 된 나",
-    (s) => "일도 여행도 멋지게" + (s ? ", " + s : "!"),
+    () => "꿈꾸던 회사의 신입사원이 된 나",
+    () => "일도 여행도 멋지게!",
     () => "첫 월급으로 떠나는 겨울 여행",
     () => "내년엔 해외 출장 가는 나!",
     () => "Happy New Year! 내년의 나, 파이팅",
